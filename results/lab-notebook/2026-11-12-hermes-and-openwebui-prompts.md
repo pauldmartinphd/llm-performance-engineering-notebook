@@ -10,6 +10,12 @@ I considered combining my existing instructions with published Claude system pro
 
 Private supplied prompt files, archives, writing samples, and personal background are not reproduced here. This record preserves the design decisions and test status without their attachment names or contents.
 
+## Earlier questions about prompt transfer
+
+The November 5 discussion distinguished a model's learned behavior, its message encoder or chat template, and the product's behavioral system prompt. A published template describes representation; it does not necessarily reveal the instructions of the consumer chat application. Reusing another model's writing guidance is a plausible experiment, but copying tool names, unavailable capabilities, and product-specific behavior can create misleading instructions. The [harness learning ledger](../raw-logs/2026-11-15-harness-learning/README.md) records this earlier source.
+
+I also asked whether differences in prose between model releases came from prompts or training. The discussion did not establish a prose-specific training change. It proposed matched API writing tasks, repeated samples, and a two-model by two-prompt comparison to separate model effects, prompt effects, and their interaction. Closest-comparable effort settings may still leave a confound. Style preference, factual precision, instruction compliance, and token cost would need separate scores. No such evaluation was completed; a missing variant graphic in the export is not enough to reconstruct the full proposed prompt matrix.
+
 ## Baseline and candidate design
 
 The prior assistant reported that the existing Hermes `SOUL.md` was about **27 KB** and contained **two identical copies** of the instructions. That is a reported local inspection; the full file and duplicate comparison were not supplied in this export. It explains the motivation for a shorter replacement but does not prove that the duplicate material was subsequently removed.

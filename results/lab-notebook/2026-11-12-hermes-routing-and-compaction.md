@@ -43,6 +43,8 @@ Compression initially triggered at **50%**, about **524,288 tokens**. Qwen's mod
 
 This creates roughly 52K tokens of nominal space below Qwen's declared ceiling. It is not a hard bound on the summarization request: the trigger can be crossed by a large turn, and summary instructions, retained text, output allowance, and the build's message-trimming behavior affect the actual request. No near-limit compaction test or successful `/compress` trace was supplied. The change is a reported configuration improvement, not proof that overflow is impossible.
 
+The [compression test plan](2026-11-13-context-compression-test-plan.md) supplies a concrete continuation-quality experiment. It also preserves a conflicting documentation claim that newer `web_extract` implementations no longer call an auxiliary model. The saved routing description above does not settle whether the active build used that path.
+
 ## Thinking and the worker's role
 
 The discussion separated a global oMLX thinking default from per-task request overrides. The proposed task-specific settings were:

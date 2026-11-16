@@ -52,6 +52,14 @@ The [research tests](../results/lab-notebook/2026-11-13-hermes-search-and-delega
 
 The [prompt record](../results/lab-notebook/2026-11-12-hermes-and-openwebui-prompts.md) separates uninstalled replacement candidates from narrower research guidance reportedly applied to the existing profile. It preserves the evaluation plan without private reference material or a claim of measured prompt-quality gains.
 
+## Harness Overhead and Persistent Knowledge
+
+The [November learning notes](../results/lab-notebook/2026-11-04-to-08-harness-tools-and-isolation.md) separate model tool formats, server translation, and harness execution. They also preserve proposed isolation and compatibility checks. Open WebUI already provided much of the desired tool workflow; another harness needed to justify its additional context and orchestration cost.
+
+On November 15, the [Hermes CLI report](../results/lab-notebook/2026-11-15-harness-overhead-and-delegation.md) listed 25,631 bytes of system instructions and 47,007 bytes of schemas for 30 tools. The 72,638-byte sum is not a token count or captured Desktop payload. It motivates a matched latency test, but no Open WebUI control establishes the cause of the perceived slowdown. Same-model and mixed-model delegation comparisons also remain open.
+
+The [compression plan](../results/lab-notebook/2026-11-13-context-compression-test-plan.md) would test whether a fresh agent can recover exact state and make correct next decisions after Qwen summarizes a synthetic investigation. The [shared-memory exploration](../results/lab-notebook/2026-11-15-shared-agent-memory-exploration.md) records my interest in persistent learning and a proposed Hindsight service for Hermes and Oh My Pi. Neither the compression score nor a shared-memory deployment was supplied.
+
 ## LM Studio Tool Integration on Magneto
 
 The [November 15 REA setup](../results/lab-notebook/2026-11-15-magneto-rea-lm-studio.md) reported installing Hopper, registering an MCP server for LM Studio, and installing the associated reverse-engineering skill. The captured installer still requested Hopper activation or demo selection and a doctor check. No model-directed analysis or performance test was supplied, so this extends the tool-integration history rather than the inference comparison.

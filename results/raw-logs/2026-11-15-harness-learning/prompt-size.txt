@@ -1,0 +1,11 @@
+Prompt-size breakdown (platform=cli, model=deepseek-v4.1-flash)
+  System prompt total :   25,631 B  (25.0 KB, 25,175 chars)
+  Major blocks:
+    skills index       :   11,300 B  (11.0 KB)
+    memory             :    1,415 B  (1.4 KB)
+    user profile       :    1,341 B  (1.3 KB)
+  Prompt tiers:
+    stable (identity/guidance/skills)   :   22,795 B  (22.3 KB)
+    context (AGENTS.md/cwd files)       :        0 B  (0.0 KB)
+    volatile (memory/profile/timestamp) :    2,834 B  (2.8 KB)
+  Tool schemas         :   47,007 B  (45.9 KB, 30 tools)
