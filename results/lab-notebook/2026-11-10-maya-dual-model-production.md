@@ -45,6 +45,10 @@ The recorded historical launch forms are:
 
 These are requested production names from the discussion, not newly fabricated config files in the notebook. Both engines must be built separately. The November 10 export ends with build and tmux questions, without a final combined launch transcript.
 
+## November 11 startup follow-up
+
+The [later service record](2026-11-11-openwebui-services-and-access.md) supplies `/opt/project-maya` as the installation directory and the production config paths under `production/`. I selected `maya-ds4.service` and `maya-glm.service` for automatic startup, retaining the option to stop one temporarily for manual debugging. This adds the reported operating arrangement without supplying a final unit readback, reboot test, or simultaneous-generation benchmark.
+
 ## What remains unmeasured
 
 Hosting both services does not establish throughput while both generate at once. Our November 9 instruction prioritized switching between resident models; shared CPU and DDR4 contention under overlapping requests remains unmeasured. Neither model was tested at its configured 1M ceiling in these experiments. Local numerical-quality checks for INT8 KV and FP16-output prefill are absent. The DeepSeek prompt-skip log message alone does not identify the excluded aggressive mode; the [layout entry](2026-11-09-deepseek-tp2-and-tp4.md#prompt-skip-diagnostics) explains that separate issue. We retain the operating choice and those measurement limits together.

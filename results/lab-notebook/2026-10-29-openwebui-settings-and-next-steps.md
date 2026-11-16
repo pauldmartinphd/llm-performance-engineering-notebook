@@ -10,6 +10,10 @@ Open WebUI now runs quite well. We are pausing further interface changes to pres
 
 This is a record of the working outcome and the settings discussed, not an export of the running installation. The available conversation contains the final troubleshooting exchanges and proposed follow-up work, but no complete settings export or installed-version readback. We distinguish the user-confirmed outcome from the assistant's detailed configuration recommendations rather than treating each recommended toggle as independently verified.
 
+## Later completion
+
+The [November 11–15 terminal record](2026-11-11-openwebui-terminal.md) supersedes the pending Open Terminal deployment below: shell execution worked, Python/persistence checks were reported successful, and file download was later resolved by selecting Open Terminal beneath the chat prompt. The [Docling and retrieval record](2026-11-11-to-15-docling-and-retrieval.md) adds a timed extraction, selected retrieval settings, and a successful conversion after a timeout adjustment. On November 11 I also clarified that web search, page fetching, and cited answers had already been working for weeks. The historical plans below remain as the November 5 state; cosmetic interface work and Hermes are not established as completed by these later tests.
+
 ## What we completed and learned
 
 The October 29 troubleshooting isolated Code Interpreter as the feature associated with empty assistant responses. We explicitly reported, “Code interpreter was the rpoblem.” The conversation then recorded restored operation with Code Interpreter disabled. That is sufficient to retain disabling it as the working resolution, but it does not identify whether the underlying fault is in Open WebUI, the tool-call protocol, the execution environment, or the serving backend.

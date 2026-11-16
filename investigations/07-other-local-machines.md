@@ -44,6 +44,18 @@ A later Jan discussion reports 539–740 tokens/s for newly processed prompt tok
 
 The [full SilverSurfer entry](../results/lab-notebook/2026-11-02-silversurfer-gufo.md) keeps the container launch, memory readbacks, failures, model-ID correction, and timing event.
 
+## Hermes and Local Qwen Delegation
+
+The [November 12–13 Hermes setup](../results/lab-notebook/2026-11-12-hermes-routing-and-compaction.md) paired DeepSeek on Galactus with Qwen3.6-35B-A3B through oMLX on Magneto. Qwen was assigned compression, page summarization, and delegated work. The reported compaction trigger fell from 50% to 20% of DeepSeek's 1,048,576-token window to leave space within Qwen's declared 262,144-token context. No near-limit compression test established the final request size or summary quality.
+
+The [research tests](../results/lab-notebook/2026-11-13-hermes-search-and-delegation.md) exposed a mismatch between the shell and Desktop environments. Installing DDGS in the active backend restored search-tool availability, but DuckDuckGo responses remained intermittent. A Qwen lookup completed in a reported 31 seconds, and an automatic handoff produced a sourced answer. DeepSeek still bypassed the worker or repeated checks in other tests. These are functional observations, not a controlled latency comparison. SearXNG was proposed but not deployed.
+
+The [prompt record](../results/lab-notebook/2026-11-12-hermes-and-openwebui-prompts.md) separates uninstalled replacement candidates from narrower research guidance reportedly applied to the existing profile. It preserves the evaluation plan without private reference material or a claim of measured prompt-quality gains.
+
+## LM Studio Tool Integration on Magneto
+
+The [November 15 REA setup](../results/lab-notebook/2026-11-15-magneto-rea-lm-studio.md) reported installing Hopper, registering an MCP server for LM Studio, and installing the associated reverse-engineering skill. The captured installer still requested Hopper activation or demo selection and a doctor check. No model-directed analysis or performance test was supplied, so this extends the tool-integration history rather than the inference comparison.
+
 ## Conclusions
 
 Shared memory changes the capacity problem, but it does not remove allocation limits, execution choices, thermal effects, or measurement pitfalls. On Magneto, a saved toggle did not prove that ANE ran. On SilverSurfer, physical memory capacity did not prove that the first allocation path would work.

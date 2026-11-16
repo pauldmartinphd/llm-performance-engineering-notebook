@@ -71,3 +71,19 @@ By November 10 we reported both services hosted on Galactus:
 Both configs request a 1,048,576-token ceiling and roughly 1 GB of reserve per GPU. That ceiling was not measured end to end. The [deployment record](../results/lab-notebook/2026-11-10-maya-dual-model-production.md) distinguishes the reported operating state, retained experimental configs, and production filenames requested in the conversation.
 
 The result is a practical allocation of the existing hardware. It keeps both large models available and preserves useful individual-model speed. Shared-memory contention under simultaneous generation, very long contexts, and local quality comparisons remain separate experiments.
+
+## Terminal and Document Services
+
+On November 11, I added an [Open Terminal environment in CT 104](../results/lab-notebook/2026-11-11-openwebui-terminal.md) and [Docling in CT 105](../results/lab-notebook/2026-11-11-to-15-docling-and-retrieval.md), leaving Open WebUI and both Maya models together in CT 100. The terminal returned shell output as its own non-root user, and the Docling log captured one CPU conversion in 31.04 seconds. Separate container limits did not establish that these services could run without affecting Maya's throughput; that contention remains unmeasured.
+
+The [service and access tests](../results/lab-notebook/2026-11-11-openwebui-services-and-access.md) found that firewall rules were initially inactive because network-interface flags were missing. After correcting the flags and the missing Docling rules file, permitted service requests worked and the tested denied paths stopped responding. Maya startup moved to the selected systemd arrangement, while direct model access remained on ports 8081 and 8082. Open WebUI HTTPS through Caddy was reported working.
+
+The selected retrieval setup combined Qwen3-Embedding-0.6B, BGE reranking, hybrid search, and token-based chunks. I reported useful document answers, but no component-level quality comparison or reindex readback was supplied. Two later problems were resolved by user follow-up: the file converted after the Docling timeout-setting change, and selecting Open Terminal beneath the chat prompt exposed the working context needed to download the generated presentation. Private document names and contents are omitted.
+
+The separate [Hermes setup](../results/lab-notebook/2026-11-12-hermes-routing-and-compaction.md) prepared direct Maya provider connections for the Mac agent and assigned smaller auxiliary tasks to local Qwen. Endpoint discovery advertised 1,048,576 tokens for both Maya models; it did not test full-context inference or measure the overhead of routing through Open WebUI.
+
+## Per-Question Reasoning Effort
+
+The [November 14–15 Open WebUI discussion](../results/lab-notebook/2026-11-15-openwebui-reasoning-effort.md) compared research usage and added a Thinking menu to each model through Model Controls. DeepSeek's menu used Off, Low, Medium, High, and Max; GLM's used Off, Low, High, and Max, sending `reasoning_effort` through the intended Chat Completions connection. I confirmed completion of the setup, though no settings export or server request trace was retained.
+
+DeepSeek generated individual tokens faster in the reported comparison but used more tokens while researching roughly 40–50 websites. The tasks therefore differed in research scope. This observation does not change the controlled serving measurements above, and the interface change does not establish a new thinking-token budget or a quality-equivalent efficiency gain.
