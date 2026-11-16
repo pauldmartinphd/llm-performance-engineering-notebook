@@ -92,7 +92,9 @@ The [Experiments](../../investigations/README.md) connect the tests and decision
 | Nov 14–15 | [Open WebUI: research token usage and per-question reasoning effort](2026-11-15-openwebui-reasoning-effort.md) | Different research breadth explains the usage comparison; completed Thinking menus for both models, with local request-log verification still uncaptured. |
 | Nov 15 | [Hermes prompt overhead and bounded delegation](2026-11-15-harness-overhead-and-delegation.md) | CLI reported 72,638 bytes of system instructions plus 30 tool schemas; latency and concurrency comparisons remain proposed. |
 | Nov 15 | [Persistent learning and shared agent memory](2026-11-15-shared-agent-memory-exploration.md) | Interest in accumulated knowledge; Hindsight sharing plan and bidirectional recall test, with no deployment demonstrated. |
-| Nov 15 | [Magneto: REA registration for LM Studio and Hopper](2026-11-15-magneto-rea-lm-studio.md) | Installer reported Hopper, MCP registration, and skill setup; activation and doctor/tool-call checks not captured. |
+| Nov 15 | [Magneto: REA registration for LM Studio and Hopper](2026-11-15-magneto-rea-lm-studio.md) | Node PATH issue resolved for setup; installer reported registration; temporary Hopper choice and later context failure retained. |
+| Nov 15–16 | [REA context overflow and the proposed OpenCode workflow](2026-11-15-rea-context-and-opencode.md) | Reported overflow; compact schemas, bounded results, compaction, and the distinction between model serving and agent orchestration. |
+| Nov 16 plan | [A 75-minute team demonstration of local AI-assisted reverse engineering](2026-11-16-rea-classroom-demo.md) | Ungraded Windows/Mac workshop using LM Studio, OpenCode, REA, and Ghidra; Notes investigation and optional native exercise preserved with source. |
 
 
 | Date or period | Record | Summary |

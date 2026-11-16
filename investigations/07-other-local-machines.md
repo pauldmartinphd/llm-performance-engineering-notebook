@@ -62,7 +62,9 @@ The [compression plan](../results/lab-notebook/2026-11-13-context-compression-te
 
 ## LM Studio Tool Integration on Magneto
 
-The [November 15 REA setup](../results/lab-notebook/2026-11-15-magneto-rea-lm-studio.md) reported installing Hopper, registering an MCP server for LM Studio, and installing the associated reverse-engineering skill. The captured installer still requested Hopper activation or demo selection and a doctor check. No model-directed analysis or performance test was supplied, so this extends the tool-integration history rather than the inference comparison.
+The [November 15 REA setup](../results/lab-notebook/2026-11-15-magneto-rea-lm-studio.md) first encountered an older user-local Node executable shadowing the compatible Homebrew installation. Selecting Homebrew allowed setup to report Hopper installation, LM Studio MCP registration, and skill installation. Activation and provider checks were still outstanding. A later [context overflow report](../results/lab-notebook/2026-11-15-rea-context-and-opencode.md) motivated separating OpenCode's agent workflow from LM Studio's inference service; no successful comparative analysis was supplied.
+
+The [November 16 teaching plan](../results/lab-notebook/2026-11-16-rea-classroom-demo.md) selected Ghidra rather than Hopper for an ungraded, 75-minute team demonstration on Windows and Mac. The retained workshop covers the official Notes example and an optional native license checker, including its deliberately vulnerable C source. A model-distribution USB drive and teams centered on capable computers were intended to reduce setup time. This is a classroom design and preparation record, not a completed teaching or model-performance result.
 
 ## Conclusions
 
