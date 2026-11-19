@@ -68,3 +68,13 @@ The accompanying installer output reported completion of the Hopper provider, LM
 09:58:27:
 
 > I can just put my model download on a thumb drive
+
+10:17:09:
+
+> Can we run without ghidra?  If so I'll move that to the end of the class
+
+## November 18: setup follow-up
+
+21:48:33:
+
+> I'm going to provide the instructions as a summary for the students that didn't finish.  Also tell the students how to connect REA to Ghidra on Windows and Mac.  And then give them an example they can run on their own system without any external software and without compiling anything

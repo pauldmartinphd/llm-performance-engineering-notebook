@@ -2,9 +2,9 @@
 
 [All lab records](README.md) · [Related experiment: 7](../../investigations/07-other-local-machines.md)
 
-**Record type:** Classroom design, exercise artifacts, and preparation decisions; classroom completion not reported.
+**Record type:** Classroom design, partial setup report, and follow-up exercises.
 
-**Preparation:** November 15–16, 2026. [Evidence ledger](../raw-logs/2026-11-16-rea-class/README.md). [Workshop instructions](../teaching/2026-11-16-rea-workshop/README.md) · [Instructor exercise and source](../teaching/2026-11-16-rea-workshop/instructor/README.md).
+**Preparation:** November 15–16, 2026. **Follow-up:** November 18–19, 2026. [Evidence ledger](../raw-logs/2026-11-16-rea-class/README.md) · [Workshop instructions](../teaching/2026-11-16-rea-workshop/README.md) · [Student follow-up](../teaching/2026-11-16-rea-workshop/follow-up.md) · [Instructor exercise and source](../teaching/2026-11-16-rea-workshop/instructor/README.md).
 
 I wanted an engaging demonstration near the end of the semester in which students could assemble a local model, an agent harness, and reverse-engineering tools, then watch them investigate unfamiliar software. The final format was ungraded, with no submission or formal deliverable. Students would work in teams around the strongest available Windows and Mac computers while I demonstrated the sequence.
 
@@ -12,9 +12,9 @@ I wanted an engaging demonstration near the end of the semester in which student
 
 The initial idea was a native vulnerability exercise using the Hopper installation already present on Magneto. I later specified **Ghidra, with no Hopper in the classroom installation**. I also selected the official REA Notes example as the common investigation and requested instructions for both Windows and macOS. These choices supersede the earlier Hopper-based assignment and its proposed report requirements.
 
-The intended sequence was LM Studio, OpenCode connected to LM Studio, REA connected to OpenCode, and an investigation driven through REA. Ghidra and a full Java JDK were added as the native-analysis prerequisites. The architecture separates inference, agent orchestration, MCP tools, and the native analysis engine rather than presenting them as one application.
+The intended sequence was LM Studio, OpenCode connected to LM Studio, REA connected to OpenCode, and an investigation driven through REA. The first schedule placed Java and Ghidra before the investigation. Later on November 16, I asked whether we could move Ghidra to the end. The Notes example uses REA's JavaScript analysis, so getting the model and MCP connections working is enough to start that investigation. This leaves Java, Ghidra, and native-decompiler setup until teams have something they can investigate.
 
-The official Notes example was described as a small Electron/JavaScript application. Tracing its export operation tests REA's application-analysis path, but does not establish that Ghidra works. The native license checker remains a distinct optional exercise that makes the Ghidra connection relevant. The [workshop guide](../teaching/2026-11-16-rea-workshop/README.md) preserves that distinction.
+Hopper was still an option for my Mac. Its absence on Windows concerns where the provider can run. The platform of the executable being inspected is a separate question. Ghidra gave us a common provider to discuss, with experimental Windows x64 support and different native-decompiler requirements on Mac. [REA provider support](https://rea.tools/get-started/) · [Hopper FAQ](https://www.hopperapp.com/faq.html)
 
 ## Time and hardware constraints
 
@@ -25,12 +25,12 @@ The class period is **1.25 hours, or 75 minutes**. The earlier estimate for a co
 | 0–5 minutes | Form teams around capable computers and explain the architecture |
 | 5–15 minutes | Start LM Studio and import/load the model |
 | 15–25 minutes | Connect OpenCode to the local model |
-| 25–40 minutes | Prepare Ghidra and register REA |
-| 40–45 minutes | Verify the API, MCP connection, and an actual REA operation |
-| 45–65 minutes | Investigate the Notes sample; native extension where ready |
-| 65–75 minutes | Compare findings and discuss evidence and model limitations |
+| 25–35 minutes | Register REA with OpenCode |
+| 35–40 minutes | Verify an actual REA operation |
+| 40–60 minutes | Investigate the Notes sample |
+| 60–75 minutes | Compare findings, continue the investigation, or add Ghidra |
 
-This is a planning budget, not an assurance that every installation fits. The proposed fallback was to let teams with native-provider problems continue with the JavaScript example, and to join working teams if setup was still consuming the investigation period. Faster teams could proceed once their checkpoints passed instead of waiting for every machine.
+This was the revised planning budget. Faster teams could proceed after their checkpoints passed, and teams still blocked near minute 40 could join a working team. Setup time by team was not recorded.
 
 I proposed putting the model download on a thumb drive. The discussion expanded this into a preparation kit containing a GGUF model, Windows and Mac LM Studio installers, the Ghidra release archive, architecture-appropriate JDK installers, and the Notes sample. Copying the model to local storage before inference avoids making the USB drive part of the running workload. An exFAT drive and a smaller fallback model were suggested. No exact model, quantization, file size, RAM requirement, or successful import was recorded.
 
@@ -44,8 +44,10 @@ The record was prepared across November 15–16. One assistant reply incorrectly
 
 The source, expected cases, Mac compilation command, suggested prompts, and instructor explanation are preserved with the exercise. Windows x64 PE, Apple Silicon ARM64 Mach-O, and Intel Mac x86-64 Mach-O artifacts need separate preparation; the export supplied only the Apple Silicon build command. No compiled classroom binaries or successful REA/Ghidra decompilation were supplied.
 
-## What the demonstration is intended to teach
+## Student follow-up
 
-The shared objective is to distinguish an agent's plausible answer from a conclusion supported by tool output and reproducible behavior. Teams can compare how the model chose tools, whether it cited the relevant code, and where it inferred more than the evidence established. No graded report is required.
+On November 18, I asked for a writeup for students who had not finished setup. The request gives no indication of which connections those teams reached. A student can get a model response and run REA's JavaScript tools while the native provider is still unavailable, so the follow-up checks each stage, from the LM Studio request through an OpenCode tool call and the Ghidra diagnostic. [Student follow-up](../teaching/2026-11-16-rea-workshop/follow-up.md)
 
-The conversation documents preparation and choices, not the outcome of the class. Open questions include the model to distribute, working provider configurations on representative Windows and Mac machines, actual setup time, and whether the native extension fits the period. The [context investigation](2026-11-15-rea-context-and-opencode.md) supplies another practical question: how much analysis the selected model can handle before tool output and history exhaust its loaded context.
+For students who finish installing Ghidra, we chose executables that already come with the operating system. On Windows, students can use `whoami.exe` to trace a documented option and compare the result with the utility's help. On macOS, they can use `/bin/echo` to find the code that suppresses the newline for `-n` and check the output byte by byte. This removes the need to distribute or compile a target binary. The setup for the native provider still depends on the platform, and the source contains no completed student analysis of either executable.
+
+The November 19 announcement draft suggested Qwen3.8-27B at Q4 or better for students with enough RAM or VRAM and mentioned a later class demonstration of practical uses. It gives neither the original classroom model nor a comparative measurement. The export preserves the draft and gives no posting or later demonstration result.

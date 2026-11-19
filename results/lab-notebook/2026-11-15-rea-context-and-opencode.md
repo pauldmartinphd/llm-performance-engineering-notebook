@@ -58,6 +58,8 @@ The recommendation was to retain LM Studio where it already loaded the model and
 
 ## Verification still needed
 
+The November 16 follow-up clarified where to register REA for OpenCode Desktop. OpenCode starts the REA MCP server, and LM Studio supplies the model over its API. For native analysis, Ghidra runs through REA's provider. The proposed Windows and Mac procedure checks the provider, reruns REA setup for OpenCode with the Ghidra and Java paths in the same terminal, then restarts Desktop. This matters because Desktop can start with a different environment from the shell. [Student setup and verification sequence](../teaching/2026-11-16-rea-workshop/follow-up.md)
+
 Registration, process connectivity, tool discovery, a real tool call, and useful analysis are separate checkpoints. A model identifying its own backend is not sufficient evidence of which endpoint supplied the answer; the selected provider and LM Studio request activity need to agree. Likewise, a listed MCP server does not prove that the native decompiler runs.
 
 The useful follow-up is a bounded analysis with the exact model and loaded context recorded, actual schema/request sizes, successful tool outputs, and any compaction event preserved. That would test whether OpenCode improves this workflow. No such comparison was performed while adding these notes.

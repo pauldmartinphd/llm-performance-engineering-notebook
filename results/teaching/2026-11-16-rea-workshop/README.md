@@ -1,10 +1,10 @@
 # Local AI-assisted reverse engineering: team workshop
 
-[Notebook record](../../lab-notebook/2026-11-16-rea-classroom-demo.md) · [Instructor notes and native exercise](instructor/README.md)
+[Notebook record](../../lab-notebook/2026-11-16-rea-classroom-demo.md) · [Student follow-up](follow-up.md) · [Instructor notes and native exercise](instructor/README.md)
 
 **Format:** 75-minute instructor-led demonstration; Windows and macOS; one capable computer per team. No grading, submission, or formal deliverable.
 
-**Status:** This guide consolidates the November 15–16 planning conversation. The commands and version references below preserve that plan; they are not a newly validated installation recipe. The conversation did not supply an exact model, successful OpenCode/REA diagnostic, or classroom result. Check the selected releases on representative machines before using the guide again.
+**Status:** This guide uses the revised November 16 plan. The live sequence starts with the Notes example and leaves Ghidra for the end. Some students needed help finishing setup. The record gives no team-by-team results or successful native analysis.
 
 The goal is to see how a local model can direct a real software investigation and then check its conclusions against evidence. OpenCode runs the agent loop, LM Studio serves the model, REA provides MCP analysis tools, and Ghidra performs native analysis when required. OpenCode connects separately to LM Studio and REA. **Do not install Hopper for this workshop.**
 
@@ -18,7 +18,7 @@ Prepare a USB drive with:
 - LM Studio installers for the required platforms.
 - The selected Ghidra release ZIP and full JDK installers for Windows x64, macOS ARM64, and Intel Mac where needed.
 - The REA Notes sample ZIP.
-- Optional native license-checker binaries built for each platform.
+- Optional native license-checker binaries for the instructor exercise. Students can also use the built-in targets in the [follow-up](follow-up.md#inspect-a-program-already-on-your-computer).
 
 The proposed drive format was exFAT to accommodate both operating systems and model files larger than 4 GB. Copy model files to local storage before loading them. A Windows example in the source imported from a USB drive letter; the sequence here instead copies first, consistent with the stated preparation plan. Node, OpenCode, and REA installation may still need network access, so the USB kit is not a demonstrated fully offline installer.
 
@@ -27,12 +27,12 @@ The proposed drive format was exFAT to accommodate both operating systems and mo
 | 0–5 | Teams and architecture |
 | 5–15 | LM Studio and model |
 | 15–25 | OpenCode connection |
-| 25–40 | Ghidra and REA setup |
-| 40–45 | Verify tool calls |
-| 45–65 | Sample investigation |
-| 65–75 | Compare findings |
+| 25–35 | Install REA and connect it to OpenCode |
+| 35–40 | Verify a REA tool call |
+| 40–60 | Investigate Notes |
+| 60–75 | Compare findings, continue the investigation, or add Ghidra |
 
-Ghidra is part of the intended setup, but a blocked native provider need not stop the JavaScript investigation. If setup is still consuming the activity around minute 40, join a working team or continue with the Notes sample where the MCP connection works. This fallback protects time for investigation rather than grading installation success.
+Start the Notes investigation as soon as the model and MCP connections work. If those connections are still blocked around minute 40, join a working team. Add Ghidra after the Notes investigation if time permits.
 
 ## 1. Start LM Studio and load the model
 
@@ -68,7 +68,7 @@ Invoke-RestMethod http://127.0.0.1:1234/v1/models
 
 ## 2. Install OpenCode and connect the local model
 
-The conversation gave these release-specific installation commands. Refer to the [OpenCode installation guide](https://opencode.ai/docs/) if the chosen release differs.
+OpenCode Desktop is available for Windows and macOS. For the CLI, the commands below are for OpenCode v2. [OpenCode installation guide](https://opencode.ai/docs/#desktop)
 
 macOS with Homebrew:
 
@@ -79,52 +79,23 @@ brew install anomalyco/tap/opencode-v2
 Windows with Node.js/npm already installed:
 
 ```powershell
-npm install --global @opencode/cli
+npm.cmd install --global @opencode/cli
 ```
 
-A standalone Windows binary was also discussed as an alternative. The package names above were not verified by an installation in the source conversation.
-
-On either platform:
+You can also download the standalone Windows CLI from the OpenCode installation guide. Open the workshop folder in Desktop or start the CLI there.
 
 ```sh
 opencode models
 opencode
 ```
 
-The proposed connection used LM Studio discovery at the default endpoint. Select the local model through `/models`. Ask it to explain the difference between disassembly and decompilation. Check the selected provider and LM Studio's request activity rather than relying on the model's statement about its identity.
+OpenCode v2 discovers LM Studio models from the default local server. [OpenCode provider documentation](https://opencode.ai/docs/providers/#runtimes)
+
+Select the local model through `/models`. Ask it to explain the difference between disassembly and decompilation. Check the selected provider and LM Studio's request activity rather than relying on the model's statement about its identity.
 
 **Checkpoint:** OpenCode receives a response from the locally served model. No cloud API key is intended for this route.
 
-## 3. Prepare Java and Ghidra
-
-Use the [Ghidra releases](https://github.com/NationalSecurityAgency/ghidra/releases) and a full [Java JDK](https://adoptium.net/). The conversation referenced Ghidra 12.1.4 and a compatible 64-bit JDK, with JDK 21 discussed as a reference. Treat that as the historical plan, not a guarantee that every newer Ghidra/REA combination accepts the same Java release. Verify both `java` and `javac`.
-
-Windows PowerShell:
-
-```powershell
-java -version
-javac -version
-$env:GHIDRA_INSTALL_DIR = "C:\tools\ghidra_12.1.4_PUBLIC"
-$env:JAVA_HOME = "C:\path\to\jdk"
-$env:REA_ANALYSIS_PROVIDER = "ghidra"
-```
-
-macOS Terminal:
-
-```sh
-java -version
-javac -version
-/usr/libexec/java_home
-export JAVA_HOME=$(/usr/libexec/java_home)
-export GHIDRA_INSTALL_DIR="$HOME/Tools/ghidra_12.1.4_PUBLIC"
-export REA_ANALYSIS_PROVIDER="ghidra"
-```
-
-Replace the paths with the installations on that machine. The Ghidra directory is the extracted installation, not its ZIP. If multiple JDKs are installed, verify that the chosen `JAVA_HOME`, `java`, and `javac` identify a compatible installation rather than assuming the default selector chose it.
-
-The conversation's documentation review described Windows x64 support as experimental/read-only, limited to supported x86/x64 PE files on fixed local NTFS drives. It also described a possible native-decompiler build requirement on macOS, especially Apple Silicon. These restrictions were not tested on class machines. Pretest a representative Windows and Mac installation; do not make a live native build the critical path for the whole room.
-
-## 4. Register REA with OpenCode
+## 3. Register REA with OpenCode
 
 Check the Node installation first:
 
@@ -136,31 +107,29 @@ npx --version
 
 The observed REA installer rejected Node 22.22.3 and printed minima of 22.23.4, 24.22.1, and 26.12.1 for those release lines. Magneto succeeded using Homebrew Node 26.13.1. Check the version actually selected by the shell, not merely the version installed elsewhere.
 
-With the Ghidra environment set in the same terminal, the planned macOS commands were:
+For the Notes example, register REA with OpenCode before configuring a native provider. On macOS:
 
 ```sh
 npx -y rea-agents@latest setup --client opencode
 npx -y rea-agents@latest doctor --client opencode --json
-npx -y rea-agents@latest doctor --provider ghidra --json
 opencode mcp list
 ```
 
-The platform-selector widget in the export did not retain the final Windows command block. The following is a consolidation of those same commands with the conversation's explicit `npx.cmd` workaround for a blocked PowerShell wrapper:
+On Windows, use PowerShell with `npx.cmd` to avoid a blocked PowerShell script wrapper:
 
 ```powershell
 npx.cmd -y rea-agents@latest setup --client opencode
 npx.cmd -y rea-agents@latest doctor --client opencode --json
-npx.cmd -y rea-agents@latest doctor --provider ghidra --json
 opencode mcp list
 ```
 
-Review the setup plan, select OpenCode, preserve unrelated configuration, and decline Hopper. Confirm that the generated MCP process has the Ghidra/JDK environment it needs; environment variables in a terminal do not automatically establish what a separately launched GUI process receives. Restart OpenCode after registration.
+Review the setup plan, select OpenCode, and decline Hopper. Fully quit and reopen OpenCode Desktop after registration. The same client registration serves the CLI or Desktop workflow. With Desktop alone, use the REA diagnostic and check the tool call in the app. The model connection to LM Studio is configured separately. [REA client setup](https://rea.tools/get-started/) · [OpenCode MCP configuration](https://opencode.ai/docs/mcp-servers/)
 
 The historical commands request `latest`, so they do not pin a reproducible REA version. Record the resolved package version during preflight along with OpenCode, LM Studio, Ghidra, Java, Node, and the model identifier.
 
-**Checkpoint:** REA is connected, and Ghidra diagnostics either succeed or identify a specific unresolved native-provider problem. A connected MCP server alone is not a native analysis result.
+**Checkpoint:** OpenCode lists REA as connected. The next check is an actual tool call.
 
-## 5. Observe an actual tool operation
+## 4. Observe an actual tool operation
 
 Start a working directory on macOS:
 
@@ -180,11 +149,11 @@ opencode
 
 Use this prompt:
 
-> Check that Reverse Engineer Anything is connected. Identify the available analysis capabilities and whether Ghidra is configured for native binary analysis. Use actual MCP operations or configuration diagnostics to support the answer; do not assume that an advertised tool is functional.
+> Call a REA tool and show its result. Identify the JavaScript or Electron analysis capabilities we can use on the Notes sample.
 
 Observe the calls and returned evidence together. Explain how the model selected an operation and how OpenCode returned its result to the conversation.
 
-## 6. Investigate the Notes example
+## 5. Investigate the Notes example
 
 Use the [REA Notes sample archive](https://rea.tools/examples/notes-example.zip) and the [guided investigation](https://rea.tools/first-investigation/). The sample can be supplied on the USB drive and extracted locally. The original macOS download sequence was:
 
@@ -208,7 +177,11 @@ Follow up:
 
 This sample is JavaScript/Electron analysis. Completing it does **not** verify Ghidra. The instructor's expected findings and caveats are kept in the [instructor notes](instructor/README.md).
 
-## 7. Optional native investigation
+## 6. Add Ghidra and investigate a native executable
+
+Follow the [Windows or macOS Ghidra setup](follow-up.md#add-ghidra-for-native-analysis) if time remains. To check the complete path through OpenCode, inspect the [built-in Windows or macOS executable](follow-up.md#inspect-a-program-already-on-your-computer). This requires a working provider but no separate target download or build.
+
+### Optional instructor exercise
 
 Use the supplied license-checker executable for the team's platform. Windows x64 needs a PE executable; Apple Silicon needs ARM64 Mach-O for local execution; Intel Mac needs x86-64 Mach-O. Do not distribute the instructor source before this activity.
 

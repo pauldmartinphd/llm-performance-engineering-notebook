@@ -4,6 +4,8 @@ Source: `ChatGPT-Connect LM Studio REA-20261116-1004.md`, supplied by the user. 
 
 Source SHA-256: `017b003c29a96f6049c2ddc12d6e861c758ab94b37bca749c17f07bd7dd0fd3d`.
 
+Extended source: `ChatGPT-Connect LM Studio REA-20261119-1146.md`, from the same conversation, updated November 19 at 10:45:00 and exported at 11:46:01. SHA-256: `cc9010fe7118fdfffadd64fe2c63458322657a4cc1d12005ce727d1abb26b9dd`.
+
 The user clarified that this conversation contains no private material. Exercise names, synthetic key, filenames, and useful commands are therefore retained. Unrelated illustrative web images, signed image URLs, repetitive answer text, and incomplete UI widgets are omitted. This does not change the privacy treatment of earlier supplied documents.
 
 ## Source mapping
@@ -17,12 +19,16 @@ The user clarified that this conversation contains no private material. Exercise
 | November 15, 20:33 | Deliberately vulnerable C exercise, build command, expected cases, and initial assignment; [instructor materials](../../teaching/2026-11-16-rea-workshop/instructor/README.md) |
 | November 16, 09:18–09:22 | Classroom sequence; Ghidra instead of Hopper; Windows and Mac teams; no grading or deliverable |
 | November 16, 09:54–09:58 | 75-minute constraint, teams around capable computers, and model distribution by USB; [classroom record](../../lab-notebook/2026-11-16-rea-classroom-demo.md) and [workshop guide](../../teaching/2026-11-16-rea-workshop/README.md) |
+| November 16, 10:17 | Asked whether REA could run without Ghidra and proposed moving Ghidra to the end; [revised workshop sequence](../../teaching/2026-11-16-rea-workshop/README.md) |
+| November 16, 12:52–13:17 | OpenCode Desktop registration, Hopper host support, and proposed Ghidra connection; [OpenCode record](../../lab-notebook/2026-11-15-rea-context-and-opencode.md) |
+| November 18, 21:48 | Follow-up for students who had not finished, platform-specific Ghidra setup, and built-in targets; [student guide](../../teaching/2026-11-16-rea-workshop/follow-up.md) |
+| November 19, 10:44 | Draft classroom announcement and conditional Qwen3.8-27B suggestion; [student follow-up record](../../lab-notebook/2026-11-16-rea-classroom-demo.md#student-follow-up) |
 
 [Selected excerpts](test-excerpts.md) preserve direct reports and decisions. The C file is extracted from the supplied code block with outer blank lines removed; program text is unchanged. No binary was attached. The context failure has no accompanying request, token count, model identity, or loaded-window value. Installer completion is not a successful model-to-provider analysis.
 
 ## Interpretation and retained limits
 
-The final classroom choices supersede earlier proposals: no Hopper installation for students, no report submission, no grading, mixed Windows/macOS teams, and one capable machine per team. The official JavaScript Notes investigation does not exercise Ghidra. The native exercise remains an optional extension. Neither successful classroom execution nor final selection of a GGUF model is recorded.
+The extended export puts the JavaScript Notes investigation before Ghidra setup. Ghidra remains an optional extension during the workshop and a prerequisite for the follow-up native exercises. The November 18 request reports that some students needed to finish setup. It gives no team counts, completed analyses, or confirmed classroom model. The November 19 text was drafted for Canvas and the export gives no posting confirmation.
 
 The source's expected Notes behavior comes from the earlier assistant's documentation review, not a retained local sample trace. REA version requirements, Windows restrictions, macOS native-decompiler requirements, OpenCode discovery/compaction/Code Mode, and installation package names are preserved as historical claims and examples. They were not freshly verified against upstream documentation in this notebook update. `latest` did not identify a resolved REA version.
 
