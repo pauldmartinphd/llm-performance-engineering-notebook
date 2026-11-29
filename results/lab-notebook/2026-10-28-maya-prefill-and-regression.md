@@ -1,4 +1,4 @@
-# Maya v1.1.30 recovery, prefill tuning, and the later-release regression
+# DeepSeek prefill tuning on Maya v1.1.30
 
 [All lab records](README.md) · [Related experiment: 5](../../investigations/05-tuning-long-prompts.md)
 

@@ -70,7 +70,7 @@ By November 10 we reported both services hosted on Galactus:
 
 Both configs request a 1,048,576-token ceiling and roughly 1 GB of reserve per GPU. That ceiling was not measured end to end. The [deployment record](../results/lab-notebook/2026-11-10-maya-dual-model-production.md) distinguishes the reported operating state, retained experimental configs, and production filenames requested in the conversation.
 
-The result is a practical allocation of the existing hardware. It keeps both large models available and preserves useful individual-model speed. Shared-memory contention under simultaneous generation, very long contexts, and local quality comparisons remain separate experiments.
+With two GPUs per service, both models stay loaded. In separate two-GPU tuning runs, DeepSeek averaged 29.0 generated tokens/s and GLM averaged 21.5. Throughput while both generate, performance at the configured context limit, and the effect of these settings on answer quality remain unmeasured.
 
 ## Terminal and Document Services
 

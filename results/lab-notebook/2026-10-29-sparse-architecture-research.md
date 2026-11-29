@@ -1,4 +1,4 @@
-# Research questions: learned memory, sparse attention sharing, and active experts
+# Open questions about sparse models
 
 [All lab records](README.md) · [Related experiment: 6](../../investigations/06-sharing-galactus.md)
 

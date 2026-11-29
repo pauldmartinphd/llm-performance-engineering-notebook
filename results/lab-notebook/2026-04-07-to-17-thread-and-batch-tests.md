@@ -1,4 +1,4 @@
-# April: thread counts, resident experts, and long-context Qwen tests
+# Tuning Qwen inference on Galactus
 
 [All lab records](README.md) · [Related experiment: 1](../../investigations/01-establishing-a-baseline.md)
 

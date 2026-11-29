@@ -1,4 +1,4 @@
-# GLM-5.3-Flash on two V620s: MTP, reserve reduction, and cancellation
+# Tuning GLM-5.3-Flash on two V620s
 
 [All lab records](README.md) · [Related experiment: 6](../../investigations/06-sharing-galactus.md)
 

@@ -1,4 +1,4 @@
-# Open WebUI: Docling extraction, retrieval settings, and a resolved conversion timeout
+# What Open WebUI sends from an uploaded document
 
 [All lab records](README.md) · [Related experiment: 6](../../investigations/06-sharing-galactus.md)
 

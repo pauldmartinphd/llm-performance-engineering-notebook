@@ -4,11 +4,9 @@
 
 ## Objective
 
-Galactus had four GPUs, yet GLM-5.2 read prompts much more slowly than we expected. The weights were available, the memory channels worked, and the model generated answers. We needed to find where prompt processing was spending its time.
+GLM-5.2 was slow to read prompts on Galactus even with four GPUs available.
 
 Prompt processing is often called **prefill**. It reads the input and builds the state used to generate an answer. Unlike generation, it can process many input tokens together. That should give the GPU enough work to make large matrix operations worthwhile.
-
-The July investigation moved through three questions: were we measuring the intended workload, was work reaching all four GPUs, and was the engine waiting when it could have continued?
 
 ## Effective Batch Size
 
@@ -62,8 +60,4 @@ Those observations narrowed the search. They did not mean that every transfer pa
 
 ## Conclusions
 
-The useful result was a specific prefill improvement on the tested GLM-5.2 build. It was not a general claim that distributing work always helps, or that the patch improved every model.
-
-The investigation also changed our method. We needed to verify the settings the engine actually used, inspect where time could be serialized, and measure the final effect. A better-looking GPU histogram was only an intermediate result.
-
-Later Flash-model comparisons did not isolate this patch on their own builds. The broader matched comparison remained unfinished when the work moved to Maya. The successful July result remains valid within its original conditions.
+The July comparison applies to GLM-5.2. We moved to Maya before testing the same patch in isolation on later Flash models.

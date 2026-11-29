@@ -1,4 +1,4 @@
-# Qwen3.8-27B, oMLX, and chassis comparisons
+# Qwen3.8-27B performance on Magneto
 
 [All lab records](README.md) · [Related experiment: 7](../../investigations/07-other-local-machines.md)
 

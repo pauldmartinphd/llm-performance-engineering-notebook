@@ -1,4 +1,4 @@
-# July 14, 2026 — Diagnostic runs: batches, placement, and hardware monitoring
+# July 14 — Diagnosing slow prompt processing on Galactus
 
 [All lab records](README.md) · [Related experiment: 2](../../investigations/02-following-the-prefill-bottleneck.md)
 

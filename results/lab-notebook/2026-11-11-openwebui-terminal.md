@@ -1,4 +1,4 @@
-# Open WebUI: an isolated terminal, document tools, and file return
+# Returning files from the Open WebUI terminal
 
 [All lab records](README.md) · [Related experiment: 6](../../investigations/06-sharing-galactus.md)
 

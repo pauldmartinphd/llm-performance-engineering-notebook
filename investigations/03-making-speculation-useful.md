@@ -58,8 +58,6 @@ GLM's default run also measured 29.4 tokens/s on an earlier pass. Changing its s
 
 ## Conclusions
 
-Speculation gave useful generation gains in the successful GLM and DeepSeek tests. We retained it where loading and throughput had been verified. We also kept three checks separate: whether the draft loaded, whether it was used, and whether it improved the full request's timing.
-
-The later [two-GPU GLM-Flash tests](../results/lab-notebook/2026-11-09-glm-flash-reserve-and-speculation.md) confirmed active native MTP. They did not include an MTP-off control, so they add evidence of operation rather than another independent speedup measurement.
+The later [two-GPU GLM-Flash tests](../results/lab-notebook/2026-11-09-glm-flash-reserve-and-speculation.md) confirmed that native MTP was active. Measuring its speedup would require a run with MTP disabled.
 
 The [technical speculation note](../takeaways/speculative-decoding.md) retains the cost model and detailed historical results. The next chapter explains why the work moved from integrating llama.cpp patches to using Maya.

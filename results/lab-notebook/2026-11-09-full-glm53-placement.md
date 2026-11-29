@@ -1,4 +1,4 @@
-# Full GLM-5.3 Q4: allocation failures, legal layer boundaries, and a slow working split
+# Fitting full GLM-5.3 Q4 on Galactus
 
 [All lab records](README.md) · [Related experiment: 6](../../investigations/06-sharing-galactus.md)
 

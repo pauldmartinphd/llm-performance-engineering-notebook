@@ -35,7 +35,7 @@ We start with a question and a baseline, then change the setting intended to ans
 
 We keep individual repetitions and any closing baseline. A small difference is less persuasive when the same setup varies by more than that difference. Where a test changes several things at once, we describe the combined result and leave their separate effects unresolved.
 
-We also keep distinct outcomes distinct. Loading successfully is not a throughput result. A failed startup is not a slow completed run. An inactive option is not a benchmark of that feature. A speed test without an accuracy evaluation does not establish quality equivalence.
+We record startup failures and options that failed to activate separately from completed timing runs. A quality comparison requires its own evaluation.
 
 ## Fresh prompts and reused state
 

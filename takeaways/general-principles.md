@@ -1,20 +1,20 @@
 # Findings
 
-The experiments established useful gains on specific local configurations. This page gives the result, the reason it matters, and the boundary of the evidence. The [Experiments](../investigations/README.md) explain the full sequence. The [lab notebook](../results/lab-notebook/README.md) retains every test.
+The [experiments](../investigations/README.md) trace how each investigation developed. The dated [lab notebook](../results/lab-notebook/README.md) records the conditions for each measurement.
 
 ## 1. Large models can be useful without fitting in GPU memory
 
 Galactus has about 120 GB of usable GPU memory across four V620s, far less than the weight size of several tested models. With system RAM holding the remaining data, Maya's October 23 tests nevertheless reached **31.6 generated tokens/s for GLM-5.3-Flash** and **29.3 for DeepSeek-V4.1-Flash** in separate runs.
 
-This matters because model capacity is not set by VRAM alone. The engine's placement, caching, CPU work, and speculative path determine whether the larger model is practical to use. The tests do not show those rates under simultaneous load, and the two model workloads were different.
+The workloads differed between models. Both ran individually.
 
 [Experiment and controls](../results/lab-notebook/2026-10-23-maya-glm53-speculation.md) · [Why the work moved to Maya](../investigations/04-from-the-fork-to-maya.md)
 
-## 2. Verifying the effective batch revealed a large prefill opportunity
+## 2. GLM-5.2 read the prompt faster with a larger microbatch
 
 In the July GLM-5.2 ladder, GPU operation offload processed an 8192-token prompt at **25.90 tokens/s with microbatch 512** and **104.97 with microbatch 8192**. At the smaller batch, offload was slower than the CPU-expert control. At the larger batch, it was about three times as fast as that control.
 
-Larger batches let the engine reuse transferred weights for more work. The important finding was not simply “use the largest batch.” It was that the original tests had exercised a smaller effective batch than intended. Correcting that measurement changed which optimization was worth pursuing.
+Larger batches let the engine reuse transferred weights. The early tests had used a smaller microbatch than the one requested.
 
 [Complete ladder](../results/lab-notebook/2026-07-14-1108-v3-diagnostic-run.md#follow-up-tests-and-hardware-monitoring) · [Scheduler investigation](../investigations/02-following-the-prefill-bottleneck.md)
 
@@ -22,15 +22,15 @@ Larger batches let the engine reuse transferred weights for more work. The impor
 
 The July scheduler experiment improved GLM-5.2 prefill from **104.97 to 119.36 tokens/s**, a **13.7% gain**, by combining distributed offload with removal of a routing-index readback wait. Distributing the work alone reached 105.71, with little practical gain.
 
-The result separated a visible placement change from a useful speed change. It supports examining dependencies across the whole execution path. It establishes this patch's benefit on the tested July build, not on every later model or engine. Decode did not show a measured gain from the prefill patch.
+Token generation held at 5.51 tokens/s in the matched comparison.
 
 [Patch experiment](../results/lab-notebook/2026-07-21-prefill-patch.md) · [Exact edits](../patches/prefill/README.md)
 
 ## 4. Speculative decoding gave useful generation gains
 
-Maya's GLM-Flash comparison measured **19.9 tokens/s without speculation and 31.6 with it**, a **58.8% gain**. DeepSeek's separate DSpark calibration measured **21.2 and 29.3**, a **38% gain**. Earlier common-build tests also recorded useful MTP and DSpark generation results.
+Maya's GLM-Flash comparison measured **19.9 tokens/s without speculation and 31.6 with it**, a **58.8% gain**. DeepSeek's separate DSpark calibration measured **21.2 and 29.3**, a **38% gain**.
 
-Drafting can reduce the number of expensive target steps per output token. It also adds work. The draft-length tests showed why acceptance percentage alone does not identify the fastest setting. The gains above are within each test; they are not a ranking between models.
+The draft model costs time per step. In the draft-length tests, a higher acceptance rate did not always produce more tokens per second.
 
 [Speculation chapter](../investigations/03-making-speculation-useful.md) · [October A/B and calibration](../results/lab-notebook/2026-10-23-maya-glm53-speculation.md)
 
@@ -38,13 +38,11 @@ Drafting can reduce the number of expensive target steps per output token. It al
 
 The October 28 sweep selected **32K chunks and an 800 MiB transfer ring**. At a 64K prompt target, it reached about **480 tokens/s**, compared with **434** for the opening baseline. The roughly 11% improvement corresponds to about 14 seconds less prefill time for that input length, using the rounded rates.
 
-The repeated closing baseline stayed close to the opening one. Later fresh production requests remained near the selected range. The benefit depended on the combination of chunk and ring size; it was not a general result for every larger buffer.
+Repeating the original settings at the end reproduced the opening baseline. Later production runs with fresh requests stayed near the selected rate.
 
 [Full sweep](../results/lab-notebook/2026-10-28-maya-prefill-and-regression.md) · [Long-prompt chapter](../investigations/05-tuning-long-prompts.md)
 
 ## Later operating choices with more limited evidence
-
-These results informed the current service, but need more testing before they support strong claims about repeatability or answer quality.
 
 | Choice | What the tests showed | What remains unresolved |
 |---|---|---|

@@ -1,4 +1,4 @@
-# July 14, 2026 (morning) — Baselines, memory bandwidth, and the first diagnostic script
+# July 14 morning — Measuring memory bandwidth on Galactus
 
 [All lab records](README.md) · [Related experiment: 1](../../investigations/01-establishing-a-baseline.md)
 

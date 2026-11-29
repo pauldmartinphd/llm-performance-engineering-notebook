@@ -1,4 +1,4 @@
-# Open WebUI: working configuration, Code Interpreter regression, and remaining work
+# Restoring Open WebUI responses
 
 [All lab records](README.md) · [Related experiment: 6](../../investigations/06-sharing-galactus.md)
 

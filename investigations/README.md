@@ -1,6 +1,6 @@
 # Experiments
 
-We tested hardware limits, prefill scheduling, speculative decoding, inference engines, and dual-model deployment. These accounts connect the results and decisions; the [Lab Notebook](../results/lab-notebook/README.md) contains the dated records.
+Each chapter follows one investigation. The [lab notebook](../results/lab-notebook/README.md) has the dated runs.
 
 | Experiment | Question | Result |
 |---|---|---|
@@ -12,12 +12,12 @@ We tested hardware limits, prefill scheduling, speculative decoding, inference e
 | [6. Dual-Model Deployment](06-sharing-galactus.md) | How much performance must we give up to keep both models available? | Two V620s per model, with GLM-Flash INT8 KV |
 | [7. Unified-Memory Systems](07-other-local-machines.md) | What changes when CPU and GPU share memory? | Separate oMLX and Gufo records, with hardware-specific lessons |
 
-The experiments overlap in time. [Findings](../takeaways/general-principles.md), [unsuccessful approaches](../takeaways/refuted-hypotheses.md), and [measurement methods](../results/methodology.md) summarize the supporting evidence.
+For individual results, see the [findings](../takeaways/general-principles.md) and [unsuccessful approaches](../takeaways/refuted-hypotheses.md). The [measurement guide](../results/methodology.md) explains the controls.
 
 ## Open Questions
 
-The selected service raises three immediate measurement questions: how the precision settings affect answer quality, what happens when both models generate at once, and how performance changes beyond the tested prompt lengths. The current configuration alone cannot answer them.
+We have yet to measure throughput with both models generating at once. The effects of precision on answer quality and of longer prompts on throughput also remain open.
 
-The older patch work also lacks a matched comparison across the later models and builds. That is unfinished evidence, not a claim that the old patch remains the best next engineering task. Similarly, the alternative Qwen/R9700 layouts and speech/OCR services remain proposals until they have their own runs.
+Later models still lack a matched test of the original scheduler patch. The alternative Qwen/R9700 layouts and speech/OCR services are proposals.
 
 The dated records retain the questions that were open at each stage. A historical plan is not automatically the current work queue.

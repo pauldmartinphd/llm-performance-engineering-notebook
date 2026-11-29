@@ -57,7 +57,7 @@ The spreads are reproduced as llama-bench printed them. They are not confidence 
 
 ## Conclusions
 
-We now had two references: the measured bandwidth of the machine and a common inference baseline. They answered different questions. STREAM showed what the memory system could sustain under regular access. The model benchmarks showed what the full engine achieved with routing, arithmetic, transfers, and synchronization included.
+STREAM measured sustained bandwidth under regular memory access. The five-model benchmark included the overhead of routing and moving expert weights during inference.
 
 The next question was why prompt processing made such poor use of four GPUs. That required following the software's execution path, rather than assuming the hardware was already at its limit.
 

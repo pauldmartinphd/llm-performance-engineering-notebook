@@ -1,4 +1,4 @@
-# Open WebUI and Maya: service startup, network isolation, and HTTPS
+# Connecting Open WebUI to Maya
 
 [All lab records](README.md) · [Related experiment: 6](../../investigations/06-sharing-galactus.md)
 

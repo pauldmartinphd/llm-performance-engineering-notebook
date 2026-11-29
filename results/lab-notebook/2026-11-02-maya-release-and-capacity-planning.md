@@ -1,4 +1,4 @@
-# Maya releases, memory budgets, and alternative deployment plans
+# Planning memory allocation for Maya
 
 [All lab records](README.md) · [Related experiment: 6](../../investigations/06-sharing-galactus.md)
 

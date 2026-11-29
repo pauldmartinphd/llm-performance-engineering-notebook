@@ -1,4 +1,4 @@
-# Hermes research: DDGS runtime repair, Qwen delegation, and incomplete recovery
+# Testing search and delegation in Hermes
 
 [All lab records](README.md) · [Related experiment: 7](../../investigations/07-other-local-machines.md)
 

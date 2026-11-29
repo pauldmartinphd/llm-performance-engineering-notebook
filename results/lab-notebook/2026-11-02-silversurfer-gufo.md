@@ -1,4 +1,4 @@
-# November 1–3: Gufo on SilverSurfer, memory allocation, and Jan
+# Running Gufo on SilverSurfer
 
 [All lab records](README.md) · [Related experiment: 7](../../investigations/07-other-local-machines.md)
 

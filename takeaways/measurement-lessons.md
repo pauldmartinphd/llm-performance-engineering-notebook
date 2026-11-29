@@ -20,8 +20,8 @@ These behaviors were observed in the llama.cpp builds used for the experiments. 
 ## Diagnosing placement and bandwidth
 
 - Run STREAM with the RFO correction to find our true memory bandwidth: multiply Scale by 1.5 and Add and Triad by 4/3, and apply no correction to Copy if it compiled to non-temporal stores. We check the generated stores before applying the correction; an adjusted result above the theoretical limit indicates a problem with the assumed traffic model. See [../experiments/galactus-diag.sh](../experiments/galactus-diag.sh) and [../hardware/galactus/galactus_triad.txt](../hardware/galactus/galactus_triad.txt).
-- Run `GGML_SCHED_DEBUG=2 ... -v` and count the split histogram (`grep '## SPLIT' | sort | uniq -c`). This shows whether the scheduler concentrates the offload on one card, and whether the placement behavior addressed by the [prefill patch](../patches/prefill/README.md) is present. It does not establish a throughput gain.
-- Check the histogram and throughput separately. Equal placement establishes that the scheduler changed; it does not establish that prefill became faster.
+- Run `GGML_SCHED_DEBUG=2 ... -v` and count the split histogram (`grep '## SPLIT' | sort | uniq -c`). This shows whether the scheduler concentrates the offload on one card, and whether the placement behavior addressed by the [prefill patch](../patches/prefill/README.md) is present.
+- Time the same prompt before and after the change to measure the throughput difference.
 
 ## Speculative decode
 

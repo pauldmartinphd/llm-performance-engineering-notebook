@@ -1,4 +1,4 @@
-# Agent harnesses: tools, model compatibility, and execution boundaries
+# Testing tool access in agent harnesses
 
 [All lab records](README.md) · [Related experiment: 7](../../investigations/07-other-local-machines.md)
 
