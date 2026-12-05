@@ -96,9 +96,11 @@ The [Experiments](../../investigations/README.md) connect the tests and decision
 | Nov 15–16 | [REA context overflow and the proposed OpenCode workflow](2026-11-15-rea-context-and-opencode.md) | Reported overflow; compact schemas, bounded results, compaction, and the distinction between model serving and agent orchestration. |
 | Nov 16–19 | [A 75-minute team demonstration of local AI-assisted reverse engineering](2026-11-16-rea-classroom-demo.md) | Notes-first workshop with Ghidra deferred, plus follow-up setup and built-in native examples for Windows and macOS. |
 
+## December 2026
 
 | Date or period | Record | Summary |
 |---|---|---|
+| Dec 3–4 | [Fitting full GLM-5.3 to Galactus](2026-12-03-to-04-maya-full-glm53-retest.md) | Tuned the full Q4 pack on four V620s with Maya v1.1.93. Median decode rose from 7.2 to 8.9 tokens/s and 8K prefill from 44 to 96. Validated fresh inputs through 128K with 1M configured. |
 
 ## Supporting material
 

@@ -18,6 +18,10 @@ The first config failed loading. The automatic split loaded but generated only 3
 
 The corrected split made the benchmark complete, but the measured setup was too slow for the intended use. We stopped the remaining full-model matrix and returned to Flash. The generic initial memory error and later watchdog do not independently establish every underlying failure mechanism.
 
+## December follow-up
+
+We revisited the full model on Maya v1.1.93, tuned the four-card split and expert placement, and selected a configuration with 8.9 tokens/s median decode and 96 tokens/s at 8K prefill. The selected fit completed a fresh 128K prompt. [December retest](2026-12-03-to-04-maya-full-glm53-retest.md)
+
 ## Detailed record
 
 **Experiments: November 9, 2026.**

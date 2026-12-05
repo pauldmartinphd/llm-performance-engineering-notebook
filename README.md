@@ -30,7 +30,7 @@ We later combined AMD and model-support work in an experimental fork called llam
 
 On October 23, Project Maya generated 31.6 tokens/s with GLM-5.3-Flash and 29.3 tokens/s with DeepSeek-V4.1-Flash in separate four-GPU tests. The later tests focused on long prompts, expert-cache memory, precision settings, and dividing the four GPUs between two models. Separate notebook branches cover oMLX on an M2 Max laptop and Gufo on a Ryzen AI Max+ laptop.
 
-## Current Configuration
+## November Dual-Model Configuration
 
 As reported on November 10, 2026, we host two Maya services:
 
@@ -40,6 +40,10 @@ As reported on November 10, 2026, we host two Maya services:
 | GLM-5.3-Flash | 2–3 | UD-Q4_K_XL weights, native MTP, INT8 streaming KV |
 
 The [deployment record](results/lab-notebook/2026-11-10-maya-dual-model-production.md) gives the settings for each model. We timed them separately and tested prompts shorter than the configured one-million-token limit. Answer quality at the selected precision settings remains unmeasured.
+
+## December Full GLM-5.3 Retest
+
+On December 3–4, we fitted full GLM-5.3 UD-Q4_K_XL across all four V620s on Maya v1.1.93, with system RAM holding the remaining experts. The selected configuration reached **8.9 tokens/s median decode** and **96 tokens/s at 8K prefill**. It retained a 1,048,576-token configured capacity and completed a fresh 131,072-token prompt at **85.90 tokens/s**. The record documents the standalone benchmark and the settings selected for serving. [December retest](results/lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md)
 
 ## Supporting Material
 

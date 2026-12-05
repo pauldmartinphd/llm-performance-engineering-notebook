@@ -13,7 +13,9 @@ Both models use Project Maya, with a separate pair of V620s for each. Their test
 
 The [deployment record](lab-notebook/2026-11-10-maya-dual-model-production.md) gives the reported operating state and retained settings. A configured one-million-token ceiling is not a measured million-token result. The FP16-output and INT8-KV tests also lack a local answer-quality comparison.
 
-The [full GLM-5.3 experiment](lab-notebook/2026-11-09-full-glm53-placement.md) is separate from Flash. Its corrected four-GPU split completed at 6.7 tokens/s mean generation and 47 tokens/s at 8K prefill. We returned to Flash for the intended daily use.
+## Full GLM-5.3 on four V620s
+
+The [November placement test](lab-notebook/2026-11-09-full-glm53-placement.md) completed at 6.7 tokens/s mean generation and 47 tokens/s at 8K prefill. In December, we retested the full UD-Q4_K_XL pack on Maya v1.1.93. On that build, fitting the layer split, prefill pipeline, CPU pool and expert placement to Galactus raised median decode from **7.2 to 8.9 tokens/s** and 8K prefill from **44 to 96 tokens/s**. The selected fit completed a fresh 131,072-token prompt at **85.90 tokens/s**. Its configured capacity was 1,048,576 tokens. [December retest and settings](lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md)
 
 ## Earlier Galactus common baseline
 
