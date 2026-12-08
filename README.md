@@ -6,9 +6,24 @@ We measure how fast large language models run when some of their weights must st
 
 | Section | Content |
 |---|---|
+| [Results by Model](results/README.md) | Measurements across Galactus and other machines |
 | [Lab Notebook](results/lab-notebook/README.md) | Dated experiments and results |
 | [Experiments](investigations/README.md) | Connected accounts of the tests and decisions |
 | [Findings](takeaways/general-principles.md) | Measured gains and limitations |
+
+## Open-Weight Model Results on Galactus
+
+We tested these models with Project Maya on Radeon Pro V620 GPUs. All rates are in tokens/s.
+
+| Model | Tested setup | Short decode | Prefill at 32K | Decode after 32K |
+|---|---|---:|---:|---:|
+| [GLM-5.3-Flash](results/glm-5.3-flash.md) | 2 V620s, `UD-Q4_K_XL`, MTP, INT8 streaming KV for the 32K run | 21.5 mean (FP16 KV) | 292.0 mean | 22.1 mean |
+| [DeepSeek-V4.1-Flash-1017](results/deepseek-v4.1-flash.md) | 2 V620s, `UD-Q8_K_XL`, DSpark, FP16-output prefill for the 32K run | 29.0 mean | 589.70 median | 28.60 median |
+| [GLM-5.3 (full)](results/lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md) | 4 V620s, `UD-Q4_K_XL`, MTP, tuned layer split and expert profile | 8.9 median | 100.01 | 6.10 |
+
+The short decode figures come from separate built-in benchmarks. The two Flash runs used 32K prompt targets. Full GLM used one exact 32,768-token input. The runs used different prompts, Maya builds, and GPU allocations. Answer quality at these settings remains unmeasured. [GLM-Flash KV test](results/lab-notebook/2026-11-09-glm-flash-kv-cache.md) · [DeepSeek prefill test](results/lab-notebook/2026-11-09-deepseek-fp16-prefill.md)
+
+The November 10 setup hosted DeepSeek on GPUs 0–1 and GLM-Flash on GPUs 2–3. The December retest used all four GPUs for full GLM-5.3, raising 8K prefill from 44 to 96 tokens/s on Maya v1.1.93. All three configurations requested a 1,048,576-token capacity. The full-model retest completed a fresh 131,072-token prompt at 85.90 tokens/s. [November deployment](results/lab-notebook/2026-11-10-maya-dual-model-production.md) · [December retest](results/lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md)
 
 ## Purpose
 
@@ -29,21 +44,6 @@ The July GLM-5.2 investigation found two prefill problems: tests had used a smal
 We later combined AMD and model-support work in an experimental fork called llamda. Its revision-identified benchmarks were nearly the same as upstream llama.cpp. We kept the work as an experiment and withdrew the performance announcement.
 
 On October 23, Project Maya generated 31.6 tokens/s with GLM-5.3-Flash and 29.3 tokens/s with DeepSeek-V4.1-Flash in separate four-GPU tests. The later tests focused on long prompts, expert-cache memory, precision settings, and dividing the four GPUs between two models. Separate notebook branches cover oMLX on an M2 Max laptop and Gufo on a Ryzen AI Max+ laptop.
-
-## November Dual-Model Configuration
-
-As reported on November 10, 2026, we host two Maya services:
-
-| Service | GPUs | Selected configuration |
-|---|---|---|
-| DeepSeek-V4.1-Flash-1017 | 0–1 | UD-Q8_K_XL weights, DSpark, FP16-output prefill |
-| GLM-5.3-Flash | 2–3 | UD-Q4_K_XL weights, native MTP, INT8 streaming KV |
-
-The [deployment record](results/lab-notebook/2026-11-10-maya-dual-model-production.md) gives the settings for each model. We timed them separately and tested prompts shorter than the configured one-million-token limit. Answer quality at the selected precision settings remains unmeasured.
-
-## December Full GLM-5.3 Retest
-
-On December 3–4, we fitted full GLM-5.3 UD-Q4_K_XL across all four V620s on Maya v1.1.93, with system RAM holding the remaining experts. The selected configuration reached **8.9 tokens/s median decode** and **96 tokens/s at 8K prefill**. It retained a 1,048,576-token configured capacity and completed a fresh 131,072-token prompt at **85.90 tokens/s**. The record documents the standalone benchmark and the settings selected for serving. [December retest](results/lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md)
 
 ## Supporting Material
 
