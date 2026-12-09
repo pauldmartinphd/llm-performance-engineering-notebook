@@ -11,19 +11,22 @@ We measure how fast large language models run when some of their weights must st
 | [Experiments](investigations/README.md) | Connected accounts of the tests and decisions |
 | [Findings](takeaways/general-principles.md) | Measured gains and limitations |
 
-## Open-Weight Model Results on Galactus
+## Open-Weight Model Results
 
-We tested these models with Project Maya on Radeon Pro V620 GPUs. All rates are in tokens/s.
+The Galactus rows use Project Maya on Radeon Pro V620 GPUs. The MacBook run reports an engine selection of `Auto`. All rates are in tokens/s.
 
 | Model | Tested setup | Short decode | Prefill at 32K | Decode after 32K |
 |---|---|---:|---:|---:|
 | [GLM-5.3-Flash](results/glm-5.3-flash.md) | 2 V620s, `UD-Q4_K_XL`, MTP, INT8 streaming KV for the 32K run | 21.5 mean (FP16 KV) | 292.0 mean | 22.1 mean |
 | [DeepSeek-V4.1-Flash-1017](results/deepseek-v4.1-flash.md) | 2 V620s, `UD-Q8_K_XL`, DSpark, FP16-output prefill for the 32K run | 29.0 mean | 589.70 median | 28.60 median |
 | [GLM-5.3 (full)](results/lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md) | 4 V620s, `UD-Q4_K_XL`, MTP, tuned layer split and expert profile | 8.9 median | 100.01 | 6.10 |
+| [Qwen4-35B-A3B](results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) | MacBook, `oQ8e-mtp`, Code (Python) | 73.0 (1K prompt) | 652.5 | 52.6 |
 
-The short decode figures come from separate built-in benchmarks. The two Flash runs used 32K prompt targets. Full GLM used one exact 32,768-token input. The runs used different prompts, Maya builds, and GPU allocations. Answer quality at these settings remains unmeasured. [GLM-Flash KV test](results/lab-notebook/2026-11-09-glm-flash-kv-cache.md) · [DeepSeek prefill test](results/lab-notebook/2026-11-09-deepseek-fp16-prefill.md)
+The Galactus short decode figures come from separate built-in benchmarks. The two Flash runs used 32K prompt targets. Full GLM used one exact 32,768-token input. The MacBook rates come from one single-request sweep. The runs used different prompts, software, and hardware. Answer quality at these settings remains unmeasured. [GLM-Flash KV test](results/lab-notebook/2026-11-09-glm-flash-kv-cache.md) · [DeepSeek prefill test](results/lab-notebook/2026-11-09-deepseek-fp16-prefill.md)
 
 The November 10 setup hosted DeepSeek on GPUs 0–1 and GLM-Flash on GPUs 2–3. The December retest used all four GPUs for full GLM-5.3, raising 8K prefill from 44 to 96 tokens/s on Maya v1.1.93. All three configurations requested a 1,048,576-token capacity. The full-model retest completed a fresh 131,072-token prompt at 85.90 tokens/s. [November deployment](results/lab-notebook/2026-11-10-maya-dual-model-production.md) · [December retest](results/lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md)
+
+On the MacBook, Qwen4 processed a 64K prompt at 586.9 tokens/s and generated at 48.5 tokens/s, with 40.0 GB of reported peak memory. The 8× batch reported 90.8 tokens/s generation and a 16.10-second average wait to first token. [Full MacBook results](results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md)
 
 ## Purpose
 

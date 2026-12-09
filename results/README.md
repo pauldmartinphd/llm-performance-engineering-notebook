@@ -35,6 +35,7 @@ The baseline spreads are printed llama-bench values. The speculative figures use
 
 | Machine and model | Retained result | What it supports |
 |---|---|---|
+| [MacBook: Qwen4-35B-A3B-oQ8e-mtp](lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) | Single requests from 1K to 64K. At 32K, 652.5 tokens/s prefill and 52.6 generation. At 64K, 40.0 GB peak memory. | Python benchmark with engine set to `Auto`. The 8× batch reported 90.8 tokens/s generation. |
 | [Magneto: Qwen3.8-27B with oMLX](qwen-3.8-27b.md) | Initial 4K baseline: 156.1 tokens/s prefill, 16.4 generation; later screenshot: 171.0 / 16.9 | Local M2 Max observations; ANE, MTP, thermal state, and recipe differences need to be kept explicit |
 | [SilverSurfer: Qwen3.8-Flash-Next with Gufo](qwen-3.8-flash-next.md) | 318 generated tokens at 29.85 tokens/s on battery, after a 63-token prompt | Direct timing JSON for one successful request; longer Jan rates remain attachment-summary evidence |
 

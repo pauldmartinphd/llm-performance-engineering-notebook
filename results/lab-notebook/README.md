@@ -101,6 +101,7 @@ The [Experiments](../../investigations/README.md) connect the tests and decision
 | Date or period | Record | Summary |
 |---|---|---|
 | Dec 3–4 | [Fitting full GLM-5.3 to Galactus](2026-12-03-to-04-maya-full-glm53-retest.md) | Tuned the full Q4 pack on four V620s with Maya v1.1.93. Median decode rose from 7.2 to 8.9 tokens/s and 8K prefill from 44 to 96. Validated fresh inputs through 128K with 1M configured. |
+| Dec 8 report | [Qwen4-35B-A3B on the MacBook](2026-12-08-macbook-qwen4-35b-benchmark.md) | Python prompt sweep from 1K to 64K and 1×–8× batching. At 32K, 652.5 tokens/s prefill and 52.6 generation. |
 
 ## Supporting material
 
