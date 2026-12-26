@@ -70,7 +70,7 @@ I set the context limit to 1,048,576 tokens and reserved about 1 GB per GPU for 
 
 In separate two-GPU tuning runs, DeepSeek averaged 29.0 generated tokens/s and GLM averaged 21.5. I could now leave both models loaded. I still had to measure how quickly they could answer simultaneous requests, how well they answered them and how much context I could actually use.
 
-The next problem was particularly interesting to me as a privacy researcher. Once I gave either model access to a terminal, a document collection or a search engine, what it could do with my data depended in large part on [the software that executed its requests](../results/lab-notebook/2026-11-04-to-08-harness-tools-and-isolation.md).
+Giving the models access to a terminal, a document collection and a search engine raised a privacy question. I needed to determine which files [the software executing each request](../results/lab-notebook/2026-11-04-to-08-harness-tools-and-isolation.md) could read and what information it could send to an external service.
 
 ## Terminal and Document Services
 

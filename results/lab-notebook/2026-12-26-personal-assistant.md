@@ -6,7 +6,7 @@
 
 ## Objective
 
-I built [Galactus](../../hardware/galactus/README.md) to host a personal AI assistant for the research and open source development I do at [Technicomp Labs](https://technicomplabs.io/). I have met that objective. By the end of 2026 I plan to switch from Claude to my local assistant for help developing Technicomp Benchtop Linux.
+My original objective was to host a personal AI assistant on [Galactus](../../hardware/galactus/README.md) for my research and open source projects at [Technicomp Labs](https://technicomplabs.io/). I can now use it to search documents, run code and examine the results on my own hardware. By the end of 2026 I plan to switch from Claude to my local assistant for help developing Technicomp Benchtop Linux.
 
 ## Technicomp Benchtop Linux
 
@@ -22,9 +22,11 @@ The [Kimi and Qwen experiments](2026-03-23-galactus-build.md) showed how much re
 
 For development, the agent framework also needs to retrieve the files that correspond to the revision I am testing. For example, on [December 5](https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/Build%20Log/2026-12-05.md) I retired the self-installing image and its `tik` installer. When I ask about a particular build, I need the assistant to determine which installer that build used and cite the corresponding configuration.
 
-My decision to switch is based on the utility of the system for my own projects. The notebook contains no controlled comparison with Claude on Benchtop Linux development tasks. The [December delegation test](2026-12-10-hermes-delegation.md) measured a tool inventory, and the [inference benchmarks](../README.md) measured prompt processing and generation. I have yet to measure the effect of using the assistant on the time I spend on development tasks.
+My decision to switch is based on the utility of the system for my own projects. The notebook contains no controlled comparison with Claude on Benchtop Linux development tasks. The [December delegation test](2026-12-10-hermes-delegation.md) measured a tool inventory, and the [inference benchmarks](../README.md) measured prompt processing and generation. Neither test measured how long it took me to complete a development task.
 
 ## Further measurements
+
+I am continuing to measure inference performance as I distribute the work among models on several servers. I also want to determine how the choice of model and the tools available to it affect the accuracy of an answer and the time I spend checking it.
 
 For a development task I would record the source revision, the question I was investigating, the information available to the assistant and the evidence I used to evaluate its response. I would include the time I spent checking the explanation, correcting any errors and testing the change. This would allow me to distinguish a reduction in inference time from a reduction in the time it takes me to complete the task.
 

@@ -2,7 +2,7 @@
 
 [Notebook](../README.md) · [Results by model](../results/README.md) · [Results by machine](../hardware/README.md) · [Lab notebook](../results/lab-notebook/README.md) · [Investigations](../investigations/README.md)
 
-I met my objective of hosting a personal AI assistant for my research and open source projects. The [December 26 entry](../results/lab-notebook/2026-12-26-personal-assistant.md) records my decision to use the system for assistance in developing Technicomp Benchtop Linux. The measurements below establish the effects of specific hardware and software changes. They do not establish how the system compares with Claude on development tasks.
+The measurements below show how changes to the hardware and software affected inference on my machines. I am still investigating [how those changes affect the time I spend on a research task](../investigations/08-research-agents.md). My [decision to use the assistant for Technicomp Benchtop Linux development](../results/lab-notebook/2026-12-26-personal-assistant.md) reflects my experience with the system. I have yet to conduct a controlled comparison with Claude on development tasks.
 
 ## Expert placement and host memory
 

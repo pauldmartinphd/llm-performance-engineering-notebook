@@ -2,9 +2,9 @@
 
 [Previous investigation](08-research-agents.md) · [Investigations](README.md) · [Machines](../hardware/README.md) · [Findings](../takeaways/general-principles.md)
 
-I have met my original objective of hosting a personal assistant for my open source and research projects. The [December 26 entry](../results/lab-notebook/2026-12-26-personal-assistant.md) describes my decision to use the system for assistance in developing Technicomp Benchtop Linux.
+I am extending my local assistant across several servers. I want to determine which requests I can assign to a smaller model, how that affects response time and whether I get an answer of comparable quality. I also need to establish what information each model and each external service receives.
 
-I am extending the system across several servers to evaluate a separate hypothesis. A combination of smaller models may be able to provide assistance of comparable quality to a single larger model in less time if I can identify which requests require the larger model. In this investigation I also consider the information each model and each external service needs to receive.
+My [decision to use the assistant for Technicomp Benchtop Linux development](../results/lab-notebook/2026-12-26-personal-assistant.md) gives me a set of tasks for this comparison. The [installation records](#proposed-software-development-test), for example, let me check an answer against a configuration I tested myself.
 
 ## Configurations tested
 

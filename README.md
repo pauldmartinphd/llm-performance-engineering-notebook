@@ -4,6 +4,10 @@ I am a computer scientist and have been an open source enthusiast for 25 years. 
 
 I built [Galactus](hardware/galactus/README.md) to host a personal AI assistant for my research and software development projects. I wanted to run the models on hardware I own, examine and modify the software that runs them, and control what information I disclose to third parties.
 
+## Reading the notebook
+
+[Results by model](results/README.md) · [Results by machine](hardware/README.md) · [Dated lab notebook](results/lab-notebook/README.md) · [Investigations](investigations/README.md) · [Findings](takeaways/general-principles.md)
+
 ## Project objective
 
 My projects at [Technicomp Labs](https://technicomplabs.io/) range from modifying firmware to developing and maintaining [Technicomp Benchtop Linux](https://technicomplabs.io/benchtop/). I wanted frontier-level AI assistance across these projects. I envisioned a personal “Jarvis” that I could consult while examining source code, analyzing experimental results or reviewing the literature.
@@ -12,15 +16,17 @@ I began planning Galactus shortly after the release of DeepSeek, when OpenAI’s
 
 ## Project status
 
-**December 26, 2026.** I have met my original objective. By the end of 2026 I plan to [switch from Claude to my locally hosted assistant](results/lab-notebook/2026-12-26-personal-assistant.md) for help developing Technicomp Benchtop Linux.
+**December 26, 2026.** I now have the personal assistant I set out to build. On Galactus I can ask it to [find passages in my documents](results/lab-notebook/2026-11-11-to-15-docling-and-retrieval.md) or [run Python code and return the files it creates](results/lab-notebook/2026-11-11-openwebui-terminal.md).
+
+By the end of 2026 I plan to [switch from Claude to my locally hosted assistant](results/lab-notebook/2026-12-26-personal-assistant.md) for help developing Technicomp Benchtop Linux.
 
 Benchtop is an open source workstation distribution derived from openSUSE Aeon and built on Tumbleweed. I run the alpha on my internal computers. I maintain a separate [Benchtop Linux notebook](https://github.com/pauldmartinphd/benchtop-linux-notebook) with the design, build history and installation tests. The [installer images](https://download.opensuse.org/repositories/home:/technicomp:/benchtop:/installer/images/iso/) are publicly available through the openSUSE Build Service.
 
-I am investigating whether I can match the quality of a single larger model’s responses in less time by [routing requests among several models](investigations/09-routing-work.md) on different servers. This includes evaluating very small, fast models for web browsing and specialized models for tasks such as extracting text from scanned documents.
+## Ongoing research
 
-## Reading the notebook
+I am extending the system across several servers. I plan to compare [several specialized models working together](investigations/09-routing-work.md) with a single larger model on the same tasks. I want to determine whether I can reduce the time required to complete each task without sacrificing accuracy. I am particularly interested in small, fast models for web browsing and in models that can extract text from scanned documents.
 
-[Results by model](results/README.md) · [Results by machine](hardware/README.md) · [Dated lab notebook](results/lab-notebook/README.md) · [Investigations](investigations/README.md) · [Findings](takeaways/general-principles.md)
+For example, a model that locates a paper in a few seconds saves me little time if I then have to read the entire paper to find the passage it cited. I plan to include the time I spend [checking sources and correcting errors](investigations/08-research-agents.md#criteria-for-verifying-an-assertion) when I compare the two approaches.
 
 ## Experimental background
 

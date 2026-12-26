@@ -122,7 +122,7 @@ I retested full GLM-5.3, updated DeepSeek and evaluated NemoChonk Nano on Silver
 | Dec 20–21 | [Web extraction and citation retention](2026-12-21-hermes-extraction.md) | The extractor returned 92,033 characters. The amount sent to the model remains unknown. |
 | Dec 21–22 | [Moving 3.7T of model files](2026-12-22-galactus-model-storage.md) | I kept the `/models` path and reduced the container root quota from 8T to 64G. |
 | Dec 22–25 | [Kimi and Mistral as reviewers](../reference-notes/2026-12-model-selection.md#kimi-as-a-reviewer) | I considered expert traffic, prompt length and the cost of a second review. |
-| Dec 26 | [Local AI assistance for Technicomp Benchtop Linux](2026-12-26-personal-assistant.md) | I met the original project objective. I plan to switch from Claude to my local assistant for Benchtop Linux development by year-end. |
+| Dec 26 | [Local AI assistance for Technicomp Benchtop Linux](2026-12-26-personal-assistant.md) | I plan to switch from Claude to my local assistant for Benchtop Linux development by year-end. I outlined how I would measure the time required to complete a development task. |
 
 The [multi-server investigation](../../investigations/09-routing-work.md) describes the routing and privacy tests I plan to conduct.
 
