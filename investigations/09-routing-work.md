@@ -20,9 +20,11 @@ These are observations from different configurations and dates. My [next pairing
 
 ## Proposed software development test
 
-I can use the public [Benchtop Linux build log](https://github.com/pauldmartinphd/benchtop-linux-notebook/tree/main/Build%20Log) to test whether an assistant can identify the configuration responsible for an observed result. On [December 4](https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/Build%20Log/2026-12-04.md) I installed Build16.1 in a virtual machine. Agama displayed UTC as the default time zone. About a minute after I logged in, the clock changed to US Eastern time.
+On [December 4](https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/Build%20Log/2026-12-04.md) I used Agama to install Benchtop Linux Build16.1 in a virtual machine. The installation completed successfully. I had set the installer’s default time zone to UTC and enabled location services and automatic time zone selection in GNOME. Agama displayed UTC as expected. About a minute after I logged in, GNOME switched to US Eastern time.
 
-I would ask the assistant to account for the change and identify the settings involved. The installer default and the GNOME settings for location services and automatic time zone selection applied at different stages. The [December 5 checks](https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/Build%20Log/2026-12-05.md) confirmed the resulting time zone on the installed system.
+On [December 5](https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/Build%20Log/2026-12-05.md) I confirmed the automatic selection of `America/New_York` on a fresh installation.
+
+For the proposed test I would ask the assistant to use the [Benchtop Linux build log](https://github.com/pauldmartinphd/benchtop-linux-notebook/tree/main/Build%20Log) to identify which settings governed time zone selection during installation and after login.
 
 In the first trial I would give the model the full [installation records](https://github.com/pauldmartinphd/benchtop-linux-notebook/tree/main/Test%20Results/Agama%20VM) and build history for the test. In the second I would give the same model only the passages selected by a smaller model. I would check whether each answer identified both stages, cited the corresponding evidence and distinguished the installer default from the setting in effect after login. I would include retrieval and my own review in the elapsed time. I have yet to run this comparison.
 
