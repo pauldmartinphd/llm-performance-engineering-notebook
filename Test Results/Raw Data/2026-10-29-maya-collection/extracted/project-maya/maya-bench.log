@@ -1,0 +1,56 @@
+ds4: a GEMV call's int8 inputs rounded in one launch (DS4_Q8_BATCH)
+ds4: the one-GPU decode path (in-place pulls, windows streamed, landings): off (v1.1.27's path: not Linux + NVIDIA + one GPU)
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM ONLY: 2 complete tables (Q6_K/IQ4_NL/FP8), 202.758 GB locked; reads use memcpy
+ds4: the experts VRAM leaves over (~238.0 GB) are read in place from the model's files (copied into RAM after the GPUs' share when the RAM holds them all; --mmap-experts on keeps them in place) (2132.9 GB of RAM free to keep them: the most-routed 238.0 GB read ahead; prompts in chunks of 32768)
+ds4: strict RAM: all 13129 CPU experts selected, no disk fallback
+ds4: copied expert cache: DONTNEED hints accepted for 246.672 GB of whole source pages (eviction is advisory)
+ds4: the copied experts pinned (247.6 GB in 22.6 s): the prompt path DMAs them in place
+ds4: 13129 of the CPU lane's 13129 experts copied into RAM (246.8 GB, 1 NUMA part) in 137.0 s
+ds4: CUDA0 layers [0, 42] (tensor parallel 2, part 0): weights 4.97 GB, experts 13.64 GB (1047 of 8064 in VRAM), caches 0.58 GB, 3052 MiB free
+ds4: CUDA1 layers [0, 19] (tensor parallel 2, part 1): weights 4.35 GB, experts 6.42 GB (663 of 7680 in VRAM), caches 0.58 GB, 10628 MiB free
+ds4: CUDA2 layers [20, 39] (tensor parallel 2, part 0) + head: weights 4.55 GB, experts 14.93 GB (1568 of 7680 in VRAM), caches 0.39 GB, 3062 MiB free
+ds4: CUDA3 layers [20, 39] (tensor parallel 2, part 1): weights 4.42 GB, experts 14.93 GB (1568 of 7680 in VRAM), caches 0.39 GB, 3198 MiB free
+ds4: 13129 routed experts on the CPU lane (246.8 GB): 13129 copied into RAM (1 NUMA parts), the rest in place in the model's files; 64 threads
+maya ds4 serve: GEN <max_new> [keys] <ids>; GENI <max_new> [keys] <pictures> <ids>; STOP, QUIT
+maya ds4 serve: prompt 10 tokens = 0 reused + 10 read in 433 ms (23.1 tok/s), 61 generated in 2006 ms (30.41 tok/s); CPU lane 71.6% of the experts
+maya ds4 serve: drafts 47 of 55 kept; per position (kept / reached): 1: 14/14 100% 2: 12/13 92% 3: 8/11 73% 4: 8/8 100% 5: 5/6 83%
+maya ds4 serve: prompt 28 tokens = 0 reused + 28 read in 562 ms (49.9 tok/s), 256 generated in 8185 ms (31.28 tok/s); CPU lane 54.9% of the experts
+maya ds4 serve: drafts 184 of 217 kept; per position (kept / reached): 1: 63/71 89% 2: 50/56 89% 3: 34/36 94% 4: 23/24 96% 5: 14/15 93%
+maya ds4 serve: prompt lookup: 1 rounds, 1 of its 5 drafts kept (in the above)
+maya ds4 serve: prompt 19 tokens = 0 reused + 19 read in 432 ms (43.9 tok/s), 256 generated in 10075 ms (25.41 tok/s); CPU lane 45.4% of the experts
+maya ds4 serve: drafts 130 of 166 kept; per position (kept / reached): 1: 72/88 82% 2: 37/47 79% 3: 12/14 86% 4: 5/6 83% 5: 4/4 100%
+maya ds4 serve: prompt 21 tokens = 0 reused + 21 read in 412 ms (51.0 tok/s), 256 generated in 6983 ms (36.66 tok/s); CPU lane 53.7% of the experts
+maya ds4 serve: drafts 205 of 223 kept; per position (kept / reached): 1: 48/50 96% 2: 43/47 91% 3: 41/43 95% 4: 37/37 100% 5: 36/36 100%
+
+rocblaslt error: Cannot read "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat": No such file or directory
+
+rocblaslt error: Could not load "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat"
+maya ds4 serve: prompt 2048 tokens = 0 reused + 2048 read in 10589 ms (193.4 tok/s), 1 generated in 6 ms (164.28 tok/s); CPU lane 0.0% of the experts
+maya ds4 serve: prompt 2048 tokens = 0 reused + 2048 read in 10492 ms (195.2 tok/s), 1 generated in 6 ms (164.04 tok/s); CPU lane 0.0% of the experts
+maya ds4 serve: prompt 8192 tokens = 0 reused + 8192 read in 24490 ms (334.5 tok/s), 1 generated in 6 ms (163.60 tok/s); CPU lane 0.0% of the experts

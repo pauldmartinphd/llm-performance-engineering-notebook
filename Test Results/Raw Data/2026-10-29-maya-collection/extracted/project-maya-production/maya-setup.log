@@ -1,0 +1,68 @@
+
+=== Step 1: checking this PC ===
+    GPU 0 (AMD RADEON PRO V620 Azure, 30 GB, gfx1030) - can be used
+    GPU 1 (AMD RADEON PRO V620 Azure, 30 GB, gfx1030) - can be used
+    GPU 2 (AMD RADEON PRO V620 Azure, 30 GB, gfx1030) - can be used
+    GPU 3 (AMD RADEON PRO V620 Azure, 30 GB, gfx1030) - can be used
+  [ok] using GPU 0 (AMD RADEON PRO V620 Azure, 30 GB, gfx1030) + GPU 1 (AMD RADEON PRO V620 Azure, 30 GB, gfx1030) + GPU 2 (AMD RADEON PRO V620 Azure, 30 GB, gfx1030) + GPU 3 (AMD RADEON PRO V620 Azure, 30 GB, gfx1030); experimental HIP, 4 GPUs (layer split), text only
+  [ok] ROCm: /opt/rocm-7.2.0; CPU: AMD EPYC 7713 64-Core Processor (AVX2)
+  [ok] RAM: 2004 GB, 2010 GB available now
+  [!]  gfx1030 (RDNA 2) is experimental: it builds and has the portable kernels, but Maya has not been validated on such a card yet - please report how it goes in an issue (https://github.com/mw00/project-maya/issues)
+
+=== Step 2: your choices ===
+  [ok] files: DeepSeek V4.1 · UD-Q8_K_XL (unsloth's GGUF)
+  [ok] context: 1048576 tokens
+  [ok] model folder: /models/DeepSeek-V4.1-Flash-1017/UD-Q8_K_XL
+
+=== Step 3: Python packages and llama.cpp's source ===
+  [ok] numpy, jinja2, regex, pyyaml, tqdm, requests, cmake, ninja, pillow, psutil, jsonschema>=4.18,<5, tokenizers already installed
+  [ok] llama.cpp 3cf03257f2: /opt/project-maya/third_party/llama.cpp
+
+=== Step 4: the engine ===
+  Compiling Maya for AMD gfx1030 ...
+  > /opt/project-maya/.venv/bin/cmake -S /opt/project-maya -B /opt/project-maya/build-hip -DCMAKE_BUILD_TYPE=Release -DSTRATA_ENABLE_HIP=ON -DSTRATA_ENABLE_CUDA=OFF -DSTRATA_PREFILL_MMQ=ON -DSTRATA_NATIVE_EXPERTS=ON -DSTRATA_BUILD_TESTS=OFF -DCMAKE_HIP_ARCHITECTURES=gfx1030 -DCMAKE_HIP_COMPILER=/opt/rocm-7.2.0/llvm/bin/clang++ -DCMAKE_PREFIX_PATH=/opt/rocm-7.2.0 -DSTRATA_GGML_DIR=/opt/project-maya/third_party/llama.cpp
+CMake Warning at cmake/hip_backend.cmake:35 (message):
+  Maya HIP: gfx1030 builds, but it is not validated on a real card yet;
+  please report results
+Call Stack (most recent call first):
+  CMakeLists.txt:59 (include)
+
+
+-- Strata: HIP enabled, arch gfx1030
+-- maya: pack/full/experts.bin absent - the expert arena load test is NOT registered
+-- Warning: ccache not found - consider installing it for faster compilation or disable this warning with GGML_CCACHE=OFF
+-- CMAKE_SYSTEM_PROCESSOR: x86_64
+-- GGML_SYSTEM_ARCH: x86
+-- Including CPU backend
+-- x86 detected
+-- Adding CPU backend variant ggml-cpu: -march=native 
+-- ggml version: 0.24.0
+-- ggml commit:  8621e33
+-- Configuring done (0.2s)
+-- Generating done (0.2s)
+-- Build files have been written to: /opt/project-maya/build-hip
+  > /opt/project-maya/.venv/bin/cmake --build /opt/project-maya/build-hip --target maya-ds4 -j 4
+[  5%] Built target strata_core
+[ 14%] Built target ggml-base
+[ 64%] Built target strata_kernels
+[ 79%] Built target ggml-cpu
+[ 91%] Built target strata_kernels_cpu
+[100%] Built target maya-ds4
+  [ok] engine compiled: /opt/project-maya/build-hip/maya-ds4
+
+=== Step 5: the model (DeepSeek-V4.1-Flash-1017) ===
+  [ok] DeepSeek-V4.1-Flash-1017 (UD-Q8_K_XL): 9 files, 508.4 GB in /models/DeepSeek-V4.1-Flash-1017/UD-Q8_K_XL
+  [ok] the DSpark drafter: /models/DeepSeek-V4.1-Flash-1017/dspark/dspark.bin
+
+=== Step 6: the pack (the engine's index of the model files) ===
+  [ok] pack already built: /models/DeepSeek-V4.1-Flash-1017/UD-Q8_K_XL/maya-ds4
+
+=== Step 7: images (the vision tower) ===
+  [ok] the vision tower: /models/DeepSeek-V4.1-Flash-1017/vision/vision.bin (on the first GPU, about 320 MB of its memory, the weights streamed from RAM; the server resizes the pictures)
+
+=== Step 8: the configuration and the start script ===
+  [ok] kept from the config before: --reserve-mib 3072, --dspark on, --mmap-experts off
+  [ok] config: /opt/project-maya/maya-ds4-hip.json
+  [ok] start script: /opt/project-maya/run-maya-ds4-hip.sh
+  [ok] speed calibration skipped: Maya drafts with the DSpark drafter, as chosen
+       (./maya.sh --speed-calibration measures which is faster on this PC any time)

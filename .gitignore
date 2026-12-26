@@ -13,6 +13,8 @@ results.txt
 .idea/
 .vscode/
 
-# Large logs. Publish as a GitHub Release instead.
+# Ignore runtime logs unless explicitly retained with the notebook's raw data.
+# Publish large logs as a GitHub Release.
 *.log
+!/Test Results/Raw Data/2026-10-29-maya-collection/extracted/**/*.log
 .fuse_hidden*

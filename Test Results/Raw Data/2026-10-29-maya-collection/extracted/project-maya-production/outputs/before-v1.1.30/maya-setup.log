@@ -1,0 +1,56 @@
+
+=== Step 1: checking this PC ===
+    GPU 0 (AMD RADEON PRO V620 Azure, 30 GB, gfx1030) - can be used
+    GPU 1 (AMD RADEON PRO V620 Azure, 30 GB, gfx1030) - can be used
+    GPU 2 (AMD RADEON PRO V620 Azure, 30 GB, gfx1030) - can be used
+    GPU 3 (AMD RADEON PRO V620 Azure, 30 GB, gfx1030) - can be used
+  [ok] using GPU 0 (AMD RADEON PRO V620 Azure, 30 GB, gfx1030) + GPU 1 (AMD RADEON PRO V620 Azure, 30 GB, gfx1030) + GPU 2 (AMD RADEON PRO V620 Azure, 30 GB, gfx1030) + GPU 3 (AMD RADEON PRO V620 Azure, 30 GB, gfx1030); experimental HIP, 4 GPUs (layer split), text only
+  [ok] ROCm: /opt/rocm-7.2.0; CPU: AMD EPYC 7713 64-Core Processor (AVX2)
+  [ok] RAM: 2004 GB, 2010 GB available now
+  [!]  gfx1030 (RDNA 2) is experimental: it builds and has the portable kernels, but Maya has not been validated on such a card yet - please report how it goes in an issue (https://github.com/mw00/project-maya/issues)
+
+=== Step 2: your choices ===
+  [ok] files: DeepSeek V4.1 · UD-Q8_K_XL (unsloth's GGUF)
+  Context? 6) 1M tokens
+  [ok] context: 1048576 tokens
+  [ok] model folder: /models/DeepSeek-V4.1-Flash-1017/UD-Q8_K_XL
+
+=== Step 3: Python packages and llama.cpp's source ===
+  [ok] numpy, jinja2, regex, pyyaml, tqdm, requests, cmake, ninja, pillow, psutil, jsonschema>=4.18,<5, tokenizers already installed
+  [ok] llama.cpp 3cf03257f2: /opt/project-maya/third_party/llama.cpp
+
+=== Step 4: the engine ===
+  [ok] HIP engine already compiled: /opt/project-maya/build-hip/maya-ds4
+
+=== Step 5: the model (DeepSeek-V4.1-Flash-1017) ===
+  [ok] DeepSeek-V4.1-Flash-1017 (UD-Q8_K_XL): 9 files, 508.4 GB in /models/DeepSeek-V4.1-Flash-1017/UD-Q8_K_XL
+  [ok] the DSpark drafter: /models/DeepSeek-V4.1-Flash-1017/dspark/dspark.bin
+
+=== Step 6: the pack (the engine's index of the model files) ===
+  [ok] pack already built: /models/DeepSeek-V4.1-Flash-1017/UD-Q8_K_XL/maya-ds4
+
+=== Step 7: images (the vision tower) ===
+  [ok] the vision tower: /models/DeepSeek-V4.1-Flash-1017/vision/vision.bin (its weights in RAM; no VRAM between pictures - about 320 MB of the first GPU's while one is read; the server resizes the pictures)
+
+=== Step 8: the configuration and the start script ===
+  [ok] --tp 2 for the GPUs chosen now (the config before had --tp 1 for GPUs [0])
+  [ok] kept from the config before: --reserve-mib 3072, --threads on, --dspark on
+  [ok] config: /opt/project-maya/maya-ds4-hip.json
+  [ok] start script: /opt/project-maya/run-maya-ds4-hip.sh
+
+  The DSpark drafter: Maya can measure on this PC whether drafting makes answers faster (10-30 minutes, the
+  model loaded twice), or you choose now and skip the measuring.
+  m = measure, y = draft with it, n = no drafting (m/y/n) m
+
+=== Step 9: speed calibration: the DSpark drafter or none ===
+
+  Speed calibration: the DSpark drafter or none?
+  Drafting makes some PCs faster and others slower: it depends on how much of the model fits in the GPUs'
+  memory, and on the CPU, the RAM and the SSD. So Maya measures both here, the way you will use it. It loads
+  the model twice; each time it warms up, then writes about 1024 tokens of answers, and the sustained
+  speeds are compared. About 10-30 minutes; the PC is busy.
+  [1/2] without drafting: loading the model (it reads the experts into the GPUs' memory and RAM first) ...
+  [1/2] without drafting: loaded in 165 s; warming up - it reads a document of 512 tokens and answers once (not counted) ...
+  [1/2] without drafting: answer 1: 384 tokens at 22.6 tokens/s - 384 of 1024 tokens measured
+  [!]  the speed calibration did not finish (the engine stopped unexpectedly (exit code 3)): nothing changed; ./maya.sh --speed-calibration tries again
+       the engine said: maya ds4 serve: no progress for 600 s during a request - stopping the engine so the server starts it again (issue #29, #539; MAYA_DS4_WATCHDOG_S)

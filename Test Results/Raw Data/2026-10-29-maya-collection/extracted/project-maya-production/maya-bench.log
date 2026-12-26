@@ -1,0 +1,51 @@
+ds4: a GEMV call's int8 inputs rounded in one launch (DS4_Q8_BATCH)
+ds4: tensor parallel 4: the experts' n_ff 2304 in 32-value blocks, 576 to 576 a member (the odd blocks going round the members layer by layer) (DS4_TP_GGUF_UNEVEN)
+ds4: the one-GPU decode path (in-place pulls, windows streamed, landings): off (v1.1.27's path: not Linux + NVIDIA + one GPU)
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM ONLY: 2 complete tables (Q6_K/IQ4_NL/FP8), 202.758 GB locked; reads use memcpy
+ds4: the experts VRAM leaves over (~244.7 GB) are read in place from the model's files (copied into RAM after the GPUs' share when the RAM holds them all; --mmap-experts on keeps them in place) (2140.7 GB of RAM free to keep them: the most-routed 244.7 GB read ahead; prompts in chunks of 32768)
+ds4: strict RAM: all 14395 CPU experts selected, no disk fallback
+ds4: 14395 of the CPU lane's 14395 experts copied into RAM (270.6 GB, 1 NUMA part) in 225.2 s
+ds4: CUDA0 layers [0, 42] (tensor parallel 4, part 0) + head: weights 6.12 GB, experts 11.94 GB (1349 of 15744 in VRAM), caches 0.97 GB, 3036 MiB free
+ds4: CUDA1 layers [0, 39] (tensor parallel 4, part 1): weights 5.37 GB, experts 4.72 GB (965 of 15360 in VRAM), caches 0.97 GB, 11040 MiB free
+ds4: CUDA2 layers [0, 39] (tensor parallel 4, part 2): weights 5.37 GB, experts 4.72 GB (965 of 15360 in VRAM), caches 0.97 GB, 11040 MiB free
+ds4: CUDA3 layers [0, 39] (tensor parallel 4, part 3): weights 5.37 GB, experts 4.72 GB (965 of 15360 in VRAM), caches 0.97 GB, 11040 MiB free
+ds4: 14395 routed experts on the CPU lane (270.6 GB): 14395 copied into RAM (1 NUMA parts), the rest in place in the model's files; 64 threads
+maya ds4 serve: GEN <max_new> [keys] <ids>; GENI <max_new> [keys] <pictures> <ids>; STOP, QUIT
+maya ds4 serve: prompt 10 tokens = 0 reused + 10 read in 424 ms (23.6 tok/s), 61 generated in 2014 ms (30.28 tok/s); CPU lane 82.6% of the experts
+maya ds4 serve: drafts 47 of 55 kept; per position (kept / reached): 1: 14/14 100% 2: 12/13 92% 3: 8/11 73% 4: 8/8 100% 5: 5/6 83%
+maya ds4 serve: prompt 28 tokens = 0 reused + 28 read in 613 ms (45.7 tok/s), 256 generated in 8632 ms (29.66 tok/s); CPU lane 67.2% of the experts
+maya ds4 serve: drafts 185 of 213 kept; per position (kept / reached): 1: 62/68 91% 2: 49/54 91% 3: 38/41 93% 4: 23/25 92% 5: 13/15 87%
+maya ds4 serve: prompt 19 tokens = 0 reused + 19 read in 459 ms (41.4 tok/s), 256 generated in 9370 ms (27.32 tok/s); CPU lane 58.9% of the experts
+maya ds4 serve: drafts 138 of 172 kept; per position (kept / reached): 1: 65/84 77% 2: 41/47 87% 3: 19/20 95% 4: 8/9 89% 5: 5/5 100%
+maya ds4 serve: prompt 21 tokens = 0 reused + 21 read in 448 ms (46.9 tok/s), 256 generated in 7108 ms (36.02 tok/s); CPU lane 67.6% of the experts
+maya ds4 serve: drafts 205 of 226 kept; per position (kept / reached): 1: 48/50 96% 2: 44/47 94% 3: 41/43 95% 4: 37/37 100% 5: 35/36 97%
+
+rocblaslt error: Cannot read "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat": No such file or directory
+
+rocblaslt error: Could not load "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat"

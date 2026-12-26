@@ -1,0 +1,2 @@
+# Preserve the line endings and whitespace captured by the benchmark tools.
+*.log -text -whitespace

@@ -1,0 +1,453 @@
+[maya] sampling defaults from the config: temperature=1.0, top_p=1.0
+loading the model (the first start takes a minute or two) ...
+[maya] layer split across GPUs [0, 1, 2, 3] (auto)
+[maya] starting the engine: reading the model's weights ...
+ds4: a GEMV call's int8 inputs rounded in one launch (DS4_Q8_BATCH)
+ds4: the one-GPU decode path (in-place pulls, windows streamed, landings): off (v1.1.27's path: not Linux + NVIDIA + one GPU)
+ds4: vision tower (32 blocks) on CUDA0: 319 MiB, up to 9189 patches, 0.9 s
+ds4: dense weights loaded in 8.0 s
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+[maya] still starting (20 s) - please wait ...
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM ONLY: 2 complete tables (Q6_K/IQ4_NL/FP8), 202.758 GB locked; reads use memcpy
+ds4: Engram rows read on 16 threads, issued with the tokens, collected before their layer; row cache 256 MB (1016800 rows)
+ds4: CUDA0 prompt slabs: the attention 2048 rows, the dense weights' FP16 scratch 128 MB
+ds4: CUDA1 prompt slabs: the attention 2048 rows, the dense weights' FP16 scratch 128 MB
+[maya] still starting (40 s) - please wait ...
+ds4: CUDA2 prompt slabs: the attention 2048 rows, the dense weights' FP16 scratch 128 MB
+ds4: CUDA3 prompt slabs: the attention 2048 rows, the dense weights' FP16 scratch 128 MB
+ds4: the experts VRAM leaves over (~237.3 GB) are read in place from the model's files (copied into RAM after the GPUs' share when the RAM holds them all; --mmap-experts on keeps them in place) (2126.9 GB of RAM free to keep them: the most-routed 237.3 GB read ahead; prompts in chunks of 32768)
+ds4: group 0 (1 GPUs): 6.76 GB a member for experts, 743 of 3840 in VRAM
+ds4: group 1 (1 GPUs): 15.07 GB a member for experts, 801 of 3840 in VRAM
+ds4: group 2 (1 GPUs): 15.07 GB a member for experts, 801 of 4224 in VRAM
+ds4: group 3 (1 GPUs): 14.11 GB a member for experts, 750 of 3840 in VRAM
+ds4: experts 0 / 3055 (0.0 GB, 0.50 GB/s)
+[maya] still starting (60 s) - please wait ...
+ds4: experts 1024 / 3055 (19.3 GB, 1.18 GB/s)
+[maya] still starting (80 s) - please wait ...
+ds4: experts 2048 / 3055 (38.5 GB, 1.18 GB/s)
+[maya] still starting (100 s) - please wait ...
+ds4: strict RAM: all 12689 CPU experts selected, no disk fallback
+ds4: copying experts 0 / 12689 (0.0 GB, 0.25 GB/s)
+[maya] still starting (120 s) - please wait ...
+ds4: copying experts 2048 / 12689 (38.5 GB, 1.18 GB/s)
+[maya] still starting (140 s) - please wait ...
+[maya] still starting (160 s) - please wait ...
+ds4: copying experts 4096 / 12689 (77.0 GB, 1.19 GB/s)
+[maya] still starting (180 s) - please wait ...
+ds4: copying experts 6144 / 12689 (115.5 GB, 1.19 GB/s)
+[maya] still starting (200 s) - please wait ...
+[maya] still starting (220 s) - please wait ...
+ds4: copying experts 8192 / 12689 (154.0 GB, 1.20 GB/s)
+[maya] still starting (240 s) - please wait ...
+[maya] still starting (260 s) - please wait ...
+ds4: copying experts 10240 / 12689 (192.5 GB, 1.20 GB/s)
+[maya] still starting (280 s) - please wait ...
+ds4: copying experts 12288 / 12689 (231.0 GB, 1.19 GB/s)
+[maya] still starting (300 s) - please wait ...
+ds4: 12689 of the CPU lane's 12689 experts copied into RAM (238.6 GB, 1 NUMA part) in 199.5 s
+ds4: CPU lane: 64 threads, MXFP4 rows avx2 ()
+ds4: CPU lane's experts pinned in 0.0 s
+ds4: prompts through the flow or windows by this PC's speeds: DMA 27.8 GB/s, RAM to staging 32.6 GB/s, the disk not measured; the CPU lane 78.8 GB/s in RAM, not measured from the disk (40 ms)
+ds4: PCIe lane: CUDA1 MXFP4/MXFP4/MXFP4 18800640 B: the times file's (1.00 / 4.03 ms for 3 experts on the CPU / streamed) do not hold now (0.65 / 4.47) - timed again
+ds4: PCIe lane: CUDA2 MXFP4/MXFP4/MXFP4 18800640 B: the times file's (1.00 / 4.53 ms for 3 experts on the CPU / streamed) do not hold now (0.66 / 4.12) - timed again
+ds4: PCIe lane: CUDA3 MXFP4/MXFP4/MXFP4 18800640 B: the times file's (1.00 / 4.38 ms for 3 experts on the CPU / streamed) do not hold now (0.67 / 4.96) - timed again
+ds4: PCIe lane: CUDA0 MXFP4/MXFP4/MXFP4 18800640 B: an expert 0.154 ms on the CPU lane (+0.041 a call), 0.913 streamed (+1.396 a request), 0.030 on the GPU, 9.40 from the disk -> of 0..6 picks in RAM it streams 0 0 0 0 0 0 0 (decode's check of streaming - picks all in RAM: being measured, some from the disk: being measured)
+ds4: PCIe lane: CUDA1 MXFP4/MXFP4/MXFP4 18800640 B: an expert 0.320 ms on the CPU lane (+0.041 a call), 1.186 streamed (+1.397 a request), 0.030 on the GPU, 9.40 from the disk -> of 0..6 picks in RAM it streams 0 0 0 0 0 0 0 (decode's check of streaming - picks all in RAM: being measured, some from the disk: being measured)
+ds4: PCIe lane: CUDA2 MXFP4/MXFP4/MXFP4 18800640 B: an expert 0.320 ms on the CPU lane (+0.041 a call), 1.023 streamed (+1.635 a request), 0.030 on the GPU, 9.40 from the disk -> of 0..6 picks in RAM it streams 0 0 0 0 0 0 0 (decode's check of streaming - picks all in RAM: being measured, some from the disk: being measured)
+ds4: PCIe lane: CUDA3 MXFP4/MXFP4/MXFP4 18800640 B: an expert 0.320 ms on the CPU lane (+0.041 a call), 0.979 streamed (+1.662 a request), 0.029 on the GPU, 9.40 from the disk -> of 0..6 picks in RAM it streams 0 0 0 0 0 0 0 (decode's check of streaming - picks all in RAM: being measured, some from the disk: being measured)
+ds4: PCIe lane: 40 layers on 4 GPU(s) stream some of a token's CPU-lane experts (2 reading threads; timed, 737 ms)
+ds4: loaded in 303.3 s
+ds4: CUDA0 layers [0, 42]: weights 4.00 GB, experts 13.97 GB (734 of 3840 in VRAM), caches 0.39 GB, 3072 MiB free
+ds4: CUDA1 layers [9, 18]: weights 3.69 GB, experts 15.06 GB (791 of 3840 in VRAM), caches 0.34 GB, 3066 MiB free
+ds4: CUDA2 layers [19, 29]: weights 3.73 GB, experts 15.06 GB (790 of 4224 in VRAM), caches 0.54 GB, 3072 MiB free
+ds4: CUDA3 layers [30, 39] + head: weights 4.84 GB, experts 14.10 GB (740 of 3840 in VRAM), caches 0.39 GB, 3070 MiB free
+ds4: 12689 routed experts on the CPU lane (238.6 GB): 12689 copied into RAM (1 NUMA parts), the rest in place in the model's files; 64 threads
+ds4: CUDA0 layers [0, 42]: weights 4.00 GB, experts 13.97 GB (734 of 3840 in VRAM), caches 0.39 GB, 3072 MiB free
+ds4: CUDA1 layers [9, 18]: weights 3.69 GB, experts 15.06 GB (791 of 3840 in VRAM), caches 0.34 GB, 3066 MiB free
+ds4: CUDA2 layers [19, 29]: weights 3.73 GB, experts 15.06 GB (790 of 4224 in VRAM), caches 0.54 GB, 3072 MiB free
+ds4: CUDA3 layers [30, 39] + head: weights 4.84 GB, experts 14.10 GB (740 of 3840 in VRAM), caches 0.39 GB, 3070 MiB free
+ds4: 12689 routed experts on the CPU lane (238.6 GB): 12689 copied into RAM (1 NUMA parts), the rest in place in the model's files; 64 threads
+maya ds4 serve: GEN <max_new> [keys] <ids>; GENI <max_new> [keys] <pictures> <ids>; STOP, QUIT
+[maya] images: the model's vision tower runs in the engine (GPU 0, 318 MiB), up to 1024 tokens a picture
+[maya] thinking level when a request names none: high
+[maya] thinking budget: 32768 tokens (then the answer)
+ready: http://127.0.0.1:8082/v1  (OpenAI: /v1/chat/completions, /v1/responses, Anthropic: /v1/messages, context 1048576 tokens, images on)
+       open http://127.0.0.1:8082/ in a browser to chat; close this window to stop the model
+
+rocblaslt error: Cannot read "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat": No such file or directory
+
+rocblaslt error: Could not load "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat"
+[maya] reading the prompt: 8,206 tokens, 10 s so far
+[maya] reading the prompt: 8,206 tokens, 20 s so far
+[maya] reading the prompt: 8,206 tokens, 30 s so far
+[maya] reading the prompt: 8,206 tokens, 40 s so far
+ds4 prompt stream, CUDA0: 8206 tokens in 49410 ms; 2932 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 2932 from RAM (55.1 GB); 792 likely ones queued early, 8 of them unpicked; the compute waited 4150 ms for reads
+ds4 prompt stream, CUDA1: 8206 tokens in 49410 ms; 2783 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 2783 from RAM (52.3 GB); 880 likely ones queued early, 24 of them unpicked; the compute waited 4372 ms for reads
+ds4 prompt stream, CUDA2: 8206 tokens in 49410 ms; 3090 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 3090 from RAM (58.1 GB); 968 likely ones queued early, 13 of them unpicked; the compute waited 4853 ms for reads
+ds4 prompt stream, CUDA3: 8206 tokens in 49410 ms; 2799 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 2799 from RAM (52.6 GB); 880 likely ones queued early, 8 of them unpicked; the compute waited 4309 ms for reads
+[maya] reading the prompt: 8,206 of 8,206 tokens, 49 s so far
+[maya] answering: 19 of max 64 tokens, 17.6 tok/s, 51 s
+[maya] answering: 42 of max 64 tokens, 19.6 tok/s, 52 s
+maya ds4 serve: prompt 8206 tokens = 0 reused + 8206 read in 49429 ms (166.0 tok/s), 64 generated in 2905 ms (22.03 tok/s); CPU lane 0.3% of the experts
+maya ds4 serve: drafts 38 of 50 kept; per position (kept / reached): 1: 19/23 83% 2: 9/11 82% 3: 6/7 86% 4: 4/4 100%
+[maya] done: 64 tokens in 52 s (22.0 tok/s) (length, cancel=False), expert cache 63.8% hit
+[maya] reading the prompt: 32,800 tokens, 12 s so far
+[maya] reading the prompt: 32,800 tokens, 22 s so far
+[maya] reading the prompt: 32,800 tokens, 32 s so far
+[maya] reading the prompt: 32,800 tokens, 42 s so far
+[maya] reading the prompt: 32,800 tokens, 52 s so far
+[maya] reading the prompt: 32,800 tokens, 62 s so far
+[maya] reading the prompt: 32,800 tokens, 72 s so far
+[maya] reading the prompt: 32,800 tokens, 82 s so far
+[maya] reading the prompt: 32,800 tokens, 92 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 99 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 100 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 101 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 102 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 103 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 104 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 105 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 106 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 107 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 108 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 109 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 110 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 111 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 112 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 113 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 114 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 115 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 116 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 117 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 118 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 119 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 120 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 121 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 122 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 123 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 124 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 125 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 126 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 127 s so far
+ds4 prompt stream, CUDA0: 32800 tokens in 125234 ms; 6044 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 6044 from RAM (113.6 GB); 1584 likely ones queued early, 11 of them unpicked; the compute waited 15949 ms for reads
+ds4 prompt stream, CUDA1: 32800 tokens in 125234 ms; 5881 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 5881 from RAM (110.6 GB); 1760 likely ones queued early, 26 of them unpicked; the compute waited 16852 ms for reads
+ds4 prompt stream, CUDA2: 32800 tokens in 125234 ms; 6511 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 6511 from RAM (122.4 GB); 1936 likely ones queued early, 22 of them unpicked; the compute waited 18936 ms for reads
+ds4 prompt stream, CUDA3: 32800 tokens in 125234 ms; 5866 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 5866 from RAM (110.3 GB); 1760 likely ones queued early, 9 of them unpicked; the compute waited 16455 ms for reads
+[maya] answering: 17 of max 128 tokens, 21.4 tok/s, 128 s
+[maya] answering: 50 of max 128 tokens, 25.8 tok/s, 129 s
+[maya] answering: 76 of max 128 tokens, 23.8 tok/s, 130 s
+[maya] answering: 110 of max 128 tokens, 25.8 tok/s, 131 s
+maya ds4 serve: prompt 32800 tokens = 0 reused + 32800 read in 125251 ms (261.9 tok/s), 128 generated in 5209 ms (24.57 tok/s); CPU lane 0.1% of the experts
+maya ds4 serve: drafts 78 of 91 kept; per position (kept / reached): 1: 34/41 83% 2: 18/20 90% 3: 14/15 93% 4: 7/8 88% 5: 5/5 100%
+[maya] done: 128 tokens in 132 s (24.6 tok/s) (length, cancel=False), expert cache 70.3% hit
+[maya] reading the prompt: 8,224 tokens, 10 s so far
+[maya] reading the prompt: 8,224 tokens, 20 s so far
+[maya] reading the prompt: 8,224 tokens, 30 s so far
+[maya] reading the prompt: 8,224 tokens, 40 s so far
+ds4 prompt stream, CUDA0: 8224 tokens in 49634 ms; 2905 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 2905 from RAM (54.6 GB); 792 likely ones queued early, 11 of them unpicked; the compute waited 4234 ms for reads
+ds4 prompt stream, CUDA1: 8224 tokens in 49634 ms; 2756 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 2756 from RAM (51.8 GB); 880 likely ones queued early, 36 of them unpicked; the compute waited 4320 ms for reads
+ds4 prompt stream, CUDA2: 8224 tokens in 49634 ms; 3038 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 3038 from RAM (57.1 GB); 968 likely ones queued early, 21 of them unpicked; the compute waited 4981 ms for reads
+ds4 prompt stream, CUDA3: 8224 tokens in 49634 ms; 2833 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 2833 from RAM (53.3 GB); 880 likely ones queued early, 3 of them unpicked; the compute waited 4302 ms for reads
+[maya] reading the prompt: 8,224 of 8,224 tokens, 50 s so far
+[maya] answering: 26 of max 128 tokens, 24.1 tok/s, 51 s
+ds4: PCIe lane: CUDA2 MXFP4/MXFP4/MXFP4 18800640 B: the CPU lane timed again in decode: an expert 0.138 ms (planned with 0.320; streamed 1.023) -> of 0..8 picks in RAM it streams 0 0 0 0 0 0 0 0 0
+[maya] answering: 49 of max 128 tokens, 23.2 tok/s, 52 s
+[maya] answering: 81 of max 128 tokens, 25.8 tok/s, 53 s
+ds4: PCIe lane: CUDA3 MXFP4/MXFP4/MXFP4 18800640 B: the CPU lane timed again in decode: an expert 0.136 ms (planned with 0.320; streamed 0.979) -> of 0..8 picks in RAM it streams 0 0 0 0 0 0 0 0 0
+ds4: PCIe lane: CUDA1 MXFP4/MXFP4/MXFP4 18800640 B: the CPU lane timed again in decode: an expert 0.145 ms (planned with 0.320; streamed 1.186) -> of 0..8 picks in RAM it streams 0 0 0 0 0 0 0 0 0
+[maya] answering: 102 of max 128 tokens, 24.5 tok/s, 54 s
+maya ds4 serve: prompt 8224 tokens = 0 reused + 8224 read in 49648 ms (165.6 tok/s), 128 generated in 5063 ms (25.28 tok/s); CPU lane 0.4% of the experts
+maya ds4 serve: drafts 79 of 94 kept; per position (kept / reached): 1: 30/38 79% 2: 21/24 88% 3: 14/15 93% 4: 9/9 100% 5: 5/5 100%
+[maya] done: 128 tokens in 55 s (25.3 tok/s) (length, cancel=False), expert cache 77.7% hit
+[maya] reading the prompt: 65,568 tokens, 10 s so far
+[maya] reading the prompt: 65,568 tokens, 20 s so far
+[maya] reading the prompt: 65,568 tokens, 30 s so far
+[maya] reading the prompt: 65,568 tokens, 40 s so far
+[maya] reading the prompt: 65,568 tokens, 50 s so far
+[maya] reading the prompt: 65,568 tokens, 60 s so far
+[maya] reading the prompt: 65,568 tokens, 70 s so far
+[maya] reading the prompt: 65,568 tokens, 80 s so far
+[maya] reading the prompt: 65,568 tokens, 90 s so far
+[maya] reading the prompt: 65,568 tokens, 100 s so far
+[maya] reading the prompt: 65,568 tokens, 110 s so far
+[maya] reading the prompt: 65,568 tokens, 120 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 129 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 130 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 131 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 132 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 133 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 134 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 135 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 136 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 137 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 138 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 139 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 140 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 141 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 142 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 143 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 144 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 145 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 146 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 147 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 148 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 149 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 150 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 151 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 152 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 153 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 154 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 155 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 156 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 157 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 158 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 159 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 160 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 161 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 162 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 163 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 164 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 165 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 166 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 167 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 168 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 169 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 170 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 171 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 172 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 173 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 174 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 175 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 176 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 177 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 178 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 179 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 180 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 181 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 182 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 183 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 184 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 185 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 186 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 187 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 188 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 189 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 190 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 191 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 192 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 193 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 194 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 195 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 196 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 197 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 198 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 199 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 200 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 201 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 202 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 203 s so far
+ds4 prompt stream, CUDA0: 65568 tokens in 204248 ms; 9071 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 9071 from RAM (170.5 GB); 2376 likely ones queued early, 15 of them unpicked; the compute waited 30945 ms for reads
+ds4 prompt stream, CUDA1: 65568 tokens in 204248 ms; 8829 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 8829 from RAM (166.0 GB); 2640 likely ones queued early, 56 of them unpicked; the compute waited 32542 ms for reads
+ds4 prompt stream, CUDA2: 65568 tokens in 204248 ms; 9808 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 9808 from RAM (184.4 GB); 2904 likely ones queued early, 43 of them unpicked; the compute waited 37635 ms for reads
+ds4 prompt stream, CUDA3: 65568 tokens in 204248 ms; 8816 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 8816 from RAM (165.7 GB); 2640 likely ones queued early, 20 of them unpicked; the compute waited 32446 ms for reads
+[maya] reading the prompt: 65,568 of 65,568 tokens, 204 s so far
+[maya] answering: 23 of max 128 tokens, 22.8 tok/s, 205 s
+[maya] answering: 57 of max 128 tokens, 28.2 tok/s, 206 s
+[maya] answering: 89 of max 128 tokens, 28.9 tok/s, 207 s
+[maya] answering: 112 of max 128 tokens, 27.3 tok/s, 209 s
+maya ds4 serve: prompt 65568 tokens = 0 reused + 65568 read in 204263 ms (321.0 tok/s), 128 generated in 5005 ms (25.58 tok/s); CPU lane 0.0% of the experts
+maya ds4 serve: drafts 79 of 87 kept; per position (kept / reached): 1: 35/39 90% 2: 20/22 91% 3: 12/13 92% 4: 6/7 86% 5: 6/6 100%
+[maya] done: 128 tokens in 209 s (25.6 tok/s) (length, cancel=False), expert cache 80.9% hit
+[maya] reading the prompt: 8,224 tokens, 10 s so far
+[maya] reading the prompt: 8,224 tokens, 20 s so far
+[maya] reading the prompt: 8,224 tokens, 30 s so far
+[maya] reading the prompt: 8,224 tokens, 40 s so far
+ds4 prompt stream, CUDA0: 8224 tokens in 49842 ms; 2896 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 2896 from RAM (54.4 GB); 792 likely ones queued early, 14 of them unpicked; the compute waited 4169 ms for reads
+ds4 prompt stream, CUDA1: 8224 tokens in 49842 ms; 2728 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 2728 from RAM (51.3 GB); 880 likely ones queued early, 31 of them unpicked; the compute waited 4303 ms for reads
+ds4 prompt stream, CUDA2: 8224 tokens in 49842 ms; 3044 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 3044 from RAM (57.2 GB); 968 likely ones queued early, 24 of them unpicked; the compute waited 5074 ms for reads
+ds4 prompt stream, CUDA3: 8224 tokens in 49842 ms; 2846 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 2846 from RAM (53.5 GB); 880 likely ones queued early, 4 of them unpicked; the compute waited 4307 ms for reads
+[maya] reading the prompt: 8,224 of 8,224 tokens, 50 s so far
+[maya] answering: 22 of max 128 tokens, 21.6 tok/s, 51 s
+[maya] answering: 42 of max 128 tokens, 20.6 tok/s, 52 s
+[maya] answering: 65 of max 128 tokens, 20.5 tok/s, 53 s
+[maya] answering: 89 of max 128 tokens, 21.0 tok/s, 54 s
+[maya] answering: 112 of max 128 tokens, 21.0 tok/s, 55 s
+maya ds4 serve: prompt 8224 tokens = 0 reused + 8224 read in 49858 ms (164.9 tok/s), 128 generated in 5971 ms (21.44 tok/s); CPU lane 0.4% of the experts
+maya ds4 serve: drafts 67 of 92 kept; per position (kept / reached): 1: 36/48 75% 2: 19/25 76% 3: 9/10 90% 4: 3/3 100%
+[maya] done: 128 tokens in 56 s (21.4 tok/s) (length, cancel=False), expert cache 77.8% hit
+[maya] reading the prompt: 65,568 tokens, 10 s so far
+[maya] reading the prompt: 65,568 tokens, 20 s so far
+[maya] reading the prompt: 65,568 tokens, 30 s so far
+[maya] reading the prompt: 65,568 tokens, 40 s so far
+[maya] reading the prompt: 65,568 tokens, 50 s so far
+[maya] reading the prompt: 65,568 tokens, 60 s so far
+[maya] reading the prompt: 65,568 tokens, 70 s so far
+[maya] reading the prompt: 65,568 tokens, 80 s so far
+[maya] reading the prompt: 65,568 tokens, 90 s so far
+[maya] reading the prompt: 65,568 tokens, 100 s so far
+[maya] reading the prompt: 65,568 tokens, 110 s so far
+[maya] reading the prompt: 65,568 tokens, 120 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 127 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 128 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 129 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 130 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 131 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 132 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 133 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 134 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 135 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 136 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 137 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 138 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 139 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 140 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 141 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 142 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 143 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 144 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 145 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 146 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 147 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 148 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 149 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 150 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 151 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 152 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 153 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 154 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 155 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 156 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 157 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 158 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 159 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 160 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 161 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 162 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 163 s so far
+[maya] reading the prompt: 21,856 of 65,568 tokens, 164 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 165 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 166 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 167 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 168 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 169 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 170 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 171 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 172 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 173 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 174 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 175 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 176 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 178 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 179 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 180 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 181 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 182 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 183 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 184 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 185 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 186 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 187 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 188 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 189 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 190 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 191 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 192 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 193 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 194 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 195 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 196 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 197 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 198 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 199 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 200 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 201 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 202 s so far
+[maya] reading the prompt: 43,712 of 65,568 tokens, 203 s so far
+ds4 prompt stream, CUDA0: 65568 tokens in 203002 ms; 9096 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 9096 from RAM (171.0 GB); 2376 likely ones queued early, 13 of them unpicked; the compute waited 30775 ms for reads
+ds4 prompt stream, CUDA1: 65568 tokens in 203002 ms; 8859 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 8859 from RAM (166.6 GB); 2640 likely ones queued early, 46 of them unpicked; the compute waited 32772 ms for reads
+ds4 prompt stream, CUDA2: 65568 tokens in 203002 ms; 9914 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 9914 from RAM (186.4 GB); 2904 likely ones queued early, 30 of them unpicked; the compute waited 37752 ms for reads
+ds4 prompt stream, CUDA3: 65568 tokens in 203002 ms; 8869 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 8869 from RAM (166.7 GB); 2640 likely ones queued early, 14 of them unpicked; the compute waited 32373 ms for reads
+[maya] answering: 14 of max 128 tokens, 22.8 tok/s, 204 s
+[maya] answering: 36 of max 128 tokens, 21.9 tok/s, 205 s
+[maya] answering: 65 of max 128 tokens, 23.3 tok/s, 206 s
+[maya] answering: 95 of max 128 tokens, 24.9 tok/s, 207 s
+[maya] answering: 115 of max 128 tokens, 23.6 tok/s, 208 s
+maya ds4 serve: prompt 65568 tokens = 0 reused + 65568 read in 203019 ms (323.0 tok/s), 128 generated in 5523 ms (23.18 tok/s); CPU lane 0.1% of the experts
+maya ds4 serve: drafts 75 of 102 kept; per position (kept / reached): 1: 35/43 81% 2: 21/27 78% 3: 11/13 85% 4: 5/7 71% 5: 3/4 75%
+[maya] done: 128 tokens in 209 s (23.2 tok/s) (length, cancel=False), expert cache 79.8% hit
+[maya] reading the prompt: 32,800 tokens, 10 s so far
+[maya] reading the prompt: 32,800 tokens, 20 s so far
+[maya] reading the prompt: 32,800 tokens, 30 s so far
+[maya] reading the prompt: 32,800 tokens, 40 s so far
+[maya] reading the prompt: 32,800 tokens, 50 s so far
+[maya] reading the prompt: 32,800 tokens, 60 s so far
+[maya] reading the prompt: 32,800 tokens, 70 s so far
+[maya] reading the prompt: 32,800 tokens, 80 s so far
+[maya] reading the prompt: 32,800 tokens, 90 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 97 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 98 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 99 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 100 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 101 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 102 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 103 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 104 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 105 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 106 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 107 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 108 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 109 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 110 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 111 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 112 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 113 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 114 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 115 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 116 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 117 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 118 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 119 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 120 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 122 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 123 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 124 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 125 s so far
+[maya] reading the prompt: 16,400 of 32,800 tokens, 126 s so far
+ds4 prompt stream, CUDA0: 32800 tokens in 125982 ms; 6044 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 6044 from RAM (113.6 GB); 1584 likely ones queued early, 7 of them unpicked; the compute waited 15848 ms for reads
+ds4 prompt stream, CUDA1: 32800 tokens in 125982 ms; 5880 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 5880 from RAM (110.5 GB); 1760 likely ones queued early, 31 of them unpicked; the compute waited 16366 ms for reads
+ds4 prompt stream, CUDA2: 32800 tokens in 125982 ms; 6507 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 6507 from RAM (122.3 GB); 1936 likely ones queued early, 19 of them unpicked; the compute waited 19049 ms for reads
+ds4 prompt stream, CUDA3: 32800 tokens in 125982 ms; 5867 experts streamed: 0 from the files (0.0 GB, 0.00 GB/s: 0.0 GB from the disk unbuffered, 0.0 GB through the page cache), 5867 from RAM (110.3 GB); 1760 likely ones queued early, 7 of them unpicked; the compute waited 16416 ms for reads
+[maya] answering: 11 of max 128 tokens, 20.5 tok/s, 127 s
+[maya] answering: 38 of max 128 tokens, 23.7 tok/s, 128 s
+[maya] answering: 59 of max 128 tokens, 22.6 tok/s, 129 s
+[maya] answering: 82 of max 128 tokens, 22.3 tok/s, 130 s
+[maya] answering: 111 of max 128 tokens, 23.4 tok/s, 131 s
+maya ds4 serve: prompt 32800 tokens = 0 reused + 32800 read in 125999 ms (260.3 tok/s), 128 generated in 5099 ms (25.10 tok/s); CPU lane 0.1% of the experts
+maya ds4 serve: drafts 78 of 91 kept; per position (kept / reached): 1: 34/39 87% 2: 22/22 100% 3: 11/14 79% 4: 7/8 88% 5: 4/5 80%
+[maya] done: 128 tokens in 131 s (25.1 tok/s) (length, cancel=False), expert cache 82.2% hit
+[maya] stopping (SIGTERM): the engine ends

@@ -1,0 +1,623 @@
+[maya] sampling defaults from the config: temperature=1.0, top_p=1.0
+loading the model (the first start takes a minute or two) ...
+[maya] layer split across GPUs [0, 1, 2, 3] (auto)
+[maya] starting the engine: reading the model's weights ...
+ds4: a GEMV call's int8 inputs rounded in one launch (DS4_Q8_BATCH)
+ds4: the one-GPU decode path (in-place pulls, windows streamed, landings): off (v1.1.27's path: not Linux + NVIDIA + one GPU)
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+[maya] still starting (20 s) - please wait ...
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM ONLY: 2 complete tables (Q6_K/IQ4_NL/FP8), 202.758 GB locked; reads use memcpy
+ds4: the experts VRAM leaves over (~215.1 GB) are read in place from the model's files (copied into RAM after the GPUs' share when the RAM holds them all; --mmap-experts on keeps them in place) (2148.8 GB of RAM free to keep them: the most-routed 215.1 GB read ahead; prompts in chunks of 8192)
+[maya] still starting (40 s) - please wait ...
+[maya] still starting (60 s) - please wait ...
+ds4: strict RAM: all 11929 CPU experts selected, no disk fallback
+[maya] still starting (80 s) - please wait ...
+[maya] still starting (100 s) - please wait ...
+[maya] still starting (120 s) - please wait ...
+[maya] still starting (140 s) - please wait ...
+[maya] still starting (160 s) - please wait ...
+ds4: 11929 of the CPU lane's 11929 experts copied into RAM (224.3 GB, 1 NUMA part) in 102.6 s
+ds4: CUDA0 layers [0, 42] (tensor parallel 2, part 0): weights 4.79 GB, experts 19.59 GB (1681 of 7680 in VRAM), caches 0.58 GB, 3054 MiB free
+ds4: CUDA1 layers [0, 18] (tensor parallel 2, part 1): weights 4.17 GB, experts 12.37 GB (1297 of 7296 in VRAM), caches 0.58 GB, 10922 MiB free
+ds4: CUDA2 layers [19, 39] (tensor parallel 2, part 0) + head: weights 4.73 GB, experts 20.26 GB (2134 of 8064 in VRAM), caches 0.54 GB, 3052 MiB free
+ds4: CUDA3 layers [19, 39] (tensor parallel 2, part 1): weights 4.60 GB, experts 20.26 GB (2134 of 8064 in VRAM), caches 0.54 GB, 3188 MiB free
+ds4: 11929 routed experts on the CPU lane (224.3 GB): 11929 copied into RAM (1 NUMA parts), the rest in place in the model's files; 64 threads
+maya ds4 serve: GEN <max_new> [keys] <ids>; GENI <max_new> [keys] <pictures> <ids>; STOP, QUIT
+[maya] images: the model's vision tower runs in the engine (GPU 0, 318 MiB), up to 1024 tokens a picture
+[maya] thinking level when a request names none: high
+[maya] thinking budget: 32768 tokens (then the answer)
+ready: http://127.0.0.1:8082/v1  (OpenAI: /v1/chat/completions, /v1/responses, Anthropic: /v1/messages, context 1048576 tokens, images on)
+       open http://127.0.0.1:8082/ in a browser to chat; close this window to stop the model
+
+rocblaslt error: Cannot read "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat": No such file or directory
+
+rocblaslt error: Could not load "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat"
+[maya] reading the prompt: 8,206 tokens, 10 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 15 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 16 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 17 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 18 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 19 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 20 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 21 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 22 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 23 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 24 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 25 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 26 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 27 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 28 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 29 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 30 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 31 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 32 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 33 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 34 s so far
+[maya] reading the prompt: 5,538 of 8,206 tokens, 35 s so far
+[maya] answering: 12 of max 64 tokens, 21.7 tok/s, 36 s
+[maya] answering: 38 of max 64 tokens, 24.0 tok/s, 37 s
+maya ds4 serve: prompt 8206 tokens = 0 reused + 8206 read in 35646 ms (230.2 tok/s), 64 generated in 2455 ms (26.07 tok/s); CPU lane 0.4% of the experts
+maya ds4 serve: drafts 33 of 47 kept; per position (kept / reached): 1: 17/25 68% 2: 12/12 100% 3: 3/5 60% 4: 1/1 100%
+[maya] done: 64 tokens in 38 s (26.1 tok/s) (length, cancel=False), expert cache 70.9% hit
+[maya] reading the prompt: 32,800 tokens, 10 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 18 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 19 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 20 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 21 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 22 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 23 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 24 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 25 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 26 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 27 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 28 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 29 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 30 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 31 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 32 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 33 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 34 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 35 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 36 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 37 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 38 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 39 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 40 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 41 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 42 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 43 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 44 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 45 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 46 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 47 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 48 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 49 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 50 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 51 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 52 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 53 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 54 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 55 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 56 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 57 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 58 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 59 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 60 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 61 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 62 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 63 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 64 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 65 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 66 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 67 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 68 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 69 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 70 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 71 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 72 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 73 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 74 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 75 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 76 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 77 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 78 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 79 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 80 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 81 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 82 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 83 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 84 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 85 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 86 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 87 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 88 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 89 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 90 s so far
+[maya] answering: 7 of max 128 tokens, 24.2 tok/s, 91 s
+[maya] answering: 46 of max 128 tokens, 32.8 tok/s, 93 s
+[maya] answering: 79 of max 128 tokens, 31.8 tok/s, 94 s
+[maya] answering: 113 of max 128 tokens, 31.9 tok/s, 95 s
+maya ds4 serve: prompt 32800 tokens = 0 reused + 32800 read in 91147 ms (359.9 tok/s), 128 generated in 4131 ms (30.99 tok/s); CPU lane 0.2% of the experts
+maya ds4 serve: drafts 76 of 99 kept; per position (kept / reached): 1: 35/46 76% 2: 16/20 80% 3: 11/14 79% 4: 8/8 100% 5: 6/7 86%
+[maya] done: 128 tokens in 95 s (31.0 tok/s) (length, cancel=False), expert cache 76.5% hit
+[maya] reading the prompt: 8,224 tokens, 10 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 15 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 16 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 17 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 18 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 19 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 20 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 21 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 22 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 23 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 24 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 25 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 26 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 27 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 28 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 29 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 30 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 31 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 32 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 33 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 34 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 35 s so far
+[maya] answering: 19 of max 128 tokens, 32.8 tok/s, 36 s
+[maya] answering: 49 of max 128 tokens, 30.2 tok/s, 37 s
+[maya] answering: 76 of max 128 tokens, 28.5 tok/s, 38 s
+[maya] answering: 107 of max 128 tokens, 28.6 tok/s, 39 s
+maya ds4 serve: prompt 8224 tokens = 0 reused + 8224 read in 35400 ms (232.3 tok/s), 128 generated in 4249 ms (30.12 tok/s); CPU lane 0.5% of the experts
+maya ds4 serve: drafts 66 of 83 kept; per position (kept / reached): 1: 37/43 86% 2: 20/23 87% 3: 6/10 60% 4: 3/3 100%
+[maya] done: 128 tokens in 40 s (30.1 tok/s) (length, cancel=False), expert cache 80.5% hit
+[maya] reading the prompt: 65,568 tokens, 10 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 20 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 21 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 22 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 23 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 24 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 25 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 26 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 27 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 28 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 29 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 30 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 31 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 32 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 33 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 34 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 35 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 36 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 37 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 38 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 39 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 40 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 41 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 42 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 43 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 44 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 45 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 46 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 47 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 48 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 49 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 50 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 51 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 52 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 53 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 54 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 55 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 56 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 57 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 58 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 59 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 60 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 61 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 62 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 63 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 64 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 65 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 66 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 67 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 68 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 69 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 70 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 71 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 72 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 73 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 74 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 75 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 76 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 77 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 78 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 79 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 80 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 81 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 82 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 83 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 84 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 85 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 86 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 87 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 88 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 89 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 90 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 91 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 92 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 93 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 94 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 95 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 96 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 97 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 98 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 99 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 100 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 101 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 102 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 103 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 104 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 105 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 106 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 107 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 108 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 109 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 110 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 111 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 112 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 113 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 114 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 115 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 116 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 117 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 118 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 119 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 120 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 121 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 122 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 123 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 124 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 125 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 126 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 127 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 128 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 129 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 130 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 131 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 132 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 133 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 134 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 135 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 136 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 137 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 138 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 139 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 140 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 141 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 142 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 143 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 144 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 145 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 146 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 147 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 148 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 149 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 150 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 151 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 152 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 153 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 154 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 155 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 156 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 157 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 158 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 159 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 160 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 161 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 162 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 163 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 164 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 165 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 166 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 167 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 168 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 169 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 170 s so far
+[maya] answering: 32 of max 128 tokens, 33.0 tok/s, 171 s
+[maya] answering: 74 of max 128 tokens, 36.5 tok/s, 172 s
+[maya] answering: 100 of max 128 tokens, 32.8 tok/s, 173 s
+maya ds4 serve: prompt 65568 tokens = 0 reused + 65568 read in 169368 ms (387.1 tok/s), 128 generated in 3848 ms (33.27 tok/s); CPU lane 0.1% of the experts
+maya ds4 serve: drafts 73 of 87 kept; per position (kept / reached): 1: 35/42 83% 2: 19/22 86% 3: 10/11 91% 4: 5/6 83% 5: 4/4 100%
+[maya] done: 128 tokens in 174 s (33.3 tok/s) (length, cancel=False), expert cache 84.6% hit
+[maya] reading the prompt: 8,224 tokens, 10 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 15 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 16 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 17 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 18 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 19 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 20 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 21 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 22 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 23 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 24 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 25 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 26 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 27 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 28 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 29 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 30 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 31 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 32 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 33 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 34 s so far
+[maya] reading the prompt: 5,556 of 8,224 tokens, 35 s so far
+[maya] answering: 18 of max 128 tokens, 30.0 tok/s, 36 s
+[maya] answering: 48 of max 128 tokens, 30.0 tok/s, 37 s
+[maya] answering: 78 of max 128 tokens, 29.8 tok/s, 38 s
+[maya] answering: 112 of max 128 tokens, 30.4 tok/s, 39 s
+maya ds4 serve: prompt 8224 tokens = 0 reused + 8224 read in 35337 ms (232.7 tok/s), 128 generated in 4140 ms (30.92 tok/s); CPU lane 0.5% of the experts
+maya ds4 serve: drafts 67 of 87 kept; per position (kept / reached): 1: 35/44 80% 2: 19/24 79% 3: 10/11 91% 4: 3/4 75%
+[maya] done: 128 tokens in 39 s (30.9 tok/s) (length, cancel=False), expert cache 83.9% hit
+[maya] reading the prompt: 65,568 tokens, 10 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 19 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 20 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 21 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 22 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 23 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 24 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 25 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 26 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 27 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 28 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 29 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 30 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 31 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 32 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 33 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 34 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 35 s so far
+[maya] reading the prompt: 7,863 of 65,568 tokens, 36 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 37 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 38 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 39 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 40 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 41 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 42 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 43 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 44 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 45 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 46 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 47 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 48 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 49 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 50 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 51 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 52 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 53 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 54 s so far
+[maya] reading the prompt: 15,726 of 65,568 tokens, 55 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 56 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 57 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 58 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 59 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 60 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 61 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 62 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 63 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 64 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 65 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 66 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 67 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 68 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 69 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 70 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 71 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 72 s so far
+[maya] reading the prompt: 23,589 of 65,568 tokens, 73 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 74 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 75 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 76 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 77 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 78 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 79 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 80 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 81 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 82 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 83 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 84 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 85 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 86 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 87 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 88 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 89 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 90 s so far
+[maya] reading the prompt: 31,452 of 65,568 tokens, 91 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 92 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 93 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 94 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 95 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 96 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 97 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 98 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 99 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 100 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 101 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 102 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 103 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 104 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 105 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 106 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 107 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 108 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 109 s so far
+[maya] reading the prompt: 39,315 of 65,568 tokens, 110 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 111 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 112 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 113 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 114 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 115 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 116 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 117 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 118 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 119 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 120 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 121 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 122 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 123 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 124 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 125 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 126 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 127 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 128 s so far
+[maya] reading the prompt: 47,178 of 65,568 tokens, 129 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 130 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 131 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 132 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 133 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 134 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 135 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 136 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 137 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 138 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 139 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 140 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 141 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 142 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 143 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 144 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 145 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 146 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 147 s so far
+[maya] reading the prompt: 55,041 of 65,568 tokens, 148 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 149 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 150 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 151 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 152 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 153 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 154 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 155 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 156 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 157 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 158 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 159 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 160 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 161 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 162 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 163 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 164 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 165 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 166 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 167 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 168 s so far
+[maya] reading the prompt: 62,900 of 65,568 tokens, 169 s so far
+[maya] answering: 30 of max 128 tokens, 34.4 tok/s, 170 s
+[maya] answering: 65 of max 128 tokens, 34.2 tok/s, 171 s
+[maya] answering: 103 of max 128 tokens, 35.3 tok/s, 172 s
+maya ds4 serve: prompt 65568 tokens = 0 reused + 65568 read in 169269 ms (387.4 tok/s), 128 generated in 3813 ms (33.57 tok/s); CPU lane 0.1% of the experts
+maya ds4 serve: drafts 75 of 100 kept; per position (kept / reached): 1: 35/43 81% 2: 21/25 84% 3: 11/13 85% 4: 5/7 71% 5: 3/4 75%
+[maya] done: 128 tokens in 173 s (33.6 tok/s) (length, cancel=False), expert cache 85.5% hit
+[maya] reading the prompt: 32,800 tokens, 10 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 18 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 19 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 20 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 21 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 22 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 23 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 24 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 25 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 26 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 27 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 28 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 29 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 30 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 31 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 32 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 33 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 34 s so far
+[maya] reading the prompt: 7,533 of 32,800 tokens, 35 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 36 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 37 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 38 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 39 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 40 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 41 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 42 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 43 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 44 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 45 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 46 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 47 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 48 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 49 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 50 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 51 s so far
+[maya] reading the prompt: 15,066 of 32,800 tokens, 52 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 53 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 54 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 55 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 56 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 57 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 58 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 59 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 60 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 61 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 62 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 63 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 64 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 65 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 66 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 67 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 68 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 69 s so far
+[maya] reading the prompt: 22,599 of 32,800 tokens, 70 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 71 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 72 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 73 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 74 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 75 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 76 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 77 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 78 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 79 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 80 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 81 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 82 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 83 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 84 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 85 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 86 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 87 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 88 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 89 s so far
+[maya] reading the prompt: 30,132 of 32,800 tokens, 90 s so far
+[maya] answering: 10 of max 128 tokens, 32.8 tok/s, 91 s
+[maya] answering: 53 of max 128 tokens, 39.0 tok/s, 93 s
+[maya] answering: 87 of max 128 tokens, 36.4 tok/s, 94 s
+[maya] answering: 117 of max 128 tokens, 33.9 tok/s, 95 s
+maya ds4 serve: prompt 32800 tokens = 0 reused + 32800 read in 91159 ms (359.8 tok/s), 128 generated in 3776 ms (33.90 tok/s); CPU lane 0.1% of the experts
+maya ds4 serve: drafts 71 of 83 kept; per position (kept / reached): 1: 38/43 88% 2: 16/19 84% 3: 8/9 89% 4: 5/6 83% 5: 4/4 100%
+[maya] done: 128 tokens in 95 s (33.9 tok/s) (length, cancel=False), expert cache 87.7% hit
+[maya] stopping (SIGTERM): the engine ends

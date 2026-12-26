@@ -1,0 +1,916 @@
+ds4: the experts VRAM leaves over (~201.7 GB) are read in place from the model's files (--mmap-experts off copies them into RAM) (2142.1 GB of RAM free to keep them: the most-routed 201.7 GB read ahead; prompts in chunks of 8192)
+ds4: CUDA0 layers [0, 19] (tensor parallel 2, part 0): weights 4.35 GB, experts 21.70 GB (2288 of 7680 in VRAM), caches 0.02 GB, 3058 MiB free
+ds4: CUDA1 layers [0, 19] (tensor parallel 2, part 1): weights 4.35 GB, experts 21.70 GB (2288 of 7680 in VRAM), caches 0.02 GB, 3058 MiB free
+ds4: CUDA2 layers [20, 39] (tensor parallel 2, part 0) + head: weights 4.38 GB, experts 21.84 GB (2303 of 7680 in VRAM), caches 0.01 GB, 3066 MiB free
+ds4: CUDA3 layers [20, 39] (tensor parallel 2, part 1): weights 4.38 GB, experts 21.84 GB (2303 of 7680 in VRAM), caches 0.01 GB, 3074 MiB free
+ds4: 10769 routed experts on the CPU lane (202.5 GB, in place in the model's files), 64 threads
+maya ds4 serve: GEN <max_new> [keys] <ids>; GENI <max_new> [keys] <pictures> <ids>; STOP, QUIT
+
+rocblaslt error: Cannot read "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat": No such file or directory
+
+rocblaslt error: Could not load "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat"
+maya ds4 serve: prompt 558 tokens = 0 reused + 558 read in 97006 ms (5.8 tok/s), 128 generated in 89215 ms (1.43 tok/s); CPU lane 6.2% of the experts
+maya ds4 serve: prompt 554 tokens = 0 reused + 554 read in 93421 ms (5.9 tok/s), 384 generated in 144820 ms (2.65 tok/s); CPU lane 5.9% of the experts
+maya ds4 serve: prompt 565 tokens = 0 reused + 565 read in 86427 ms (6.5 tok/s), 384 generated in 106885 ms (3.59 tok/s); CPU lane 4.4% of the experts
+maya ds4 serve: prompt 563 tokens = 0 reused + 563 read in 75413 ms (7.5 tok/s), 371 generated in 110647 ms (3.35 tok/s); CPU lane 4.1% of the experts
+ds4: the experts VRAM leaves over (~209.8 GB) are read in place from the model's files (--mmap-experts off copies them into RAM) (2142.0 GB of RAM free to keep them: the most-routed 209.8 GB read ahead; prompts in chunks of 8192)
+ds4: CUDA0 layers [0, 42] (tensor parallel 2, part 0): weights 4.97 GB, experts 21.00 GB (1830 of 8064 in VRAM), caches 0.02 GB, 3058 MiB free
+ds4: CUDA1 layers [0, 19] (tensor parallel 2, part 1): weights 4.35 GB, experts 13.78 GB (1446 of 7680 in VRAM), caches 0.02 GB, 10602 MiB free
+ds4: CUDA2 layers [20, 39] (tensor parallel 2, part 0) + head: weights 4.55 GB, experts 21.67 GB (2285 of 7680 in VRAM), caches 0.01 GB, 3062 MiB free
+ds4: CUDA3 layers [20, 39] (tensor parallel 2, part 1): weights 4.42 GB, experts 21.67 GB (2285 of 7680 in VRAM), caches 0.01 GB, 3198 MiB free
+ds4: 11629 routed experts on the CPU lane (218.6 GB, in place in the model's files), 64 threads
+maya ds4 serve: GEN <max_new> [keys] <ids>; GENI <max_new> [keys] <pictures> <ids>; STOP, QUIT
+
+rocblaslt error: Cannot read "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat": No such file or directory
+
+rocblaslt error: Could not load "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat"
+maya ds4 serve: prompt 558 tokens = 0 reused + 558 read in 61850 ms (9.0 tok/s), 128 generated in 127818 ms (1.00 tok/s); CPU lane 9.3% of the experts
+maya ds4 serve: drafts 72 of 89 kept; per position (kept / reached): 1: 33/42 79% 2: 20/23 87% 3: 11/12 92% 4: 5/6 83% 5: 3/3 100%
+maya ds4 serve: prompt 554 tokens = 0 reused + 554 read in 59648 ms (9.3 tok/s), 384 generated in 328374 ms (1.17 tok/s); CPU lane 13.6% of the experts
+maya ds4 serve: drafts 226 of 307 kept; per position (kept / reached): 1: 94/134 70% 2: 59/69 86% 3: 37/43 86% 4: 22/24 92% 5: 14/15 93%
+maya ds4 serve: prompt 565 tokens = 0 reused + 565 read in 139802 ms (4.0 tok/s), 384 generated in 275740 ms (1.39 tok/s); CPU lane 7.9% of the experts
+maya ds4 serve: drafts 224 of 288 kept; per position (kept / reached): 1: 102/139 73% 2: 52/63 83% 3: 34/38 89% 4: 21/21 100% 5: 15/15 100%
+maya ds4 serve: prompt 563 tokens = 0 reused + 563 read in 150361 ms (3.7 tok/s), 384 generated in 273836 ms (1.40 tok/s); CPU lane 8.1% of the experts
+maya ds4 serve: drafts 202 of 309 kept; per position (kept / reached): 1: 103/165 62% 2: 51/60 85% 3: 25/29 86% 4: 14/15 93% 5: 9/9 100%
+ds4: a GEMV call's int8 inputs rounded in one launch (DS4_Q8_BATCH)
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM ONLY: 2 complete tables (Q6_K/FP8), 202.758 GB locked; reads use memcpy
+ds4: the experts VRAM leaves over (~201.7 GB) are read in place from the model's files (--mmap-experts off copies them into RAM) (1939.0 GB of RAM free to keep them: the most-routed 201.7 GB read ahead; prompts in chunks of 8192)
+ds4: strict RAM: all 10769 CPU experts selected, no disk fallback
+ds4: 10769 of the CPU lane's 10769 experts copied into RAM (202.5 GB, 1 NUMA part) in 77.1 s
+ds4: CUDA0 layers [0, 19] (tensor parallel 2, part 0): weights 4.35 GB, experts 21.70 GB (2288 of 7680 in VRAM), caches 0.02 GB, 3056 MiB free
+ds4: CUDA1 layers [0, 19] (tensor parallel 2, part 1): weights 4.35 GB, experts 21.70 GB (2288 of 7680 in VRAM), caches 0.02 GB, 3056 MiB free
+ds4: CUDA2 layers [20, 39] (tensor parallel 2, part 0) + head: weights 4.38 GB, experts 21.84 GB (2303 of 7680 in VRAM), caches 0.01 GB, 3066 MiB free
+ds4: CUDA3 layers [20, 39] (tensor parallel 2, part 1): weights 4.38 GB, experts 21.84 GB (2303 of 7680 in VRAM), caches 0.01 GB, 3074 MiB free
+ds4: 10769 routed experts on the CPU lane (202.5 GB): 10769 copied into RAM (1 NUMA parts), the rest in place in the model's files; 64 threads
+maya ds4 serve: GEN <max_new> [keys] <ids>; GENI <max_new> [keys] <pictures> <ids>; STOP, QUIT
+
+rocblaslt error: Cannot read "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat": No such file or directory
+
+rocblaslt error: Could not load "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat"
+maya ds4 serve: prompt 558 tokens = 0 reused + 558 read in 12242 ms (45.6 tok/s), 128 generated in 6690 ms (19.13 tok/s); CPU lane 4.1% of the experts
+maya ds4 serve: prompt 554 tokens = 0 reused + 554 read in 12082 ms (45.9 tok/s), 384 generated in 18335 ms (20.94 tok/s); CPU lane 4.7% of the experts
+maya ds4 serve: prompt 565 tokens = 0 reused + 565 read in 12178 ms (46.4 tok/s), 384 generated in 18023 ms (21.31 tok/s); CPU lane 4.2% of the experts
+maya ds4 serve: prompt 563 tokens = 0 reused + 563 read in 13334 ms (42.2 tok/s), 384 generated in 18071 ms (21.25 tok/s); CPU lane 4.9% of the experts
+ds4: a GEMV call's int8 inputs rounded in one launch (DS4_Q8_BATCH)
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM ONLY: 2 complete tables (Q6_K/FP8), 202.758 GB locked; reads use memcpy
+ds4: the experts VRAM leaves over (~209.8 GB) are read in place from the model's files (--mmap-experts off copies them into RAM) (1938.9 GB of RAM free to keep them: the most-routed 209.8 GB read ahead; prompts in chunks of 8192)
+ds4: strict RAM: all 11629 CPU experts selected, no disk fallback
+ds4: 11629 of the CPU lane's 11629 experts copied into RAM (218.6 GB, 1 NUMA part) in 90.7 s
+ds4: CUDA0 layers [0, 42] (tensor parallel 2, part 0): weights 4.97 GB, experts 21.00 GB (1830 of 8064 in VRAM), caches 0.02 GB, 3054 MiB free
+ds4: CUDA1 layers [0, 19] (tensor parallel 2, part 1): weights 4.35 GB, experts 13.78 GB (1446 of 7680 in VRAM), caches 0.02 GB, 10598 MiB free
+ds4: CUDA2 layers [20, 39] (tensor parallel 2, part 0) + head: weights 4.55 GB, experts 21.67 GB (2285 of 7680 in VRAM), caches 0.01 GB, 3060 MiB free
+ds4: CUDA3 layers [20, 39] (tensor parallel 2, part 1): weights 4.42 GB, experts 21.67 GB (2285 of 7680 in VRAM), caches 0.01 GB, 3196 MiB free
+ds4: 11629 routed experts on the CPU lane (218.6 GB): 11629 copied into RAM (1 NUMA parts), the rest in place in the model's files; 64 threads
+maya ds4 serve: GEN <max_new> [keys] <ids>; GENI <max_new> [keys] <pictures> <ids>; STOP, QUIT
+
+rocblaslt error: Cannot read "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat": No such file or directory
+
+rocblaslt error: Could not load "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat"
+maya ds4 serve: prompt 558 tokens = 0 reused + 558 read in 12837 ms (43.5 tok/s), 128 generated in 4123 ms (31.05 tok/s); CPU lane 7.1% of the experts
+maya ds4 serve: drafts 82 of 101 kept; per position (kept / reached): 1: 36/45 80% 2: 22/27 81% 3: 10/13 77% 4: 7/7 100% 5: 7/7 100%
+maya ds4 serve: prompt 554 tokens = 0 reused + 554 read in 12839 ms (43.2 tok/s), 384 generated in 12455 ms (30.83 tok/s); CPU lane 10.2% of the experts
+maya ds4 serve: drafts 217 of 288 kept; per position (kept / reached): 1: 96/131 73% 2: 55/59 93% 3: 30/35 86% 4: 22/23 96% 5: 14/14 100%
+maya ds4 serve: prompt 565 tokens = 0 reused + 565 read in 12805 ms (44.1 tok/s), 384 generated in 14113 ms (27.21 tok/s); CPU lane 7.3% of the experts
+maya ds4 serve: drafts 187 of 269 kept; per position (kept / reached): 1: 93/140 66% 2: 51/60 85% 3: 26/32 81% 4: 11/15 73% 5: 6/7 86%
+maya ds4 serve: prompt 563 tokens = 0 reused + 563 read in 12738 ms (44.2 tok/s), 384 generated in 12763 ms (30.09 tok/s); CPU lane 8.2% of the experts
+maya ds4 serve: drafts 209 of 331 kept; per position (kept / reached): 1: 100/158 63% 2: 53/63 84% 3: 33/39 85% 4: 16/20 80% 5: 7/11 64%
+ds4: a GEMV call's int8 inputs rounded in one launch (DS4_Q8_BATCH)
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM ONLY: 2 complete tables (Q6_K/FP8), 202.758 GB locked; reads use memcpy
+ds4: the experts VRAM leaves over (~209.8 GB) are read in place from the model's files (--mmap-experts off copies them into RAM) (1938.8 GB of RAM free to keep them: the most-routed 209.8 GB read ahead; prompts in chunks of 8192)
+ds4: strict RAM: all 11629 CPU experts selected, no disk fallback
+ds4: 11629 of the CPU lane's 11629 experts copied into RAM (218.6 GB, 1 NUMA part) in 50.1 s
+ds4: CUDA0 layers [0, 42] (tensor parallel 2, part 0): weights 4.97 GB, experts 21.00 GB (1830 of 8064 in VRAM), caches 0.02 GB, 3054 MiB free
+ds4: CUDA1 layers [0, 19] (tensor parallel 2, part 1): weights 4.35 GB, experts 13.78 GB (1446 of 7680 in VRAM), caches 0.02 GB, 10598 MiB free
+ds4: CUDA2 layers [20, 39] (tensor parallel 2, part 0) + head: weights 4.55 GB, experts 21.67 GB (2285 of 7680 in VRAM), caches 0.01 GB, 3060 MiB free
+ds4: CUDA3 layers [20, 39] (tensor parallel 2, part 1): weights 4.42 GB, experts 21.67 GB (2285 of 7680 in VRAM), caches 0.01 GB, 3196 MiB free
+ds4: 11629 routed experts on the CPU lane (218.6 GB): 11629 copied into RAM (1 NUMA parts), the rest in place in the model's files; 64 threads
+maya ds4 serve: GEN <max_new> [keys] <ids>; GENI <max_new> [keys] <pictures> <ids>; STOP, QUIT
+ds4: a GEMV call's int8 inputs rounded in one launch (DS4_Q8_BATCH)
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM ONLY: 2 complete tables (Q6_K/FP8), 202.758 GB locked; reads use memcpy
+ds4: the experts VRAM leaves over (~212.5 GB) are read in place from the model's files (--mmap-experts off copies them into RAM) (1938.8 GB of RAM free to keep them: the most-routed 212.5 GB read ahead; prompts in chunks of 8192)
+ds4: strict RAM: all 11773 CPU experts selected, no disk fallback
+ds4: 11773 of the CPU lane's 11773 experts copied into RAM (221.3 GB, 1 NUMA part) in 51.2 s
+ds4: CUDA0 layers [0, 42] (tensor parallel 2, part 0): weights 4.97 GB, experts 20.23 GB (1748 of 8064 in VRAM), caches 0.58 GB, 3050 MiB free
+ds4: CUDA1 layers [0, 19] (tensor parallel 2, part 1): weights 4.35 GB, experts 13.01 GB (1364 of 7680 in VRAM), caches 0.58 GB, 10594 MiB free
+ds4: CUDA2 layers [20, 39] (tensor parallel 2, part 0) + head: weights 4.55 GB, experts 21.08 GB (2223 of 7680 in VRAM), caches 0.39 GB, 3060 MiB free
+ds4: CUDA3 layers [20, 39] (tensor parallel 2, part 1): weights 4.42 GB, experts 21.08 GB (2223 of 7680 in VRAM), caches 0.39 GB, 3196 MiB free
+ds4: 11773 routed experts on the CPU lane (221.3 GB): 11773 copied into RAM (1 NUMA parts), the rest in place in the model's files; 64 threads
+maya ds4 serve: GEN <max_new> [keys] <ids>; GENI <max_new> [keys] <pictures> <ids>; STOP, QUIT
+maya ds4 serve: prompt 318 tokens = 0 reused + 318 read in 5131 ms (62.0 tok/s), 48 generated in 2053 ms (23.38 tok/s); CPU lane 50.1% of the experts
+maya ds4 serve: drafts 27 of 43 kept; per position (kept / reached): 1: 13/19 68% 2: 8/12 67% 3: 2/3 67% 4: 2/2 100% 5: 2/2 100%
+
+rocblaslt error: Cannot read "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat": No such file or directory
+
+rocblaslt error: Could not load "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat"
+maya ds4 serve: prompt 10107 tokens = 0 reused + 10107 read in 34590 ms (292.2 tok/s), 180 generated in 5578 ms (32.27 tok/s); CPU lane 1.4% of the experts
+maya ds4 serve: drafts 129 of 149 kept; per position (kept / reached): 1: 39/49 80% 2: 28/31 90% 3: 24/25 96% 4: 21/22 95% 5: 17/19 89%
+maya ds4 serve: prompt 10773 tokens = 10107 reused + 666 read in 13261 ms (50.2 tok/s), 133 generated in 3843 ms (34.61 tok/s); CPU lane 7.4% of the experts
+maya ds4 serve: drafts 98 of 114 kept; per position (kept / reached): 1: 29/33 88% 2: 25/27 93% 3: 21/22 95% 4: 13/16 81% 5: 10/12 83%
+maya ds4 serve: prompt 13169 tokens = 0 reused + 13169 read in 43202 ms (304.8 tok/s), 268 generated in 8014 ms (33.44 tok/s); CPU lane 1.2% of the experts
+maya ds4 serve: drafts 175 of 209 kept; per position (kept / reached): 1: 64/76 84% 2: 43/51 84% 3: 27/31 87% 4: 22/23 96% 5: 19/19 100%
+maya ds4 serve: prompt 18651 tokens = 0 reused + 18651 read in 52243 ms (357.0 tok/s), 217 generated in 5872 ms (36.96 tok/s); CPU lane 0.5% of the experts
+maya ds4 serve: drafts 149 of 182 kept; per position (kept / reached): 1: 47/58 81% 2: 36/39 92% 3: 26/29 90% 4: 21/24 88% 5: 19/19 100%
+maya ds4 serve: prompt 21628 tokens = 0 reused + 21628 read in 60535 ms (357.3 tok/s), 78 generated in 1930 ms (40.41 tok/s); CPU lane 0.2% of the experts
+maya ds4 serve: drafts 58 of 73 kept; per position (kept / reached): 1: 15/20 75% 2: 14/15 93% 3: 11/13 85% 4: 10/11 91% 5: 8/8 100%
+maya ds4 serve: prompt 23632 tokens = 0 reused + 23632 read in 63965 ms (369.5 tok/s), 239 generated in 6962 ms (34.33 tok/s); CPU lane 0.4% of the experts
+maya ds4 serve: drafts 147 of 176 kept; per position (kept / reached): 1: 57/70 81% 2: 34/41 83% 3: 24/25 96% 4: 18/20 90% 5: 14/16 88%
+maya ds4 serve: prompt 24409 tokens = 23632 reused + 777 read in 13552 ms (57.3 tok/s), 216 generated in 6351 ms (34.01 tok/s); CPU lane 5.0% of the experts
+maya ds4 serve: drafts 134 of 175 kept; per position (kept / reached): 1: 51/70 73% 2: 31/35 89% 3: 22/23 96% 4: 17/18 94% 5: 13/14 93%
+maya ds4 serve: prompt 27779 tokens = 0 reused + 27779 read in 75755 ms (366.7 tok/s), 776 generated in 30892 ms (25.12 tok/s); CPU lane 1.3% of the experts
+maya ds4 serve: drafts 358 of 530 kept; per position (kept / reached): 1: 196/284 69% 2: 82/104 79% 3: 38/49 78% 4: 25/27 93% 5: 17/19 89%
+maya ds4 serve: prompt 28463 tokens = 27779 reused + 684 read in 13393 ms (51.1 tok/s), 1612 generated in 64906 ms (24.84 tok/s); CPU lane 14.2% of the experts
+maya ds4 serve: drafts 620 of 893 kept; per position (kept / reached): 1: 374/560 67% 2: 149/184 81% 3: 54/63 86% 4: 25/26 96% 5: 18/19 95%
+maya ds4 serve: prompt 37787 tokens = 0 reused + 37787 read in 95914 ms (394.0 tok/s), 794 generated in 27918 ms (28.44 tok/s); CPU lane 0.9% of the experts
+maya ds4 serve: drafts 383 of 540 kept; per position (kept / reached): 1: 195/284 69% 2: 94/118 80% 3: 46/57 81% 4: 27/31 87% 5: 21/21 100%
+maya ds4 serve: prompt 38834 tokens = 37787 reused + 1047 read in 14300 ms (73.2 tok/s), 1071 generated in 37759 ms (28.36 tok/s); CPU lane 10.2% of the experts
+maya ds4 serve: drafts 508 of 697 kept; per position (kept / reached): 1: 254/353 72% 2: 123/150 82% 3: 68/79 86% 4: 39/40 98% 5: 24/28 86%
+maya ds4 serve: prompt 39922 tokens = 38834 reused + 1088 read in 14409 ms (75.5 tok/s), 275 generated in 8946 ms (30.74 tok/s); CPU lane 4.3% of the experts
+maya ds4 serve: drafts 144 of 178 kept; per position (kept / reached): 1: 60/78 77% 2: 31/38 82% 3: 21/21 100% 4: 17/17 100% 5: 15/16 94%
+maya ds4 serve: prompt 40430 tokens = 39922 reused + 508 read in 6916 ms (73.5 tok/s), 459 generated in 15751 ms (29.14 tok/s); CPU lane 23.1% of the experts
+maya ds4 serve: drafts 224 of 305 kept; per position (kept / reached): 1: 116/162 72% 2: 46/60 77% 3: 27/30 90% 4: 18/18 100% 5: 17/17 100%
+maya ds4 serve: prompt 41187 tokens = 40430 reused + 757 read in 13502 ms (56.1 tok/s), 1562 generated in 59686 ms (26.17 tok/s); CPU lane 14.2% of the experts
+maya ds4 serve: drafts 647 of 946 kept; per position (kept / reached): 1: 400/579 69% 2: 154/204 75% 3: 56/65 86% 4: 22/27 81% 5: 15/15 100%
+maya ds4 serve: prompt 42968 tokens = 0 reused + 42968 read in 106112 ms (404.9 tok/s), 648 generated in 23055 ms (28.11 tok/s); CPU lane 0.7% of the experts
+maya ds4 serve: drafts 327 of 498 kept; per position (kept / reached): 1: 183/247 74% 2: 76/110 69% 3: 35/44 80% 4: 20/24 83% 5: 13/14 93%
+maya ds4 serve: prompt 62746 tokens = 0 reused + 62746 read in 154884 ms (405.1 tok/s), 578 generated in 19368 ms (29.84 tok/s); CPU lane 0.5% of the experts
+maya ds4 serve: drafts 318 of 452 kept; per position (kept / reached): 1: 162/222 73% 2: 76/101 75% 3: 39/50 78% 4: 23/24 96% 5: 18/19 95%
+maya ds4 serve: prompt 67041 tokens = 0 reused + 67041 read in 162675 ms (412.1 tok/s), 225 generated in 7321 ms (30.73 tok/s); CPU lane 0.2% of the experts
+maya ds4 serve: drafts 120 of 145 kept; per position (kept / reached): 1: 40/50 80% 2: 26/33 79% 3: 21/22 95% 4: 18/19 95% 5: 15/16 94%
+maya ds4 serve: prompt 67874 tokens = 67041 reused + 833 read in 13900 ms (59.9 tok/s), 3442 generated in 125859 ms (27.35 tok/s); CPU lane 16.4% of the experts
+maya ds4 serve: drafts 1558 of 2132 kept; per position (kept / reached): 1: 913/1213 75% 2: 393/502 78% 3: 168/193 87% 4: 64/73 88% 5: 20/23 87%
+maya ds4 serve: prompt 2186 tokens = 0 reused + 2186 read in 16669 ms (131.1 tok/s), 454 generated in 15309 ms (29.66 tok/s); CPU lane 5.4% of the experts
+maya ds4 serve: drafts 246 of 332 kept; per position (kept / reached): 1: 127/162 78% 2: 68/84 81% 3: 33/37 89% 4: 13/16 81% 5: 5/5 100%
+maya ds4 serve: prompt 2137 tokens = 0 reused + 2137 read in 16629 ms (128.5 tok/s), 436 generated in 15397 ms (28.32 tok/s); CPU lane 6.4% of the experts
+maya ds4 serve: drafts 244 of 354 kept; per position (kept / reached): 1: 122/176 69% 2: 58/78 74% 3: 33/37 89% 4: 20/23 87% 5: 11/13 85%
+maya ds4 serve: prompt 68796 tokens = 0 reused + 68796 read in 165850 ms (414.8 tok/s), 1013 generated in 39341 ms (25.75 tok/s); CPU lane 0.7% of the experts
+maya ds4 serve: drafts 406 of 558 kept; per position (kept / reached): 1: 246/344 72% 2: 89/112 79% 3: 34/39 87% 4: 20/22 91% 5: 17/17 100%
+maya ds4 serve: prompt 69004 tokens = 68796 reused + 208 read in 2824 ms (73.7 tok/s), 4367 generated in 170796 ms (25.57 tok/s); CPU lane 16.6% of the experts
+maya ds4 serve: drafts 1671 of 2465 kept; per position (kept / reached): 1: 1133/1612 70% 2: 386/517 75% 3: 119/146 82% 4: 27/36 75% 5: 6/7 86%
+maya ds4 serve: prompt 3667 tokens = 0 reused + 3667 read in 20374 ms (180.0 tok/s), 688 generated in 23730 ms (28.99 tok/s); CPU lane 3.7% of the experts
+maya ds4 serve: drafts 333 of 436 kept; per position (kept / reached): 1: 188/246 76% 2: 89/106 84% 3: 38/44 86% 4: 13/15 87% 5: 5/6 83%
+maya ds4 serve: prompt 70494 tokens = 0 reused + 70494 read in 170215 ms (414.1 tok/s), 4581 generated in 174334 ms (26.28 tok/s); CPU lane 2.3% of the experts
+maya ds4 serve: drafts 1901 of 2766 kept; per position (kept / reached): 1: 1207/1737 69% 2: 445/563 79% 3: 159/190 84% 4: 63/79 80% 5: 27/33 82%
+maya ds4 serve: prompt 5144 tokens = 0 reused + 5144 read in 27252 ms (188.8 tok/s), 813 generated in 29229 ms (27.81 tok/s); CPU lane 4.1% of the experts
+maya ds4 serve: drafts 368 of 485 kept; per position (kept / reached): 1: 217/275 79% 2: 83/113 73% 3: 40/46 87% 4: 23/25 92% 5: 5/6 83%
+maya ds4 serve: prompt 75234 tokens = 0 reused + 75234 read in 179097 ms (420.1 tok/s), 7589 generated in 258962 ms (29.31 tok/s); CPU lane 4.1% of the experts
+maya ds4 serve: drafts 3932 of 5104 kept; per position (kept / reached): 1: 2061/2627 78% 2: 1054/1273 83% 3: 481/571 84% 4: 225/264 85% 5: 111/122 91%
+maya ds4 serve: prompt 11188 tokens = 0 reused + 11188 read in 40846 ms (273.9 tok/s), 634 generated in 21177 ms (29.94 tok/s); CPU lane 2.8% of the experts
+maya ds4 serve: drafts 353 of 452 kept; per position (kept / reached): 1: 167/213 78% 2: 91/107 85% 3: 53/65 82% 4: 28/34 82% 5: 14/14 100%
+maya ds4 serve: prompt 291 tokens = 0 reused + 291 read in 4650 ms (62.6 tok/s), 111 generated in 3891 ms (28.53 tok/s); CPU lane 48.1% of the experts
+maya ds4 serve: drafts 64 of 89 kept; per position (kept / reached): 1: 31/40 78% 2: 17/26 65% 3: 9/12 75% 4: 4/5 80% 5: 3/3 100%
+maya ds4 serve: prompt 9914 tokens = 0 reused + 9914 read in 33710 ms (294.1 tok/s), 2393 generated in 89913 ms (26.61 tok/s); CPU lane 7.9% of the experts
+maya ds4 serve: drafts 1088 of 1626 kept; per position (kept / reached): 1: 623/947 66% 2: 272/348 78% 3: 113/140 81% 4: 51/60 85% 5: 29/30 97%
+maya ds4 serve: prompt 10108 tokens = 9914 reused + 194 read in 2911 ms (66.7 tok/s), 4529 generated in 173982 ms (26.03 tok/s); CPU lane 16.4% of the experts
+maya ds4 serve: drafts 1774 of 2768 kept; per position (kept / reached): 1: 1222/1853 66% 2: 395/550 72% 3: 114/146 78% 4: 33/43 77% 5: 10/12 83%
+maya ds4 serve: prompt 1156 tokens = 0 reused + 1156 read in 14212 ms (81.3 tok/s), 610 generated in 21155 ms (28.84 tok/s); CPU lane 9.2% of the experts
+maya ds4 serve: drafts 311 of 428 kept; per position (kept / reached): 1: 168/217 77% 2: 85/105 81% 3: 39/46 85% 4: 14/17 82% 5: 5/7 71%
+maya ds4 serve: prompt 1107 tokens = 0 reused + 1107 read in 14035 ms (78.9 tok/s), 382 generated in 13714 ms (27.85 tok/s); CPU lane 10.3% of the experts
+maya ds4 serve: drafts 217 of 319 kept; per position (kept / reached): 1: 107/147 73% 2: 52/72 72% 3: 28/35 80% 4: 18/21 86% 5: 12/15 80%
+maya ds4 serve: prompt 11175 tokens = 0 reused + 11175 read in 40594 ms (275.3 tok/s), 156 generated in 4377 ms (35.64 tok/s); CPU lane 0.8% of the experts
+maya ds4 serve: drafts 110 of 135 kept; per position (kept / reached): 1: 29/38 76% 2: 23/26 88% 3: 22/23 96% 4: 19/21 90% 5: 17/17 100%
+maya ds4 serve: prompt 11955 tokens = 11175 reused + 780 read in 13447 ms (58.0 tok/s), 355 generated in 10879 ms (32.63 tok/s); CPU lane 8.0% of the experts
+maya ds4 serve: drafts 210 of 266 kept; per position (kept / reached): 1: 91/115 79% 2: 53/64 83% 3: 32/35 91% 4: 17/19 89% 5: 17/17 100%
+maya ds4 serve: prompt 12834 tokens = 11955 reused + 879 read in 13760 ms (63.9 tok/s), 314 generated in 9317 ms (33.70 tok/s); CPU lane 7.0% of the experts
+maya ds4 serve: drafts 196 of 252 kept; per position (kept / reached): 1: 74/98 76% 2: 49/58 84% 3: 34/37 92% 4: 22/25 88% 5: 17/18 94%
+maya ds4 serve: prompt 13835 tokens = 0 reused + 13835 read in 43956 ms (314.7 tok/s), 373 generated in 10580 ms (35.26 tok/s); CPU lane 1.0% of the experts
+maya ds4 serve: drafts 233 of 286 kept; per position (kept / reached): 1: 95/111 86% 2: 56/67 84% 3: 42/45 93% 4: 22/27 81% 5: 18/18 100%
+maya ds4 serve: prompt 14590 tokens = 13835 reused + 755 read in 13399 ms (56.3 tok/s), 226 generated in 6711 ms (33.68 tok/s); CPU lane 6.2% of the experts
+maya ds4 serve: drafts 143 of 188 kept; per position (kept / reached): 1: 56/71 79% 2: 37/44 84% 3: 22/25 88% 4: 16/20 80% 5: 12/14 86%
+maya ds4 serve: prompt 15659 tokens = 0 reused + 15659 read in 46341 ms (337.9 tok/s), 475 generated in 14572 ms (32.60 tok/s); CPU lane 1.1% of the experts
+maya ds4 serve: drafts 274 of 365 kept; per position (kept / reached): 1: 128/162 79% 2: 67/89 75% 3: 37/45 82% 4: 23/26 88% 5: 19/20 95%
+maya ds4 serve: prompt 16413 tokens = 15659 reused + 754 read in 13464 ms (56.0 tok/s), 261 generated in 7219 ms (36.15 tok/s); CPU lane 5.9% of the experts
+maya ds4 serve: drafts 168 of 204 kept; per position (kept / reached): 1: 66/84 79% 2: 41/46 89% 3: 27/31 87% 4: 18/19 95% 5: 16/16 100%
+maya ds4 serve: prompt 17302 tokens = 16413 reused + 889 read in 13813 ms (64.4 tok/s), 513 generated in 16025 ms (32.01 tok/s); CPU lane 7.3% of the experts
+maya ds4 serve: drafts 291 of 409 kept; per position (kept / reached): 1: 136/183 74% 2: 73/94 78% 3: 37/48 77% 4: 25/27 93% 5: 20/20 100%
+maya ds4 serve: prompt 17924 tokens = 0 reused + 17924 read in 50867 ms (352.4 tok/s), 277 generated in 8782 ms (31.54 tok/s); CPU lane 0.5% of the experts
+maya ds4 serve: drafts 150 of 200 kept; per position (kept / reached): 1: 64/90 71% 2: 34/42 81% 3: 22/23 96% 4: 15/19 79% 5: 15/15 100%
+maya ds4 serve: prompt 18756 tokens = 17924 reused + 832 read in 13712 ms (60.7 tok/s), 156 generated in 3467 ms (45.00 tok/s); CPU lane 4.0% of the experts
+maya ds4 serve: drafts 121 of 135 kept; per position (kept / reached): 1: 32/35 91% 2: 29/29 100% 3: 23/26 88% 4: 20/22 91% 5: 17/17 100%
+maya ds4 serve: prompt 18981 tokens = 0 reused + 18981 read in 53059 ms (357.7 tok/s), 289 generated in 8096 ms (35.70 tok/s); CPU lane 0.6% of the experts
+maya ds4 serve: drafts 182 of 219 kept; per position (kept / reached): 1: 63/78 81% 2: 43/49 88% 3: 31/34 91% 4: 25/26 96% 5: 20/21 95%
+maya ds4 serve: prompt 19824 tokens = 18981 reused + 843 read in 13700 ms (61.5 tok/s), 359 generated in 11493 ms (31.24 tok/s); CPU lane 5.7% of the experts
+maya ds4 serve: drafts 199 of 291 kept; per position (kept / reached): 1: 89/124 72% 2: 45/61 74% 3: 31/33 94% 4: 21/24 88% 5: 13/14 93%
+maya ds4 serve: prompt 20075 tokens = 0 reused + 20075 read in 58653 ms (342.3 tok/s), 238 generated in 6887 ms (34.56 tok/s); CPU lane 0.4% of the experts
+maya ds4 serve: drafts 146 of 187 kept; per position (kept / reached): 1: 59/70 84% 2: 31/43 72% 3: 26/27 96% 4: 16/18 89% 5: 14/14 100%
+maya ds4 serve: prompt 22526 tokens = 0 reused + 22526 read in 61936 ms (363.7 tok/s), 431 generated in 12900 ms (33.41 tok/s); CPU lane 0.6% of the experts
+maya ds4 serve: drafts 250 of 330 kept; per position (kept / reached): 1: 113/145 78% 2: 65/87 75% 3: 35/41 85% 4: 21/22 95% 5: 16/17 94%
+maya ds4 serve: prompt 23390 tokens = 22526 reused + 864 read in 13771 ms (62.7 tok/s), 946 generated in 34307 ms (27.57 tok/s); CPU lane 11.2% of the experts
+maya ds4 serve: drafts 452 of 707 kept; per position (kept / reached): 1: 240/366 66% 2: 109/153 71% 3: 55/67 82% 4: 29/32 91% 5: 19/21 90%
+maya ds4 serve: prompt 24171 tokens = 23390 reused + 781 read in 13562 ms (57.6 tok/s), 226 generated in 6315 ms (35.79 tok/s); CPU lane 4.6% of the experts
+maya ds4 serve: drafts 146 of 198 kept; per position (kept / reached): 1: 54/75 72% 2: 35/41 85% 3: 25/29 86% 4: 18/19 95% 5: 14/15 93%
+maya ds4 serve: prompt 25017 tokens = 0 reused + 25017 read in 66375 ms (376.9 tok/s), 324 generated in 10073 ms (32.16 tok/s); CPU lane 0.5% of the experts
+maya ds4 serve: drafts 188 of 266 kept; per position (kept / reached): 1: 84/120 70% 2: 49/62 79% 3: 24/29 83% 4: 17/19 89% 5: 14/15 93%
+maya ds4 serve: prompt 28080 tokens = 0 reused + 28080 read in 75111 ms (373.8 tok/s), 346 generated in 11047 ms (31.32 tok/s); CPU lane 0.5% of the experts
+maya ds4 serve: drafts 196 of 289 kept; per position (kept / reached): 1: 79/112 71% 2: 50/65 77% 3: 33/39 85% 4: 20/23 87% 5: 14/14 100%
+maya ds4 serve: prompt 28556 tokens = 0 reused + 28556 read in 76880 ms (371.4 tok/s), 373 generated in 11093 ms (33.62 tok/s); CPU lane 0.5% of the experts
+maya ds4 serve: drafts 221 of 291 kept; per position (kept / reached): 1: 96/127 76% 2: 53/71 75% 3: 35/37 95% 4: 20/22 91% 5: 17/19 89%
+maya ds4 serve: prompt 29355 tokens = 28556 reused + 799 read in 13651 ms (58.5 tok/s), 690 generated in 23995 ms (28.76 tok/s); CPU lane 10.0% of the experts
+maya ds4 serve: drafts 343 of 485 kept; per position (kept / reached): 1: 173/249 69% 2: 85/106 80% 3: 44/54 81% 4: 24/28 86% 5: 17/18 94%
+maya ds4 serve: prompt 30135 tokens = 29355 reused + 780 read in 13586 ms (57.4 tok/s), 139 generated in 3147 ms (44.17 tok/s); CPU lane 4.8% of the experts
+maya ds4 serve: drafts 111 of 125 kept; per position (kept / reached): 1: 27/28 96% 2: 27/27 100% 3: 22/27 81% 4: 19/20 95% 5: 16/18 89%
+maya ds4 serve: prompt 30491 tokens = 0 reused + 30491 read in 79115 ms (385.4 tok/s), 413 generated in 12716 ms (32.48 tok/s); CPU lane 0.5% of the experts
+maya ds4 serve: drafts 240 of 321 kept; per position (kept / reached): 1: 105/141 74% 2: 64/76 84% 3: 34/39 87% 4: 21/24 88% 5: 16/17 94%
+maya ds4 serve: prompt 31345 tokens = 30491 reused + 854 read in 13713 ms (62.3 tok/s), 354 generated in 10888 ms (32.51 tok/s); CPU lane 5.1% of the experts
+maya ds4 serve: drafts 202 of 273 kept; per position (kept / reached): 1: 85/119 71% 2: 45/59 76% 3: 34/37 92% 4: 21/24 88% 5: 17/17 100%
+maya ds4 serve: prompt 32162 tokens = 31345 reused + 817 read in 13741 ms (59.5 tok/s), 245 generated in 7182 ms (34.11 tok/s); CPU lane 4.8% of the experts
+maya ds4 serve: drafts 150 of 195 kept; per position (kept / reached): 1: 63/85 74% 2: 34/39 87% 3: 21/24 88% 4: 17/19 89% 5: 15/15 100%
+maya ds4 serve: prompt 32957 tokens = 32162 reused + 795 read in 13590 ms (58.5 tok/s), 418 generated in 12858 ms (32.51 tok/s); CPU lane 6.2% of the experts
+maya ds4 serve: drafts 236 of 308 kept; per position (kept / reached): 1: 108/142 76% 2: 58/67 87% 3: 35/41 85% 4: 20/23 87% 5: 15/15 100%
+maya ds4 serve: prompt 33538 tokens = 0 reused + 33538 read in 85286 ms (393.2 tok/s), 382 generated in 11485 ms (33.26 tok/s); CPU lane 0.5% of the experts
+maya ds4 serve: drafts 226 of 296 kept; per position (kept / reached): 1: 94/129 73% 2: 53/63 84% 3: 38/42 90% 4: 22/23 96% 5: 19/21 90%
+maya ds4 serve: prompt 34129 tokens = 0 reused + 34129 read in 86608 ms (394.1 tok/s), 88 generated in 1995 ms (44.11 tok/s); CPU lane 0.2% of the experts
+maya ds4 serve: drafts 69 of 75 kept; per position (kept / reached): 1: 18/19 95% 2: 17/18 94% 3: 15/16 94% 4: 12/12 100% 5: 7/7 100%
+maya ds4 serve: prompt 34432 tokens = 0 reused + 34432 read in 87607 ms (393.0 tok/s), 174 generated in 4515 ms (38.54 tok/s); CPU lane 0.2% of the experts
+maya ds4 serve: drafts 118 of 140 kept; per position (kept / reached): 1: 41/54 76% 2: 24/27 89% 3: 22/22 100% 4: 16/19 84% 5: 15/15 100%
+maya ds4 serve: prompt 34890 tokens = 34432 reused + 458 read in 5687 ms (80.5 tok/s), 536 generated in 18187 ms (29.47 tok/s); CPU lane 19.8% of the experts
+maya ds4 serve: drafts 269 of 369 kept; per position (kept / reached): 1: 133/191 70% 2: 63/78 81% 3: 35/38 92% 4: 21/21 100% 5: 17/17 100%
+maya ds4 serve: prompt 35749 tokens = 34890 reused + 859 read in 13846 ms (62.0 tok/s), 991 generated in 38983 ms (25.42 tok/s); CPU lane 12.1% of the experts
+maya ds4 serve: drafts 400 of 654 kept; per position (kept / reached): 1: 230/386 60% 2: 92/131 70% 3: 39/52 75% 4: 23/23 100% 5: 16/18 89%
+maya ds4 serve: prompt 36482 tokens = 35749 reused + 733 read in 13446 ms (54.5 tok/s), 270 generated in 8216 ms (32.86 tok/s); CPU lane 6.1% of the experts
+maya ds4 serve: drafts 163 of 222 kept; per position (kept / reached): 1: 68/93 73% 2: 41/50 82% 3: 22/26 85% 4: 18/18 100% 5: 14/14 100%
+maya ds4 serve: prompt 43749 tokens = 0 reused + 43749 read in 109543 ms (399.4 tok/s), 422 generated in 12484 ms (33.80 tok/s); CPU lane 0.4% of the experts
+maya ds4 serve: drafts 257 of 330 kept; per position (kept / reached): 1: 103/141 73% 2: 65/78 83% 3: 39/43 91% 4: 27/27 100% 5: 23/23 100%
+maya ds4 serve: prompt 44491 tokens = 0 reused + 44491 read in 112453 ms (395.6 tok/s), 3306 generated in 124811 ms (26.49 tok/s); CPU lane 2.9% of the experts
+maya ds4 serve: drafts 1430 of 2195 kept; per position (kept / reached): 1: 925/1351 68% 2: 355/480 74% 3: 109/149 73% 4: 29/43 67% 5: 12/14 86%
+maya ds4 serve: prompt 2189 tokens = 0 reused + 2189 read in 16810 ms (130.2 tok/s), 675 generated in 22723 ms (29.70 tok/s); CPU lane 6.2% of the experts
+maya ds4 serve: drafts 351 of 453 kept; per position (kept / reached): 1: 193/244 79% 2: 94/111 85% 3: 39/46 85% 4: 18/19 95% 5: 7/11 64%
+maya ds4 serve: prompt 43894 tokens = 0 reused + 43894 read in 108828 ms (403.3 tok/s), 2004 generated in 75705 ms (26.47 tok/s); CPU lane 1.9% of the experts
+maya ds4 serve: drafts 868 of 1344 kept; per position (kept / reached): 1: 543/820 66% 2: 200/279 72% 3: 73/99 74% 4: 35/44 80% 5: 17/22 77%
+maya ds4 serve: prompt 46172 tokens = 0 reused + 46172 read in 113961 ms (405.2 tok/s), 573 generated in 21305 ms (26.90 tok/s); CPU lane 0.5% of the experts
+maya ds4 serve: drafts 254 of 374 kept; per position (kept / reached): 1: 132/217 61% 2: 58/76 76% 3: 27/29 93% 4: 20/20 100% 5: 17/17 100%
+maya ds4 serve: prompt 46976 tokens = 46172 reused + 804 read in 13744 ms (58.5 tok/s), 270 generated in 8316 ms (32.47 tok/s); CPU lane 8.2% of the experts
+maya ds4 serve: drafts 177 of 246 kept; per position (kept / reached): 1: 65/91 71% 2: 43/53 81% 3: 29/31 94% 4: 22/26 85% 5: 18/19 95%
+maya ds4 serve: prompt 51376 tokens = 0 reused + 51376 read in 124543 ms (412.5 tok/s), 3995 generated in 155724 ms (25.65 tok/s); CPU lane 2.6% of the experts
+maya ds4 serve: drafts 1567 of 2475 kept; per position (kept / reached): 1: 1075/1670 64% 2: 359/494 73% 3: 101/125 81% 4: 26/30 87% 5: 6/7 86%
+maya ds4 serve: prompt 3118 tokens = 0 reused + 3118 read in 18903 ms (165.0 tok/s), 366 generated in 12777 ms (28.64 tok/s); CPU lane 3.0% of the experts
+maya ds4 serve: drafts 185 of 255 kept; per position (kept / reached): 1: 101/135 75% 2: 48/58 83% 3: 23/29 79% 4: 8/10 80% 5: 5/6 83%
+maya ds4 serve: prompt 51538 tokens = 0 reused + 51538 read in 125020 ms (412.2 tok/s), 2026 generated in 74028 ms (27.37 tok/s); CPU lane 1.6% of the experts
+maya ds4 serve: drafts 921 of 1332 kept; per position (kept / reached): 1: 544/775 70% 2: 230/300 77% 3: 97/128 76% 4: 29/37 78% 5: 21/22 95%
+maya ds4 serve: prompt 51708 tokens = 51538 reused + 170 read in 2359 ms (72.1 tok/s), 4375 generated in 158514 ms (27.60 tok/s); CPU lane 14.0% of the experts
+maya ds4 serve: drafts 1930 of 2841 kept; per position (kept / reached): 1: 1226/1743 70% 2: 490/658 74% 3: 162/211 77% 4: 38/53 72% 5: 14/16 88%
+maya ds4 serve: prompt 2959 tokens = 0 reused + 2959 read in 18453 ms (160.4 tok/s), 842 generated in 28480 ms (29.56 tok/s); CPU lane 6.0% of the experts
+maya ds4 serve: drafts 448 of 628 kept; per position (kept / reached): 1: 222/306 73% 2: 123/149 83% 3: 60/72 83% 4: 31/37 84% 5: 12/17 71%
+maya ds4 serve: prompt 52479 tokens = 0 reused + 52479 read in 128434 ms (408.6 tok/s), 4265 generated in 160507 ms (26.57 tok/s); CPU lane 2.5% of the experts
+maya ds4 serve: drafts 1760 of 2654 kept; per position (kept / reached): 1: 1186/1695 70% 2: 390/569 69% 3: 123/167 74% 4: 44/52 85% 5: 17/19 89%
+maya ds4 serve: prompt 3036 tokens = 0 reused + 3036 read in 19048 ms (159.4 tok/s), 587 generated in 21447 ms (27.37 tok/s); CPU lane 4.4% of the experts
+maya ds4 serve: drafts 273 of 385 kept; per position (kept / reached): 1: 165/216 76% 2: 70/98 71% 3: 25/33 76% 4: 9/11 82% 5: 4/5 80%
+maya ds4 serve: prompt 53552 tokens = 0 reused + 53552 read in 130804 ms (409.4 tok/s), 3738 generated in 140174 ms (26.67 tok/s); CPU lane 2.3% of the experts
+maya ds4 serve: drafts 1563 of 2314 kept; per position (kept / reached): 1: 1015/1471 69% 2: 367/494 74% 3: 119/140 85% 4: 46/53 87% 5: 16/17 94%
+maya ds4 serve: prompt 3025 tokens = 0 reused + 3025 read in 18495 ms (163.6 tok/s), 683 generated in 23929 ms (28.54 tok/s); CPU lane 5.2% of the experts
+maya ds4 serve: drafts 348 of 499 kept; per position (kept / reached): 1: 179/255 70% 2: 92/113 81% 3: 49/54 91% 4: 22/25 88% 5: 6/10 60%
+maya ds4 serve: prompt 287 tokens = 0 reused + 287 read in 4532 ms (63.3 tok/s), 57 generated in 1781 ms (32.00 tok/s); CPU lane 48.7% of the experts
+maya ds4 serve: drafts 38 of 49 kept; per position (kept / reached): 1: 13/17 76% 2: 11/12 92% 3: 6/7 86% 4: 5/5 100% 5: 3/4 75%
+maya ds4 serve: prompt 9911 tokens = 0 reused + 9911 read in 33348 ms (297.2 tok/s), 431 generated in 13054 ms (33.02 tok/s); CPU lane 2.2% of the experts
+maya ds4 serve: drafts 279 of 366 kept; per position (kept / reached): 1: 112/146 77% 2: 72/82 88% 3: 43/49 88% 4: 28/32 88% 5: 24/25 96%
+maya ds4 serve: prompt 10081 tokens = 9911 reused + 170 read in 2645 ms (64.3 tok/s), 248 generated in 6478 ms (38.28 tok/s); CPU lane 30.9% of the experts
+maya ds4 serve: drafts 177 of 214 kept; per position (kept / reached): 1: 56/69 81% 2: 44/52 85% 3: 31/34 91% 4: 24/25 96% 5: 22/23 96%
+maya ds4 serve: prompt 10218 tokens = 10081 reused + 137 read in 1990 ms (68.8 tok/s), 411 generated in 14261 ms (28.82 tok/s); CPU lane 20.0% of the experts
+maya ds4 serve: drafts 207 of 324 kept; per position (kept / reached): 1: 118/162 73% 2: 54/82 66% 3: 18/25 72% 4: 12/13 92% 5: 5/5 100%
+maya ds4 serve: prompt 489 tokens = 0 reused + 489 read in 6495 ms (75.3 tok/s), 399 generated in 12878 ms (30.98 tok/s); CPU lane 27.1% of the experts
+maya ds4 serve: drafts 219 of 289 kept; per position (kept / reached): 1: 119/148 80% 2: 56/73 77% 3: 29/32 91% 4: 12/16 75% 5: 3/4 75%
+maya ds4 serve: prompt 440 tokens = 0 reused + 440 read in 5713 ms (77.0 tok/s), 221 generated in 8032 ms (27.52 tok/s); CPU lane 29.9% of the experts
+maya ds4 serve: drafts 121 of 205 kept; per position (kept / reached): 1: 62/94 66% 2: 28/42 67% 3: 16/20 80% 4: 11/13 85% 5: 4/6 67%
+maya ds4 serve: prompt 10610 tokens = 0 reused + 10610 read in 34710 ms (305.7 tok/s), 160 generated in 4032 ms (39.69 tok/s); CPU lane 0.7% of the experts
+maya ds4 serve: drafts 116 of 141 kept; per position (kept / reached): 1: 39/42 93% 2: 26/34 76% 3: 20/23 87% 4: 17/18 94% 5: 14/15 93%
+maya ds4 serve: prompt 11402 tokens = 10610 reused + 792 read in 13508 ms (58.6 tok/s), 113 generated in 2839 ms (39.81 tok/s); CPU lane 5.0% of the experts
+maya ds4 serve: drafts 88 of 103 kept; per position (kept / reached): 1: 22/25 88% 2: 20/22 91% 3: 17/18 94% 4: 16/16 100% 5: 13/15 87%
+maya ds4 serve: prompt 14977 tokens = 0 reused + 14977 read in 46047 ms (325.3 tok/s), 430 generated in 13026 ms (33.01 tok/s); CPU lane 1.5% of the experts
+maya ds4 serve: drafts 277 of 374 kept; per position (kept / reached): 1: 112/145 77% 2: 66/86 77% 3: 50/54 93% 4: 30/33 91% 5: 19/23 83%
+maya ds4 serve: prompt 25944 tokens = 0 reused + 25944 read in 68107 ms (380.9 tok/s), 2297 generated in 74868 ms (30.68 tok/s); CPU lane 3.9% of the experts
+maya ds4 serve: drafts 1298 of 1734 kept; per position (kept / reached): 1: 614/821 75% 2: 350/405 86% 3: 184/218 84% 4: 95/114 83% 5: 55/62 89%
+maya ds4 serve: prompt 1797 tokens = 0 reused + 1797 read in 15656 ms (114.8 tok/s), 422 generated in 13360 ms (31.59 tok/s); CPU lane 5.5% of the experts
+maya ds4 serve: drafts 248 of 323 kept; per position (kept / reached): 1: 118/144 82% 2: 69/79 87% 3: 34/42 81% 4: 16/21 76% 5: 11/12 92%
+maya ds4 serve: prompt 26692 tokens = 0 reused + 26692 read in 69582 ms (383.6 tok/s), 130 generated in 3047 ms (42.66 tok/s); CPU lane 0.3% of the experts
+maya ds4 serve: drafts 100 of 115 kept; per position (kept / reached): 1: 27/29 93% 2: 20/23 87% 3: 19/20 95% 4: 18/18 100% 5: 16/16 100%
+maya ds4 serve: prompt 27388 tokens = 26692 reused + 696 read in 13340 ms (52.2 tok/s), 140 generated in 3297 ms (42.46 tok/s); CPU lane 5.3% of the experts
+maya ds4 serve: drafts 107 of 121 kept; per position (kept / reached): 1: 30/32 94% 2: 26/28 93% 3: 20/21 95% 4: 16/19 84% 5: 15/15 100%
+maya ds4 serve: prompt 33486 tokens = 0 reused + 33486 read in 84978 ms (394.1 tok/s), 145 generated in 3313 ms (43.77 tok/s); CPU lane 0.2% of the experts
+maya ds4 serve: drafts 113 of 120 kept; per position (kept / reached): 1: 26/29 90% 2: 25/26 96% 3: 23/23 100% 4: 20/21 95% 5: 19/19 100%
+maya ds4 serve: prompt 42243 tokens = 0 reused + 42243 read in 104375 ms (404.7 tok/s), 813 generated in 24245 ms (33.53 tok/s); CPU lane 0.9% of the experts
+maya ds4 serve: drafts 513 of 703 kept; per position (kept / reached): 1: 216/284 76% 2: 138/165 84% 3: 79/96 82% 4: 47/57 82% 5: 33/36 92%
+maya ds4 serve: prompt 54713 tokens = 0 reused + 54713 read in 133235 ms (410.7 tok/s), 330 generated in 8678 ms (38.03 tok/s); CPU lane 0.3% of the experts
+maya ds4 serve: drafts 227 of 280 kept; per position (kept / reached): 1: 80/92 87% 2: 57/68 84% 3: 42/49 86% 4: 27/28 96% 5: 21/24 88%
+maya ds4 serve: prompt 61414 tokens = 0 reused + 61414 read in 150663 ms (407.6 tok/s), 265 generated in 7374 ms (35.94 tok/s); CPU lane 0.2% of the experts
+maya ds4 serve: drafts 172 of 228 kept; per position (kept / reached): 1: 59/80 74% 2: 44/51 86% 3: 29/34 85% 4: 23/23 100% 5: 17/19 89%
+maya ds4 serve: prompt 65698 tokens = 0 reused + 65698 read in 157919 ms (416.0 tok/s), 293 generated in 8195 ms (35.76 tok/s); CPU lane 0.2% of the experts
+maya ds4 serve: drafts 197 of 276 kept; per position (kept / reached): 1: 71/94 76% 2: 49/63 78% 3: 32/40 80% 4: 26/28 93% 5: 19/20 95%
+maya ds4 serve: prompt 66502 tokens = 65698 reused + 804 read in 13688 ms (58.7 tok/s), 142 generated in 2943 ms (48.25 tok/s); CPU lane 3.8% of the experts
+maya ds4 serve: drafts 116 of 123 kept; per position (kept / reached): 1: 26/26 100% 2: 25/25 100% 3: 23/25 92% 4: 23/23 100% 5: 19/22 86%
+maya ds4 serve: prompt 74309 tokens = 0 reused + 74309 read in 177547 ms (418.5 tok/s), 356 generated in 10171 ms (35.00 tok/s); CPU lane 0.2% of the experts
+maya ds4 serve: drafts 234 of 318 kept; per position (kept / reached): 1: 82/114 72% 2: 60/68 88% 3: 40/46 87% 4: 30/34 88% 5: 22/24 92%
+maya ds4 serve: prompt 75428 tokens = 0 reused + 75428 read in 180352 ms (418.2 tok/s), 513 generated in 15874 ms (32.32 tok/s); CPU lane 0.4% of the experts
+maya ds4 serve: drafts 311 of 411 kept; per position (kept / reached): 1: 135/187 72% 2: 81/95 85% 3: 45/52 87% 4: 27/31 87% 5: 23/23 100%
+maya ds4 serve: prompt 78481 tokens = 0 reused + 78481 read in 188167 ms (417.1 tok/s), 75 generated in 1699 ms (44.14 tok/s); CPU lane 0.0% of the experts
+maya ds4 serve: drafts 58 of 66 kept; per position (kept / reached): 1: 16/17 94% 2: 13/14 93% 3: 11/12 92% 4: 9/10 90% 5: 9/9 100%
+maya ds4 serve: prompt 79539 tokens = 0 reused + 79539 read in 191327 ms (415.7 tok/s), 6037 generated in 180663 ms (33.42 tok/s); CPU lane 3.2% of the experts
+maya ds4 serve: drafts 3754 of 4867 kept; per position (kept / reached): 1: 1522/1993 76% 2: 970/1156 84% 3: 613/690 89% 4: 400/433 92% 5: 249/278 90%
+maya ds4 serve: prompt 3963 tokens = 0 reused + 3963 read in 25597 ms (154.8 tok/s), 523 generated in 17591 ms (29.73 tok/s); CPU lane 4.6% of the experts
+maya ds4 serve: drafts 291 of 376 kept; per position (kept / reached): 1: 138/168 82% 2: 84/100 84% 3: 41/45 91% 4: 19/26 73% 5: 9/10 90%
+maya ds4 serve: prompt 295 tokens = 0 reused + 295 read in 4709 ms (62.6 tok/s), 68 generated in 2339 ms (29.07 tok/s); CPU lane 50.1% of the experts
+maya ds4 serve: drafts 41 of 52 kept; per position (kept / reached): 1: 19/25 76% 2: 13/16 81% 3: 5/7 71% 4: 2/2 100% 5: 2/2 100%
+maya ds4 serve: prompt 10084 tokens = 0 reused + 10084 read in 38909 ms (259.2 tok/s), 1111 generated in 47444 ms (23.42 tok/s); CPU lane 4.5% of the experts
+maya ds4 serve: drafts 362 of 549 kept; per position (kept / reached): 1: 264/399 66% 2: 76/99 77% 3: 17/20 85% 4: 5/6 83%
+maya ds4 serve: prompt 834 tokens = 0 reused + 834 read in 13656 ms (61.1 tok/s), 286 generated in 9959 ms (28.72 tok/s); CPU lane 7.4% of the experts
+maya ds4 serve: drafts 145 of 193 kept; per position (kept / reached): 1: 78/101 77% 2: 39/45 87% 3: 18/22 82% 4: 7/8 88% 5: 3/5 60%
+maya ds4 serve: prompt 785 tokens = 0 reused + 785 read in 13391 ms (58.6 tok/s), 462 generated in 16251 ms (28.43 tok/s); CPU lane 13.0% of the experts
+maya ds4 serve: drafts 261 of 391 kept; per position (kept / reached): 1: 127/175 73% 2: 67/90 74% 3: 36/44 82% 4: 20/24 83% 5: 11/15 73%
+maya ds4 serve: prompt 21071 tokens = 0 reused + 21071 read in 59558 ms (353.8 tok/s), 800 generated in 25226 ms (31.71 tok/s); CPU lane 2.5% of the experts
+maya ds4 serve: drafts 509 of 684 kept; per position (kept / reached): 1: 204/264 77% 2: 130/156 83% 3: 79/95 83% 4: 56/61 92% 5: 40/42 95%
+maya ds4 serve: prompt 22114 tokens = 21870 reused + 244 read in 3678 ms (66.3 tok/s), 416 generated in 11235 ms (37.03 tok/s); CPU lane 37.1% of the experts
+maya ds4 serve: drafts 306 of 360 kept; per position (kept / reached): 1: 90/105 86% 2: 73/81 90% 3: 58/61 95% 4: 48/49 98% 5: 37/40 92%
+maya ds4 serve: prompt 12662 tokens = 0 reused + 12662 read in 42681 ms (296.7 tok/s), 6034 generated in 222576 ms (27.11 tok/s); CPU lane 9.9% of the experts
+maya ds4 serve: drafts 2672 of 3781 kept; per position (kept / reached): 1: 1664/2314 72% 2: 691/874 79% 3: 225/291 77% 4: 75/91 82% 5: 17/24 71%
+maya ds4 serve: prompt 22728 tokens = 0 reused + 22728 read in 62976 ms (360.9 tok/s), 385 generated in 11987 ms (32.12 tok/s); CPU lane 1.7% of the experts
+maya ds4 serve: drafts 284 of 355 kept; per position (kept / reached): 1: 86/99 87% 2: 65/78 83% 3: 57/63 90% 4: 42/46 91% 5: 34/37 92%
+maya ds4 serve: prompt 2553 tokens = 0 reused + 2553 read in 18068 ms (141.3 tok/s), 537 generated in 17179 ms (31.26 tok/s); CPU lane 5.1% of the experts
+maya ds4 serve: drafts 303 of 380 kept; per position (kept / reached): 1: 155/195 79% 2: 78/97 80% 3: 39/44 89% 4: 21/21 100% 5: 10/11 91%
+maya ds4 serve: prompt 23193 tokens = 0 reused + 23193 read in 64420 ms (360.0 tok/s), 51 generated in 1267 ms (40.27 tok/s); CPU lane 0.2% of the experts
+maya ds4 serve: drafts 42 of 45 kept; per position (kept / reached): 1: 9/9 100% 2: 9/9 100% 3: 8/9 89% 4: 8/8 100% 5: 8/8 100%
+maya ds4 serve: prompt 14718 tokens = 0 reused + 14718 read in 46701 ms (315.2 tok/s), 2310 generated in 84638 ms (27.29 tok/s); CPU lane 4.7% of the experts
+maya ds4 serve: drafts 1035 of 1504 kept; per position (kept / reached): 1: 626/909 69% 2: 254/335 76% 3: 89/107 83% 4: 40/51 78% 5: 26/26 100%
+maya ds4 serve: prompt 17298 tokens = 14718 reused + 2580 read in 18136 ms (142.3 tok/s), 562 generated in 18035 ms (31.16 tok/s); CPU lane 4.2% of the experts
+maya ds4 serve: drafts 314 of 412 kept; per position (kept / reached): 1: 153/198 77% 2: 85/106 80% 3: 38/47 81% 4: 23/26 88% 5: 15/17 88%
+maya ds4 serve: prompt 17893 tokens = 17298 reused + 595 read in 13149 ms (45.2 tok/s), 1326 generated in 46294 ms (28.64 tok/s); CPU lane 13.9% of the experts
+maya ds4 serve: drafts 648 of 904 kept; per position (kept / reached): 1: 355/508 70% 2: 161/195 83% 3: 71/84 85% 4: 38/42 90% 5: 23/28 82%
+maya ds4 serve: prompt 19163 tokens = 17893 reused + 1270 read in 14695 ms (86.4 tok/s), 3489 generated in 125398 ms (27.82 tok/s); CPU lane 13.0% of the experts
+maya ds4 serve: drafts 1620 of 2410 kept; per position (kept / reached): 1: 977/1437 68% 2: 419/564 74% 3: 135/171 79% 4: 57/67 85% 5: 32/36 89%
+maya ds4 serve: prompt 23193 tokens = 0 reused + 23193 read in 63458 ms (365.5 tok/s), 0 generated in 0 ms (0.00 tok/s); CPU lane 0.0% of the experts
+maya ds4 serve: prompt 19829 tokens = 0 reused + 19829 read in 58115 ms (341.2 tok/s), 196 generated in 6220 ms (31.51 tok/s); CPU lane 0.6% of the experts
+maya ds4 serve: drafts 119 of 153 kept; per position (kept / reached): 1: 49/65 75% 2: 27/32 84% 3: 18/19 95% 4: 13/14 93% 5: 12/13 92%
+maya ds4 serve: prompt 32437 tokens = 0 reused + 32437 read in 83538 ms (388.3 tok/s), 3015 generated in 107470 ms (28.05 tok/s); CPU lane 3.2% of the experts
+maya ds4 serve: drafts 1449 of 2143 kept; per position (kept / reached): 1: 860/1233 70% 2: 367/488 75% 3: 130/171 76% 4: 59/71 83% 5: 33/38 87%
+maya ds4 serve: prompt 33631 tokens = 0 reused + 33631 read in 85414 ms (393.7 tok/s), 5192 generated in 184670 ms (28.12 tok/s); CPU lane 4.5% of the experts
+maya ds4 serve: drafts 2454 of 3558 kept; per position (kept / reached): 1: 1457/2102 69% 2: 623/810 77% 3: 236/286 83% 4: 101/115 88% 5: 37/45 82%
+maya ds4 serve: prompt 4682 tokens = 0 reused + 4682 read in 26379 ms (177.5 tok/s), 0 generated in 0 ms (0.00 tok/s); CPU lane 0.0% of the experts
+maya ds4 serve: prompt 80678 tokens = 0 reused + 80678 read in 194484 ms (414.8 tok/s), 2864 generated in 93210 ms (30.73 tok/s); CPU lane 1.8% of the experts
+maya ds4 serve: drafts 1645 of 2219 kept; per position (kept / reached): 1: 798/1055 76% 2: 434/530 82% 3: 226/260 87% 4: 123/141 87% 5: 64/77 83%
+maya ds4 serve: prompt 279 tokens = 0 reused + 279 read in 4597 ms (60.7 tok/s), 86 generated in 2538 ms (33.89 tok/s); CPU lane 54.1% of the experts
+maya ds4 serve: drafts 62 of 74 kept; per position (kept / reached): 1: 23/24 96% 2: 17/20 85% 3: 10/14 71% 4: 7/7 100% 5: 5/6 83%
+maya ds4 serve: prompt 10067 tokens = 0 reused + 10067 read in 34481 ms (292.0 tok/s), 1164 generated in 41229 ms (28.23 tok/s); CPU lane 5.1% of the experts
+maya ds4 serve: drafts 609 of 896 kept; per position (kept / reached): 1: 304/429 71% 2: 168/215 78% 3: 82/97 85% 4: 34/39 87% 5: 21/22 95%
+maya ds4 serve: prompt 4553 tokens = 0 reused + 4553 read in 26640 ms (170.9 tok/s), 748 generated in 25524 ms (29.31 tok/s); CPU lane 5.2% of the experts
+maya ds4 serve: drafts 400 of 543 kept; per position (kept / reached): 1: 205/274 75% 2: 104/132 79% 3: 49/59 83% 4: 29/33 88% 5: 13/18 72%
+maya ds4 serve: prompt 10797 tokens = 0 reused + 10797 read in 35532 ms (303.9 tok/s), 131 generated in 3308 ms (39.61 tok/s); CPU lane 0.7% of the experts
+maya ds4 serve: drafts 101 of 118 kept; per position (kept / reached): 1: 26/30 87% 2: 24/24 100% 3: 21/23 91% 4: 16/17 94% 5: 14/14 100%
+maya ds4 serve: prompt 81569 tokens = 0 reused + 81569 read in 194322 ms (419.8 tok/s), 379 generated in 12341 ms (30.71 tok/s); CPU lane 0.3% of the experts
+maya ds4 serve: drafts 226 of 323 kept; per position (kept / reached): 1: 104/137 76% 2: 55/75 73% 3: 31/43 72% 4: 20/21 95% 5: 16/18 89%
+maya ds4 serve: prompt 18169 tokens = 0 reused + 18169 read in 52516 ms (346.0 tok/s), 666 generated in 23137 ms (28.79 tok/s); CPU lane 1.6% of the experts
+maya ds4 serve: drafts 344 of 523 kept; per position (kept / reached): 1: 177/276 64% 2: 89/111 80% 3: 40/54 74% 4: 21/24 88% 5: 17/19 89%
+maya ds4 serve: prompt 82217 tokens = 0 reused + 82217 read in 196296 ms (418.8 tok/s), 508 generated in 15896 ms (31.96 tok/s); CPU lane 0.3% of the experts
+maya ds4 serve: drafts 309 of 432 kept; per position (kept / reached): 1: 133/182 73% 2: 76/96 79% 3: 42/49 86% 4: 33/36 92% 5: 25/26 96%
+maya ds4 serve: prompt 18781 tokens = 0 reused + 18781 read in 53353 ms (352.0 tok/s), 373 generated in 11458 ms (32.55 tok/s); CPU lane 0.9% of the experts
+maya ds4 serve: drafts 222 of 300 kept; per position (kept / reached): 1: 92/125 74% 2: 50/64 78% 3: 34/37 92% 4: 25/27 93% 5: 21/22 95%
+maya ds4 serve: prompt 85687 tokens = 0 reused + 85687 read in 205010 ms (418.0 tok/s), 508 generated in 15008 ms (33.85 tok/s); CPU lane 0.3% of the experts
+maya ds4 serve: drafts 326 of 434 kept; per position (kept / reached): 1: 134/170 79% 2: 77/97 79% 3: 49/58 84% 4: 37/40 92% 5: 29/29 100%
+maya ds4 serve: prompt 20406 tokens = 0 reused + 20406 read in 61548 ms (331.5 tok/s), 545 generated in 17698 ms (30.79 tok/s); CPU lane 1.1% of the experts
+maya ds4 serve: drafts 303 of 431 kept; per position (kept / reached): 1: 136/201 68% 2: 84/100 84% 3: 45/52 87% 4: 23/30 77% 5: 15/18 83%
+maya ds4 serve: prompt 93778 tokens = 0 reused + 93778 read in 224815 ms (417.1 tok/s), 749 generated in 21674 ms (34.56 tok/s); CPU lane 0.4% of the experts
+maya ds4 serve: drafts 490 of 639 kept; per position (kept / reached): 1: 197/247 80% 2: 132/154 86% 3: 71/86 83% 4: 50/55 91% 5: 40/41 98%
+maya ds4 serve: prompt 21011 tokens = 0 reused + 21011 read in 60762 ms (345.8 tok/s), 387 generated in 11040 ms (35.05 tok/s); CPU lane 0.8% of the experts
+maya ds4 serve: drafts 249 of 320 kept; per position (kept / reached): 1: 85/118 72% 2: 62/69 90% 3: 45/48 94% 4: 33/36 92% 5: 24/27 89%
+maya ds4 serve: prompt 94420 tokens = 0 reused + 94420 read in 225049 ms (419.6 tok/s), 206 generated in 5147 ms (40.02 tok/s); CPU lane 0.1% of the experts
+maya ds4 serve: drafts 150 of 173 kept; per position (kept / reached): 1: 47/54 87% 2: 36/40 90% 3: 28/29 97% 4: 23/23 100% 5: 16/18 89%
+maya ds4 serve: prompt 21466 tokens = 0 reused + 21466 read in 61712 ms (347.8 tok/s), 3097 generated in 102404 ms (30.24 tok/s); CPU lane 5.1% of the experts
+maya ds4 serve: drafts 1689 of 2336 kept; per position (kept / reached): 1: 790/1154 68% 2: 427/519 82% 3: 237/272 87% 4: 141/158 89% 5: 94/101 93%
+maya ds4 serve: prompt 99511 tokens = 0 reused + 99511 read in 237913 ms (418.3 tok/s), 1265 generated in 42723 ms (29.61 tok/s); CPU lane 0.8% of the experts
+maya ds4 serve: drafts 727 of 1045 kept; per position (kept / reached): 1: 373/488 76% 2: 181/253 72% 3: 92/110 84% 4: 54/66 82% 5: 27/31 87%
+maya ds4 serve: prompt 1955 tokens = 0 reused + 1955 read in 16269 ms (120.2 tok/s), 481 generated in 15626 ms (30.78 tok/s); CPU lane 5.8% of the experts
+maya ds4 serve: drafts 271 of 355 kept; per position (kept / reached): 1: 143/174 82% 2: 73/93 78% 3: 36/43 84% 4: 13/15 87% 5: 6/6 100%
+maya ds4 serve: prompt 100201 tokens = 0 reused + 100201 read in 237757 ms (421.4 tok/s), 737 generated in 24572 ms (29.99 tok/s); CPU lane 0.4% of the experts
+maya ds4 serve: drafts 424 of 640 kept; per position (kept / reached): 1: 188/277 68% 2: 111/141 79% 3: 55/73 75% 4: 38/44 86% 5: 32/34 94%
+maya ds4 serve: prompt 1906 tokens = 0 reused + 1906 read in 16247 ms (117.3 tok/s), 298 generated in 10939 ms (27.24 tok/s); CPU lane 5.6% of the experts
+maya ds4 serve: drafts 165 of 269 kept; per position (kept / reached): 1: 79/121 65% 2: 42/56 75% 3: 21/29 72% 4: 13/15 87% 5: 10/12 83%
+maya ds4 serve: prompt 100962 tokens = 0 reused + 100962 read in 240429 ms (419.9 tok/s), 223 generated in 6011 ms (37.10 tok/s); CPU lane 0.1% of the experts
+maya ds4 serve: drafts 159 of 188 kept; per position (kept / reached): 1: 50/60 83% 2: 42/44 95% 3: 30/31 97% 4: 22/25 88% 5: 15/18 83%
+maya ds4 serve: prompt 109277 tokens = 0 reused + 109277 read in 260422 ms (419.6 tok/s), 5756 generated in 178974 ms (32.16 tok/s); CPU lane 2.3% of the experts
+maya ds4 serve: drafts 3436 of 4540 kept; per position (kept / reached): 1: 1534/1996 77% 2: 926/1110 83% 3: 514/607 85% 4: 291/328 89% 5: 171/200 86%
+maya ds4 serve: prompt 5437 tokens = 0 reused + 5437 read in 27466 ms (198.0 tok/s), 1106 generated in 37755 ms (29.29 tok/s); CPU lane 6.2% of the experts
+maya ds4 serve: drafts 589 of 820 kept; per position (kept / reached): 1: 293/399 73% 2: 144/185 78% 3: 82/96 85% 4: 43/48 90% 5: 27/30 90%
+maya ds4 serve: prompt 110788 tokens = 0 reused + 110788 read in 263222 ms (420.9 tok/s), 7903 generated in 271981 ms (29.06 tok/s); CPU lane 2.9% of the experts
+maya ds4 serve: drafts 4056 of 5554 kept; per position (kept / reached): 1: 2131/2895 74% 2: 1098/1353 81% 3: 509/605 84% 4: 221/259 85% 5: 97/105 92%
+maya ds4 serve: prompt 5372 tokens = 0 reused + 5372 read in 27200 ms (197.5 tok/s), 816 generated in 28331 ms (28.80 tok/s); CPU lane 5.3% of the experts
+maya ds4 serve: drafts 431 of 605 kept; per position (kept / reached): 1: 216/285 76% 2: 117/153 76% 3: 58/69 84% 4: 27/33 82% 5: 13/17 76%
+[maya] sampling defaults from the config: temperature=1.0, top_p=1.0
+loading the model (the first start takes a minute or two) ...
+[maya] layer split across GPUs [0, 1, 2, 3] (auto)
+[maya] starting the engine: reading the model's weights ...
+ds4: a GEMV call's int8 inputs rounded in one launch (DS4_Q8_BATCH)
+ds4: the one-GPU decode path (in-place pulls, windows streamed, landings): off (v1.1.27's path: not Linux + NVIDIA + one GPU)
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+[maya] still starting (20 s) - please wait ...
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM ONLY: 2 complete tables (Q6_K/IQ4_NL/FP8), 202.758 GB locked; reads use memcpy
+[maya] still starting (40 s) - please wait ...
+ds4: the experts VRAM leaves over (~215.7 GB) are read in place from the model's files (copied into RAM after the GPUs' share when the RAM holds them all; --mmap-experts on keeps them in place) (1946.8 GB of RAM free to keep them: the most-routed 215.7 GB read ahead; prompts in chunks of 8192)
+[maya] still starting (60 s) - please wait ...
+[maya] still starting (80 s) - please wait ...
+ds4: strict RAM: all 11943 CPU experts selected, no disk fallback
+[maya] still starting (100 s) - please wait ...
+[maya] still starting (120 s) - please wait ...
+[maya] still starting (140 s) - please wait ...
+[maya] still starting (160 s) - please wait ...
+[maya] still starting (180 s) - please wait ...
+[maya] still starting (200 s) - please wait ...
+ds4: copied expert cache: DONTNEED hints accepted for 224.389 GB of whole source pages (eviction is advisory)
+[maya] still starting (220 s) - please wait ...
+ds4: the copied experts pinned (225.3 GB in 18.5 s): the prompt path DMAs them in place
+ds4: 11943 of the CPU lane's 11943 experts copied into RAM (224.5 GB, 1 NUMA part) in 127.6 s
+ds4: CUDA0 layers [0, 42] (tensor parallel 2, part 0): weights 4.97 GB, experts 19.43 GB (1663 of 8064 in VRAM), caches 0.58 GB, 3058 MiB free
+ds4: CUDA1 layers [0, 19] (tensor parallel 2, part 1): weights 4.35 GB, experts 12.21 GB (1279 of 7680 in VRAM), caches 0.58 GB, 10602 MiB free
+ds4: CUDA2 layers [20, 39] (tensor parallel 2, part 0) + head: weights 4.55 GB, experts 20.29 GB (2138 of 7680 in VRAM), caches 0.39 GB, 3058 MiB free
+ds4: CUDA3 layers [20, 39] (tensor parallel 2, part 1): weights 4.42 GB, experts 20.29 GB (2138 of 7680 in VRAM), caches 0.39 GB, 3194 MiB free
+ds4: 11943 routed experts on the CPU lane (224.5 GB): 11943 copied into RAM (1 NUMA parts), the rest in place in the model's files; 64 threads
+maya ds4 serve: GEN <max_new> [keys] <ids>; GENI <max_new> [keys] <pictures> <ids>; STOP, QUIT
+[maya] thinking level when a request names none: high
+[maya] thinking budget: 32768 tokens (then the answer)
+ready: http://127.0.0.1:8081/v1  (OpenAI: /v1/chat/completions, /v1/responses, Anthropic: /v1/messages, context 1048576 tokens)
+       open http://127.0.0.1:8081/ in a browser to chat; close this window to stop the model
+[maya] reading the prompt: 289 tokens, 10 s so far
+[maya] reading the prompt: 289 tokens, 20 s so far
+[maya] reading the prompt: 289 tokens, 30 s so far
+[maya] reading the prompt: 289 tokens, 40 s so far
+[maya] reading the prompt: 289 tokens, 50 s so far
+[maya] reading the prompt: 289 tokens, 60 s so far
+[maya] reading the prompt: 289 tokens, 70 s so far
+[maya] reading the prompt: 289 tokens, 80 s so far
+[maya] reading the prompt: 289 tokens, 90 s so far
+[maya] reading the prompt: 289 tokens, 100 s so far
+[maya] reading the prompt: 289 tokens, 110 s so far
+[maya] reading the prompt: 289 tokens, 120 s so far
+[maya] WARNING: 1 request(s) have waited for the engine for up to 123 s and a request is running (reading the prompt, 0 tokens so far); 1 of 1 place(s) in use, 1 request(s) counted active. A request that holds the engine and waits on it for ever stops every request behind it - STRATA_REQUEST_QUIET_S / STRATA_DRAIN_S bound those waits, so this line is what a wedged FIFO would look like. Queue state: GET /status, /metrics (queued, active).
+[maya] reading the prompt: 289 tokens, 130 s so far
+[maya] reading the prompt: 289 tokens, 140 s so far
+[maya] reading the prompt: 289 tokens, 150 s so far
+[maya] reading the prompt: 289 tokens, 160 s so far
+[maya] this request waited 163 s for the engine (1 request(s) behind it)
+[maya] reading the prompt: 289 tokens, 170 s so far
+[maya] reading the prompt: 289 tokens, 180 s so far
+[maya] reading the prompt: 289 tokens, 190 s so far
+[maya] reading the prompt: 289 tokens, 200 s so far
+[maya] reading the prompt: 289 tokens, 210 s so far
+[maya] reading the prompt: 289 tokens, 220 s so far
+[maya] reading the prompt: 289 tokens, 230 s so far
+[maya] stopping (SIGINT): the engine ends
+[maya] stopping: the request in progress closes its thinking and answers (up to 40 s)
+[maya] reading the prompt: 289 tokens, 240 s so far
+[maya] reading the prompt: 289 tokens, 250 s so far
+[maya] the engine stopped unexpectedly (exit code -2). A signal from outside ended it (SIGINT or SIGTERM: Ctrl+C, kill, a service manager), not a lack of RAM. The next request starts the engine again. Its log: /opt/project-maya/maya-ds4-hip.log
+[maya] done: 0 tokens in 256 s (0.0 tok/s) (error, cancel=False)
+[maya] this request waited 90 s for the engine (2 request(s) behind it)
+[maya] this request waited 90 s for the engine (1 request(s) behind it)
+[maya] stopping: the request in progress finished
+[maya] the engine did not end within 50 s: stopped
+[maya] sampling defaults from the config: temperature=1.0, top_p=1.0
+loading the model (the first start takes a minute or two) ...
+[maya] layer split across GPUs [0, 1, 2, 3] (auto)
+[maya] starting the engine: reading the model's weights ...
+ds4: a GEMV call's int8 inputs rounded in one launch (DS4_Q8_BATCH)
+ds4: the one-GPU decode path (in-place pulls, windows streamed, landings): off (v1.1.27's path: not Linux + NVIDIA + one GPU)
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+[maya] still starting (20 s) - please wait ...
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM ONLY: 2 complete tables (Q6_K/IQ4_NL/FP8), 202.758 GB locked; reads use memcpy
+[maya] still starting (40 s) - please wait ...
+ds4: the experts VRAM leaves over (~215.7 GB) are read in place from the model's files (copied into RAM after the GPUs' share when the RAM holds them all; --mmap-experts on keeps them in place) (1946.8 GB of RAM free to keep them: the most-routed 215.7 GB read ahead; prompts in chunks of 8192)
+ds4: the one-GPU decode path (in-place pulls, windows streamed, landings): off (v1.1.27's path: not Linux + NVIDIA + one GPU)
+ds4: the experts VRAM leaves over (~278.6 GB) are read in place from the model's files (copied into RAM after the GPUs' share when the RAM holds them all; --mmap-experts on keeps them in place) (2151.2 GB of RAM free to keep them: the most-routed 278.6 GB read ahead; prompts in chunks of 16384)
+ds4: CUDA0 lends the prompt path room for chunks of 9728 tokens (not 16384): 4 VRAM experts a layer
+ds4: --mmap-experts auto: the CPU lane's experts (281.0 GB) fit the RAM this process can get (2142.7 GB): copied into RAM (--mmap-experts on keeps them in the files)
+ds4: copied expert cache: DONTNEED hints accepted for 279.326 GB of whole source pages (eviction is advisory)
+ds4: the copied experts pinned (280.3 GB in 1.8 s): the prompt path DMAs them in place
+ds4: 14867 of the CPU lane's 14867 experts copied into RAM (279.5 GB, 1 NUMA part) in 128.8 s
+ds4: PCIe lane: CUDA0 MXFP4/MXFP4/MXFP4 18800640 B: an expert 0.317 ms on the CPU lane (+0.036 a call), 1.038 streamed (+1.250 a request), 0.030 on the GPU, 9.40 from the disk -> of 0..6 picks in RAM it streams 0 0 0 0 0 0 0 (decode's check of streaming - picks all in RAM: being measured, some from the disk: none can be, every expert in VRAM or RAM)
+ds4: PCIe lane: 0 layers on 0 GPU(s) stream some of a token's CPU-lane experts (2 reading threads; timed, 328 ms)
+ds4: CUDA0 layers [0, 39] + head: weights 15.51 GB, experts 10.02 GB (493 of 15360 in VRAM), caches 0.97 GB, 3156 MiB free
+ds4: 14867 routed experts on the CPU lane (279.5 GB): 14867 copied into RAM (1 NUMA parts), the rest in place in the model's files; 64 threads
+maya ds4 serve: GEN <max_new> [keys] <ids>; GENI <max_new> [keys] <pictures> <ids>; STOP, QUIT
+
+rocblaslt error: Cannot read "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat": No such file or directory
+
+rocblaslt error: Could not load "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat"
+maya ds4 serve: prompt 558 tokens = 0 reused + 558 read in 8730 ms (63.9 tok/s), 128 generated in 8248 ms (15.52 tok/s); CPU lane 14.4% of the experts
+maya ds4 serve: drafts 33 of 64 kept; per position (kept / reached): 1: 12/17 71% 2: 8/10 80% 3: 7/8 88% 4: 1/1 100% 5: 1/1 100% 6: 1/1 100% 7: 1/1 100% 8: 1/1 100%
+maya ds4 serve: prompt lookup: 17 rounds, 33 of its 64 drafts kept (in the above)
+maya ds4 serve: prompt 554 tokens = 0 reused + 554 read in 12042 ms (46.0 tok/s), 384 generated in 25264 ms (15.20 tok/s); CPU lane 67.7% of the experts
+maya ds4 serve: drafts 70 of 129 kept; per position (kept / reached): 1: 34/43 79% 2: 20/31 65% 3: 16/20 80%
+maya ds4 serve: prompt lookup: 43 rounds, 70 of its 129 drafts kept (in the above)
+maya ds4 serve: prompt 565 tokens = 0 reused + 565 read in 8486 ms (66.6 tok/s), 384 generated in 25254 ms (15.21 tok/s); CPU lane 26.4% of the experts
+maya ds4 serve: drafts 52 of 91 kept; per position (kept / reached): 1: 21/29 72% 2: 15/20 75% 3: 13/15 87% 4: 1/1 100% 5: 1/1 100% 6: 1/1 100% 7: 0/1 0%
+maya ds4 serve: prompt lookup: 29 rounds, 52 of its 91 drafts kept (in the above)
+maya ds4 serve: prompt 563 tokens = 0 reused + 563 read in 8506 ms (66.2 tok/s), 384 generated in 24225 ms (15.85 tok/s); CPU lane 28.3% of the experts
+maya ds4 serve: drafts 81 of 120 kept; per position (kept / reached): 1: 26/36 72% 2: 24/26 92% 3: 19/24 79% 4: 2/2 100% 5: 2/2 100% 6: 2/2 100% 7: 2/2 100% 8: 2/2 100%
+maya ds4 serve: prompt lookup: 36 rounds, 81 of its 120 drafts kept (in the above)
+ds4: the one-GPU decode path (in-place pulls, windows streamed, landings): off (v1.1.27's path: not Linux + NVIDIA + one GPU)
+ds4: the experts VRAM leaves over (~286.7 GB) are read in place from the model's files (copied into RAM after the GPUs' share when the RAM holds them all; --mmap-experts on keeps them in place) (2151.2 GB of RAM free to keep them: the most-routed 286.7 GB read ahead; prompts in chunks of 16384)
+ds4: CUDA0 keeps too few experts in VRAM (0 a layer) to lend the prompt path its room: prompts in windows of 16
+ds4: --mmap-experts auto: the CPU lane's experts (288.3 GB) fit the RAM this process can get (2142.7 GB): copied into RAM (--mmap-experts on keeps them in the files)
+ds4: copied expert cache: DONTNEED hints accepted for 287.030 GB of whole source pages (eviction is advisory)
+ds4: 15277 of the CPU lane's 15277 experts copied into RAM (287.2 GB, 1 NUMA part) in 128.6 s
+ds4: CUDA0 layers [0, 42] + head: weights 16.26 GB, experts 9.31 GB (467 of 15744 in VRAM), caches 0.97 GB, 3072 MiB free
+ds4: 15277 routed experts on the CPU lane (287.2 GB): 15277 copied into RAM (1 NUMA parts), the rest in place in the model's files; 64 threads
+maya ds4 serve: GEN <max_new> [keys] <ids>; GENI <max_new> [keys] <pictures> <ids>; STOP, QUIT
+maya ds4 serve: prompt 558 tokens = 0 reused + 558 read in 13238 ms (42.1 tok/s), 128 generated in 6883 ms (18.60 tok/s); CPU lane 88.2% of the experts
+maya ds4 serve: drafts 81 of 121 kept; per position (kept / reached): 1: 29/36 81% 2: 14/17 82% 3: 8/8 100% 4: 5/6 83% 5: 5/5 100% 6: 2/2 100% 7: 2/2 100% 8: 2/2 100%
+maya ds4 serve: prompt lookup: 4 rounds, 34 of its 60 drafts kept (in the above)
+maya ds4 serve: prompt 554 tokens = 0 reused + 554 read in 13030 ms (42.5 tok/s), 384 generated in 21265 ms (18.06 tok/s); CPU lane 86.6% of the experts
+maya ds4 serve: drafts 239 of 341 kept; per position (kept / reached): 1: 92/123 75% 2: 58/67 87% 3: 32/39 82% 4: 25/28 89% 5: 21/23 91% 6: 2/2 100% 7: 2/2 100% 8: 2/2 100%
+maya ds4 serve: prompt lookup: 10 rounds, 44 of its 88 drafts kept (in the above)
+maya ds4 serve: prompt 565 tokens = 0 reused + 565 read in 13307 ms (42.5 tok/s), 384 generated in 22369 ms (17.17 tok/s); CPU lane 86.1% of the experts
+maya ds4 serve: drafts 215 of 301 kept; per position (kept / reached): 1: 97/139 70% 2: 50/62 81% 3: 34/38 89% 4: 21/24 88% 5: 13/15 87%
+maya ds4 serve: prompt lookup: 5 rounds, 13 of its 21 drafts kept (in the above)
+maya ds4 serve: prompt 563 tokens = 0 reused + 563 read in 13323 ms (42.3 tok/s), 345 generated in 22441 ms (15.37 tok/s); CPU lane 87.0% of the experts
+maya ds4 serve: drafts 169 of 268 kept; per position (kept / reached): 1: 96/157 61% 2: 42/53 79% 3: 16/23 70% 4: 10/11 91% 5: 5/5 100%
+maya ds4 serve: prompt lookup: 2 rounds, 3 of its 8 drafts kept (in the above)
+[maya] sampling defaults from the config: temperature=1.0, top_p=1.0
+loading the model (the first start takes a minute or two) ...
+[maya] starting the engine: reading the model's weights ...
+ds4: the one-GPU decode path (in-place pulls, windows streamed, landings): off (v1.1.27's path: not Linux + NVIDIA + one GPU)
+ds4: the experts VRAM leaves over (~286.7 GB) are read in place from the model's files (copied into RAM after the GPUs' share when the RAM holds them all; --mmap-experts on keeps them in place) (2151.2 GB of RAM free to keep them: the most-routed 286.7 GB read ahead; prompts in chunks of 16384)
+ds4: CUDA0 keeps too few experts in VRAM (0 a layer) to lend the prompt path its room: prompts in windows of 16
+[maya] still starting (20 s) - please wait ...
+ds4: --mmap-experts auto: the CPU lane's experts (288.3 GB) fit the RAM this process can get (2142.7 GB): copied into RAM (--mmap-experts on keeps them in the files)
+[maya] still starting (40 s) - please wait ...
+[maya] still starting (60 s) - please wait ...
+[maya] still starting (80 s) - please wait ...
+[maya] still starting (100 s) - please wait ...
+[maya] still starting (120 s) - please wait ...
+[maya] still starting (140 s) - please wait ...
+ds4: copied expert cache: DONTNEED hints accepted for 287.030 GB of whole source pages (eviction is advisory)
+ds4: 15277 of the CPU lane's 15277 experts copied into RAM (287.2 GB, 1 NUMA part) in 128.5 s
+ds4: CUDA0 layers [0, 42] + head: weights 16.26 GB, experts 9.31 GB (467 of 15744 in VRAM), caches 0.97 GB, 3072 MiB free
+ds4: 15277 routed experts on the CPU lane (287.2 GB): 15277 copied into RAM (1 NUMA parts), the rest in place in the model's files; 64 threads
+maya ds4 serve: GEN <max_new> [keys] <ids>; GENI <max_new> [keys] <pictures> <ids>; STOP, QUIT
+[maya] images: the model's vision tower runs in the engine (GPU 0: none between pictures, ~318 MiB while one is read, lent by the prompt buffers), up to 1024 tokens a picture
+[maya] thinking level when a request names none: high
+[maya] thinking budget: 32768 tokens (then the answer)
+ready: http://127.0.0.1:8081/v1  (OpenAI: /v1/chat/completions, /v1/responses, Anthropic: /v1/messages, context 1048576 tokens, images on)
+       open http://127.0.0.1:8081/ in a browser to chat; close this window to stop the model
+[maya] reading the prompt: 64 of 287 tokens, 2 s so far
+[maya] reading the prompt: 128 of 287 tokens, 3 s so far
+[maya] reading the prompt: 192 of 287 tokens, 4 s so far
+[maya] reading the prompt: 256 of 287 tokens, 6 s so far
+[maya] thinking: 5 of max 1000 tokens, 17.1 tok/s, 7 s
+[maya] thinking: 24 of max 1000 tokens, 16.5 tok/s, 8 s
+[maya] thinking: 45 of max 1000 tokens, 18.3 tok/s, 9 s
+[maya] thinking: 66 of max 1000 tokens, 18.3 tok/s, 10 s
+[maya] thinking: 80 of max 1000 tokens, 17.2 tok/s, 11 s
+[maya] thinking: 96 of max 1000 tokens, 16.7 tok/s, 12 s
+maya ds4 serve: prompt 287 tokens = 0 reused + 287 read in 6737 ms (42.6 tok/s), 112 generated in 6395 ms (17.51 tok/s); CPU lane 88.6% of the experts
+maya ds4 serve: drafts 68 of 107 kept; per position (kept / reached): 1: 29/39 74% 2: 15/21 71% 3: 11/12 92% 4: 7/7 100% 5: 6/7 86% 6: 0/1 0%
+maya ds4 serve: prompt lookup: 2 rounds, 6 of its 18 drafts kept (in the above)
+[maya] done: 112 tokens in 13 s (17.5 tok/s) (stop, cancel=False), expert cache 13.7% hit
+[maya] this request waited 13 s for the engine (0 request(s) behind it)
+[maya] reading the prompt: 64 of 10,076 tokens, 1 s so far
+[maya] reading the prompt: 128 of 10,076 tokens, 3 s so far
+[maya] reading the prompt: 192 of 10,076 tokens, 4 s so far
+[maya] reading the prompt: 256 of 10,076 tokens, 6 s so far
+[maya] reading the prompt: 320 of 10,076 tokens, 7 s so far
+[maya] reading the prompt: 384 of 10,076 tokens, 9 s so far
+[maya] reading the prompt: 448 of 10,076 tokens, 11 s so far
+[maya] reading the prompt: 512 of 10,076 tokens, 12 s so far
+[maya] reading the prompt: 576 of 10,076 tokens, 14 s so far
+[maya] reading the prompt: 640 of 10,076 tokens, 15 s so far
+[maya] reading the prompt: 704 of 10,076 tokens, 17 s so far
+[maya] reading the prompt: 768 of 10,076 tokens, 18 s so far
+[maya] reading the prompt: 832 of 10,076 tokens, 20 s so far
+[maya] reading the prompt: 896 of 10,076 tokens, 21 s so far
+[maya] reading the prompt: 960 of 10,076 tokens, 23 s so far
+[maya] reading the prompt: 1,024 of 10,076 tokens, 24 s so far
+[maya] reading the prompt: 1,088 of 10,076 tokens, 26 s so far
+[maya] reading the prompt: 1,152 of 10,076 tokens, 27 s so far
+[maya] reading the prompt: 1,216 of 10,076 tokens, 29 s so far
+[maya] reading the prompt: 1,280 of 10,076 tokens, 31 s so far
+[maya] reading the prompt: 1,344 of 10,076 tokens, 32 s so far
+[maya] reading the prompt: 1,408 of 10,076 tokens, 34 s so far
+[maya] reading the prompt: 1,472 of 10,076 tokens, 35 s so far
+[maya] reading the prompt: 1,536 of 10,076 tokens, 37 s so far
+[maya] reading the prompt: 1,600 of 10,076 tokens, 38 s so far
+[maya] reading the prompt: 1,664 of 10,076 tokens, 40 s so far
+[maya] reading the prompt: 1,728 of 10,076 tokens, 41 s so far
+[maya] reading the prompt: 1,792 of 10,076 tokens, 43 s so far
+[maya] reading the prompt: 1,856 of 10,076 tokens, 45 s so far
+[maya] reading the prompt: 1,920 of 10,076 tokens, 46 s so far
+[maya] reading the prompt: 1,984 of 10,076 tokens, 48 s so far
+[maya] reading the prompt: 2,048 of 10,076 tokens, 49 s so far
+[maya] reading the prompt: 2,112 of 10,076 tokens, 51 s so far
+[maya] reading the prompt: 2,176 of 10,076 tokens, 53 s so far
+[maya] reading the prompt: 2,240 of 10,076 tokens, 54 s so far
+[maya] reading the prompt: 2,304 of 10,076 tokens, 56 s so far
+[maya] reading the prompt: 2,368 of 10,076 tokens, 57 s so far
+[maya] reading the prompt: 2,432 of 10,076 tokens, 59 s so far
+[maya] reading the prompt: 2,496 of 10,076 tokens, 61 s so far
+[maya] reading the prompt: 2,560 of 10,076 tokens, 62 s so far
+[maya] reading the prompt: 2,624 of 10,076 tokens, 64 s so far
+[maya] reading the prompt: 2,688 of 10,076 tokens, 65 s so far
+[maya] reading the prompt: 2,752 of 10,076 tokens, 67 s so far
+[maya] reading the prompt: 2,816 of 10,076 tokens, 68 s so far
+[maya] reading the prompt: 2,880 of 10,076 tokens, 70 s so far
+[maya] reading the prompt: 2,944 of 10,076 tokens, 71 s so far
+[maya] reading the prompt: 3,008 of 10,076 tokens, 73 s so far
+[maya] reading the prompt: 3,072 of 10,076 tokens, 75 s so far
+[maya] reading the prompt: 3,136 of 10,076 tokens, 76 s so far
+[maya] reading the prompt: 3,200 of 10,076 tokens, 78 s so far
+[maya] reading the prompt: 3,264 of 10,076 tokens, 79 s so far
+[maya] reading the prompt: 3,328 of 10,076 tokens, 81 s so far
+[maya] reading the prompt: 3,392 of 10,076 tokens, 82 s so far
+[maya] reading the prompt: 3,456 of 10,076 tokens, 84 s so far
+[maya] reading the prompt: 3,520 of 10,076 tokens, 86 s so far
+[maya] reading the prompt: 3,584 of 10,076 tokens, 87 s so far
+[maya] reading the prompt: 3,648 of 10,076 tokens, 89 s so far
+[maya] reading the prompt: 3,712 of 10,076 tokens, 90 s so far
+[maya] reading the prompt: 3,776 of 10,076 tokens, 92 s so far
+[maya] reading the prompt: 3,840 of 10,076 tokens, 94 s so far
+[maya] reading the prompt: 3,904 of 10,076 tokens, 95 s so far
+[maya] reading the prompt: 3,968 of 10,076 tokens, 97 s so far
+[maya] reading the prompt: 4,032 of 10,076 tokens, 98 s so far
+[maya] reading the prompt: 4,096 of 10,076 tokens, 100 s so far
+[maya] reading the prompt: 4,160 of 10,076 tokens, 102 s so far
+[maya] reading the prompt: 4,224 of 10,076 tokens, 103 s so far
+[maya] reading the prompt: 4,288 of 10,076 tokens, 105 s so far
+[maya] reading the prompt: 4,352 of 10,076 tokens, 106 s so far
+[maya] reading the prompt: 4,416 of 10,076 tokens, 108 s so far
+[maya] reading the prompt: 4,480 of 10,076 tokens, 110 s so far
+[maya] reading the prompt: 4,544 of 10,076 tokens, 111 s so far
+[maya] reading the prompt: 4,608 of 10,076 tokens, 113 s so far
+[maya] reading the prompt: 4,672 of 10,076 tokens, 114 s so far
+[maya] reading the prompt: 4,736 of 10,076 tokens, 116 s so far
+[maya] reading the prompt: 4,800 of 10,076 tokens, 117 s so far
+[maya] reading the prompt: 4,864 of 10,076 tokens, 119 s so far
+[maya] reading the prompt: 4,928 of 10,076 tokens, 121 s so far
+[maya] reading the prompt: 4,992 of 10,076 tokens, 122 s so far
+[maya] reading the prompt: 5,056 of 10,076 tokens, 124 s so far
+[maya] reading the prompt: 5,120 of 10,076 tokens, 125 s so far
+[maya] reading the prompt: 5,184 of 10,076 tokens, 127 s so far
+[maya] reading the prompt: 5,248 of 10,076 tokens, 129 s so far
+[maya] reading the prompt: 5,312 of 10,076 tokens, 130 s so far
+[maya] reading the prompt: 5,376 of 10,076 tokens, 132 s so far
+[maya] reading the prompt: 5,440 of 10,076 tokens, 133 s so far
+[maya] reading the prompt: 5,504 of 10,076 tokens, 135 s so far
+[maya] reading the prompt: 5,568 of 10,076 tokens, 136 s so far
+[maya] reading the prompt: 5,632 of 10,076 tokens, 138 s so far
+[maya] reading the prompt: 5,696 of 10,076 tokens, 139 s so far
+[maya] reading the prompt: 5,760 of 10,076 tokens, 141 s so far
+[maya] reading the prompt: 5,824 of 10,076 tokens, 142 s so far
+[maya] stopping (SIGINT): the engine ends
+[maya] stopping: the request in progress closes its thinking and answers (up to 40 s)
+[maya] the engine stopped unexpectedly (exit code -2). A signal from outside ended it (SIGINT or SIGTERM: Ctrl+C, kill, a service manager), not a lack of RAM. The next request starts the engine again. Its log: /opt/project-maya/maya-ds4-hip.log
+[maya] done: 0 tokens in 145 s (0.0 tok/s) (error, cancel=False), expert cache 13.7% hit
+[maya] stopping: the request in progress finished
+[maya] the engine did not end within 50 s: stopped
+[maya] sampling defaults from the config: temperature=1.0, top_p=1.0
+loading the model (the first start takes a minute or two) ...
+[maya] layer split across GPUs [0, 1, 2, 3] (auto)
+[maya] starting the engine: reading the model's weights ...
+ds4: a GEMV call's int8 inputs rounded in one launch (DS4_Q8_BATCH)
+ds4: the one-GPU decode path (in-place pulls, windows streamed, landings): off (v1.1.27's path: not Linux + NVIDIA + one GPU)
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+[maya] still starting (20 s) - please wait ...
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM file 7 locked 0.27 / 101.38 GB
+ds4: Engram RAM file 7 locked 8.86 / 101.38 GB
+ds4: Engram RAM file 7 locked 17.45 / 101.38 GB
+ds4: Engram RAM file 7 locked 26.04 / 101.38 GB
+ds4: Engram RAM file 7 locked 34.63 / 101.38 GB
+ds4: Engram RAM file 7 locked 43.22 / 101.38 GB
+ds4: Engram RAM file 7 locked 51.81 / 101.38 GB
+ds4: Engram RAM file 7 locked 60.40 / 101.38 GB
+ds4: Engram RAM file 7 locked 68.99 / 101.38 GB
+ds4: Engram RAM file 7 locked 77.58 / 101.38 GB
+ds4: Engram RAM file 7 locked 86.17 / 101.38 GB
+ds4: Engram RAM file 7 locked 94.76 / 101.38 GB
+ds4: Engram RAM file 7 locked 101.38 / 101.38 GB
+ds4: Engram RAM ONLY: 2 complete tables (Q6_K/IQ4_NL/FP8), 202.758 GB locked; reads use memcpy
+[maya] still starting (40 s) - please wait ...
+ds4: the experts VRAM leaves over (~215.7 GB) are read in place from the model's files (copied into RAM after the GPUs' share when the RAM holds them all; --mmap-experts on keeps them in place) (2149.9 GB of RAM free to keep them: the most-routed 215.7 GB read ahead; prompts in chunks of 8192)
+[maya] still starting (60 s) - please wait ...
+ds4: strict RAM: all 11943 CPU experts selected, no disk fallback
+[maya] still starting (80 s) - please wait ...
+[maya] still starting (100 s) - please wait ...
+[maya] still starting (120 s) - please wait ...
+[maya] still starting (140 s) - please wait ...
+[maya] still starting (160 s) - please wait ...
+ds4: copied expert cache: DONTNEED hints accepted for 224.389 GB of whole source pages (eviction is advisory)
+[maya] still starting (180 s) - please wait ...
+ds4: the copied experts pinned (225.3 GB in 18.5 s): the prompt path DMAs them in place
+ds4: 11943 of the CPU lane's 11943 experts copied into RAM (224.5 GB, 1 NUMA part) in 119.5 s
+ds4: CUDA0 layers [0, 42] (tensor parallel 2, part 0): weights 4.97 GB, experts 19.43 GB (1663 of 8064 in VRAM), caches 0.58 GB, 3058 MiB free
+ds4: CUDA1 layers [0, 19] (tensor parallel 2, part 1): weights 4.35 GB, experts 12.21 GB (1279 of 7680 in VRAM), caches 0.58 GB, 10602 MiB free
+ds4: CUDA2 layers [20, 39] (tensor parallel 2, part 0) + head: weights 4.55 GB, experts 20.29 GB (2138 of 7680 in VRAM), caches 0.39 GB, 3058 MiB free
+ds4: CUDA3 layers [20, 39] (tensor parallel 2, part 1): weights 4.42 GB, experts 20.29 GB (2138 of 7680 in VRAM), caches 0.39 GB, 3194 MiB free
+ds4: 11943 routed experts on the CPU lane (224.5 GB): 11943 copied into RAM (1 NUMA parts), the rest in place in the model's files; 64 threads
+maya ds4 serve: GEN <max_new> [keys] <ids>; GENI <max_new> [keys] <pictures> <ids>; STOP, QUIT
+[maya] thinking level when a request names none: high
+[maya] thinking budget: 32768 tokens (then the answer)
+ready: http://127.0.0.1:8081/v1  (OpenAI: /v1/chat/completions, /v1/responses, Anthropic: /v1/messages, context 1048576 tokens)
+       open http://127.0.0.1:8081/ in a browser to chat; close this window to stop the model
+[maya] reading the prompt: 287 tokens, 10 s so far
+[maya] reading the prompt: 287 tokens, 20 s so far
+[maya] reading the prompt: 287 tokens, 30 s so far
+[maya] reading the prompt: 287 tokens, 40 s so far
+[maya] reading the prompt: 287 tokens, 50 s so far
+[maya] reading the prompt: 287 tokens, 60 s so far
+[maya] reading the prompt: 287 tokens, 70 s so far
+[maya] reading the prompt: 287 tokens, 80 s so far
+[maya] reading the prompt: 287 tokens, 90 s so far
+[maya] reading the prompt: 287 tokens, 100 s so far
+[maya] stopping (SIGINT): the engine ends
+[maya] stopping: the request in progress closes its thinking and answers (up to 40 s)
+[maya] reading the prompt: 287 tokens, 110 s so far
+[maya] the engine stopped unexpectedly (exit code -2). A signal from outside ended it (SIGINT or SIGTERM: Ctrl+C, kill, a service manager), not a lack of RAM. The next request starts the engine again. Its log: /opt/project-maya/maya-ds4-hip.log
+[maya] done: 0 tokens in 118 s (0.0 tok/s) (error, cancel=False)
+[maya] this request waited 118 s for the engine (1 request(s) behind it)
+[maya] stopping: the request in progress finished
+[maya] the engine did not end within 50 s: stopped
+ds4: the one-GPU decode path (in-place pulls, windows streamed, landings): off (v1.1.27's path: not Linux + NVIDIA + one GPU)
+ds4: the experts VRAM leaves over (~207.6 GB) are read in place from the model's files (copied into RAM after the GPUs' share when the RAM holds them all; --mmap-experts on keeps them in place) (2149.7 GB of RAM free to keep them: the most-routed 207.6 GB read ahead; prompts in chunks of 8192)
+ds4: --mmap-experts auto: the CPU lane's experts (209.9 GB) fit the RAM this process can get (2140.2 GB): copied into RAM (--mmap-experts on keeps them in the files)
+ds4: copied expert cache: DONTNEED hints accepted for 208.288 GB of whole source pages (eviction is advisory)
+ds4: the copied experts pinned (209.2 GB in 17.4 s): the prompt path DMAs them in place
+ds4: 11086 of the CPU lane's 11086 experts copied into RAM (208.4 GB, 1 NUMA part) in 111.0 s
+ds4: CUDA0 layers [0, 19] (tensor parallel 2, part 0): weights 4.35 GB, experts 20.09 GB (2117 of 7680 in VRAM), caches 0.58 GB, 3060 MiB free
+ds4: CUDA1 layers [0, 19] (tensor parallel 2, part 1): weights 4.35 GB, experts 20.09 GB (2117 of 7680 in VRAM), caches 0.58 GB, 3092 MiB free
+ds4: CUDA2 layers [20, 39] (tensor parallel 2, part 0) + head: weights 4.38 GB, experts 20.46 GB (2157 of 7680 in VRAM), caches 0.39 GB, 3054 MiB free
+ds4: CUDA3 layers [20, 39] (tensor parallel 2, part 1): weights 4.38 GB, experts 20.46 GB (2157 of 7680 in VRAM), caches 0.39 GB, 3062 MiB free
+ds4: 11086 routed experts on the CPU lane (208.4 GB): 11086 copied into RAM (1 NUMA parts), the rest in place in the model's files; 64 threads
+maya ds4 serve: GEN <max_new> [keys] <ids>; GENI <max_new> [keys] <pictures> <ids>; STOP, QUIT
+
+rocblaslt error: Cannot read "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat": No such file or directory
+
+rocblaslt error: Could not load "/opt/rocm-7.2.0/lib/hipblaslt/library/TensileLibrary_lazy_gfx1030.dat"
+maya ds4 serve: prompt 558 tokens = 0 reused + 558 read in 5767 ms (96.8 tok/s), 128 generated in 6290 ms (20.35 tok/s); CPU lane 3.7% of the experts
+maya ds4 serve: drafts 13 of 20 kept; per position (kept / reached): 1: 13/19 68%
+maya ds4 serve: prompt lookup: 19 rounds, 13 of its 20 drafts kept (in the above)
+maya ds4 serve: prompt 554 tokens = 0 reused + 554 read in 5517 ms (100.4 tok/s), 384 generated in 17014 ms (22.57 tok/s); CPU lane 6.2% of the experts
+maya ds4 serve: drafts 60 of 132 kept; per position (kept / reached): 1: 29/42 69% 2: 13/20 65% 3: 10/13 77% 4: 8/10 80%
+maya ds4 serve: prompt lookup: 42 rounds, 60 of its 132 drafts kept (in the above)
+maya ds4 serve: where it stopped: main thread: a run of chunks: the devices done, the head next; CUDA0: its part of the run ended (chunk 0, layer 19); CUDA1: its part of the run ended (chunk 0, layer 19); CUDA2: its part of the run ended (chunk 0, layer 39); CUDA3: its part of the run ended (chunk 0, layer 39)
+maya ds4 serve: no progress for 600 s during a request - stopping the engine so the server starts it again (issue #29, #539; MAYA_DS4_WATCHDOG_S)
+[maya] sampling defaults from the config: temperature=1.0, top_p=1.0
+loading the model (the first start takes a minute or two) ...
+[maya] layer split across GPUs [0, 1, 2, 3] (auto)
+[maya] starting the engine: reading the model's weights ...
+ds4: a GEMV call's int8 inputs rounded in one launch (DS4_Q8_BATCH)
+ds4: the one-GPU decode path (in-place pulls, windows streamed, landings): off (v1.1.27's path: not Linux + NVIDIA + one GPU)
