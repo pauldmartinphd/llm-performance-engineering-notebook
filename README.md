@@ -1,6 +1,6 @@
 # LLM Performance Engineering Notebook
 
-I’m a security and privacy researcher with roots in the open source movement. The idea that one large company might end up running AI for all of humanity really bothered me. The more useful I found ChatGPT, the more of my work I wanted to give it. How much of my life would I have to disclose to that company in the process? And how much control would I be giving it over the work I could do?
+I’m a security and privacy researcher with roots in the open source movement. The idea that one large company might end up running AI for all of humanity troubled me. The more ChatGPT's capabilities grew, the more I worried about how much of our lives we would have to disclose to that company in the process.
 
 I started planning [Galactus](hardware/galactus/README.md) shortly after DeepSeek came out, when OpenAI’s o3 was all the rage. I wanted to find out what it would take to run the equivalent of ChatGPT privately, at home. Could I get frontier-level inference on a machine I could build and control myself?
 
