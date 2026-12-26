@@ -1,8 +1,10 @@
 # LLM Performance Engineering Notebook
 
-How fast can I run a language model when most of its weights will not fit on the GPUs? I started looking into this question on [Galactus](hardware/galactus/README.md), an AMD EPYC 7713 server with four Radeon Pro V620s. The four cards provide about 120 GiB of GPU memory. Several of the models I wanted to use require hundreds of gigabytes just to store the weights.
+I built [Galactus](hardware/galactus/README.md) to see if I could run the equivalent of ChatGPT privately at home. I started planning the machine shortly after DeepSeek came out, when OpenAI’s o3 was all the rage. I wanted to find out what it would take to get frontier-level inference without sending my questions or my documents to someone else’s servers.
 
-A mixture-of-experts model uses only a subset of its experts for each token. On Galactus I have enough system RAM to hold the entire model. I can leave most of the experts there and still use the GPUs for the rest of the computation. The difficulty is determining which weights to keep on the cards and how much time I spend moving the others.
+Galactus has an AMD EPYC 7713 processor and four Radeon Pro V620s with about 120 GiB of GPU memory between them. Several of the models I wanted to run required hundreds of gigabytes just to store the weights. I could fit an entire model in system RAM, but how fast could I run it if most of the weights had to stay there?
+
+Since a mixture-of-experts model uses only a subset of its experts to generate each token, I could put some of the experts on the GPUs and leave the rest in system RAM. In one of my [first experiments](results/lab-notebook/2026-03-23-galactus-build.md#memory-population-and-measured-rates), I left the experts from the same 24 layers of Qwen 3.5 397B on the GPUs and replaced the mixed set of memory modules in the server with a matched set. The generation rate increased from 8.5 to 12.4–12.7 tokens/s.
 
 ## Reading the notebook
 

@@ -2,7 +2,7 @@
 
 [Notebook](../README.md) · [Results by model](../results/README.md) · [Results by machine](../hardware/README.md) · [Lab notebook](../results/lab-notebook/README.md) · [Findings](../takeaways/general-principles.md)
 
-I started with a fairly simple question. If I knew how many bytes of weights a model had to read to generate a token and how quickly the machine could read them, how closely could I predict the generation rate? The discrepancy between the estimate and the measurements led me to look at how the engine scheduled the work. Later I had much the same problem estimating how long an agent would take to complete a task from the speed of the underlying model.
+Once I had a model running on [Galactus](../hardware/galactus/README.md), I wanted to know how much room there was for improvement. If I knew how many bytes of weights the model had to read to generate a token and how quickly the machine could read them, how closely could I predict the generation rate? The discrepancy between the estimate and the measurements led me to look at how the engine scheduled the work. Later I had much the same problem estimating how long an agent would take to complete a task from the speed of the underlying model.
 
 | Investigation | Question | What I found |
 |---|---|---|

@@ -2,7 +2,9 @@
 
 [Machines](../README.md) · [Models](../../results/README.md) · [Lab notebook](../../results/lab-notebook/README.md)
 
-Galactus is the Proxmox server I used for the [llama.cpp and Maya experiments](../README.md#galactus). I ran inference in the Open WebUI container. The terminal and document conversion services later ran in [separate containers](../../results/lab-notebook/2026-11-11-openwebui-services-and-access.md).
+I built Galactus to find out how close I could come to the capabilities of ChatGPT on a machine I could run privately at home. In [March 2026](../../results/lab-notebook/2026-03-23-galactus-build.md) I tested Qwen 3.5 397B and Kimi K2.5. Both were large enough that I had to keep much of each model in system RAM.
+
+I used Proxmox to host the [llama.cpp and Maya experiments](../README.md#galactus). I ran inference in the Open WebUI container and later added the terminal and document conversion services in [separate containers](../../results/lab-notebook/2026-11-11-openwebui-services-and-access.md).
 
 | Component | Detail |
 |---|---|
