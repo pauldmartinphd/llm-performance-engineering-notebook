@@ -1,6 +1,8 @@
 # LLM Performance Engineering Notebook
 
-I am a security and privacy researcher and have been an open source enthusiast for 25 years. I built [Galactus](hardware/galactus/README.md) to host a personal AI assistant for my research and software development projects. I wanted to run the models on hardware I own, examine and modify the software that runs them, and control what information I disclose to third parties.
+I am a computer scientist and have been an open source enthusiast for 25 years. My [research](https://pauldmartin.phd/publications/) includes embedded systems, computer security, privacy and the performance of large language models.
+
+I built [Galactus](hardware/galactus/README.md) to host a personal AI assistant for my research and software development projects. I wanted to run the models on hardware I own, examine and modify the software that runs them, and control what information I disclose to third parties.
 
 ## Project objective
 
