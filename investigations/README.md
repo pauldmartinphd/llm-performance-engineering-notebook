@@ -4,7 +4,7 @@
 
 I built [Galactus](../hardware/galactus/README.md) to host a personal assistant for my open source projects and research. The first investigations concern the performance of individual models. The later ones examine the additional processing, tool execution and communication involved when I use those models through an agent framework.
 
-The investigations are organized by subject. The [lab notebook](../results/lab-notebook/README.md) gives the chronological record, including the [December 26 decision to use local assistance in developing TechniComp Benchtop Linux](../results/lab-notebook/2026-12-26-personal-assistant.md).
+The investigations are organized by subject. The [lab notebook](../results/lab-notebook/README.md) gives the chronological record, including the [December 26 decision to use local assistance in developing Technicomp Benchtop Linux](../results/lab-notebook/2026-12-26-personal-assistant.md).
 
 ## Inference performance
 

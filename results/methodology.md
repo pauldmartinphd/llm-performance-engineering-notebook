@@ -63,7 +63,7 @@ Reported spreads retain their original meaning. Printed llama-bench deviations a
 
 The following sections preserve the detailed method developed during the July Galactus investigation. The [August common baseline](lab-notebook/2026-08-15-to-16-common-baseline-2tb.md) uses the later build and 2 TB memory population. These historical commands and fitted constants are examples to check, not universal settings.
 
-A companion article presents the patch investigation as a narrative: [A Scientific Method for Measuring the Limits of Local LLM Inference Speed](https://technicomplabs.io/posts/2026/08/measuring-local-llm-inference-limits/).
+I summarized the scheduler measurements in [Isolating a scheduler wait on Galactus](https://technicomplabs.io/blog/2026/07/galactus-prefill/).
 
 ### 1. Establish the memory-bandwidth limit (STREAM and the RFO correction)
 

@@ -10,7 +10,7 @@ I keep the measurements with the experiment that produced them. For example, the
 
 The [model index](../README.md) is the quickest way to locate a particular result. The [machine index](../../hardware/README.md) helps when the hardware changed between runs. The [investigations](../../investigations/README.md) connect experiments that addressed the same question, sometimes several months apart.
 
-The [December 26 status entry](2026-12-26-personal-assistant.md) records my decision to use the system for assistance with TechniComp Benchtop Linux. I distinguish this assessment of its suitability for my projects from a benchmark comparing models or development tools.
+The [December 26 status entry](2026-12-26-personal-assistant.md) records my decision to use the system for assistance with Technicomp Benchtop Linux. I distinguish this assessment of its suitability for my projects from a benchmark comparing models or development tools.
 
 ## Dates and evidence
 

@@ -2,7 +2,7 @@
 
 [Previous investigation](08-research-agents.md) · [Investigations](README.md) · [Machines](../hardware/README.md) · [Findings](../takeaways/general-principles.md)
 
-I have met my original objective of hosting a personal assistant for my open source and research projects. The [December 26 entry](../results/lab-notebook/2026-12-26-personal-assistant.md) describes my decision to use the system for assistance in developing TechniComp Benchtop Linux.
+I have met my original objective of hosting a personal assistant for my open source and research projects. The [December 26 entry](../results/lab-notebook/2026-12-26-personal-assistant.md) describes my decision to use the system for assistance in developing Technicomp Benchtop Linux.
 
 I am extending the system across several servers to evaluate a separate hypothesis. A combination of smaller models may be able to provide assistance of comparable quality to a single larger model in less time if I can identify which requests require the larger model. In this investigation I also consider the information each model and each external service needs to receive.
 
@@ -20,9 +20,11 @@ These are observations from different configurations and dates. My [next pairing
 
 ## Proposed software development test
 
-A build failure in a Linux distribution provides a useful example. A small model could locate the first relevant diagnostic in a lengthy build log. I could then ask a second model to compare that diagnostic with the build configuration and source code for the affected package. I would check the proposed explanation against the source and test any change myself.
+I can use the public [Benchtop Linux build log](https://github.com/pauldmartinphd/benchtop-linux-notebook/tree/main/Build%20Log) to test whether an assistant can identify the configuration responsible for an observed result. On [December 4](https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/Build%20Log/2026-12-04.md) I installed Build16.1 in a virtual machine. Agama displayed UTC as the default time zone. About a minute after I logged in, the clock changed to US Eastern time.
 
-If the first model omitted a warning that explained a subsequent error, the second model might reach an incorrect conclusion even if it interpreted the excerpt correctly. I would therefore retain the original log, compare the selected lines with the evidence I used to diagnose the problem and record the time I spent reviewing and testing the proposed change. This is a proposed evaluation for Benchtop Linux.
+I would ask the assistant to account for the change and identify the settings involved. The installer default and the GNOME settings for location services and automatic time zone selection applied at different stages. The [December 5 checks](https://github.com/pauldmartinphd/benchtop-linux-notebook/blob/main/Build%20Log/2026-12-05.md) confirmed the resulting time zone on the installed system.
+
+In the first trial I would give the model the full [installation records](https://github.com/pauldmartinphd/benchtop-linux-notebook/tree/main/Test%20Results/Agama%20VM) and build history for the test. In the second I would give the same model only the passages selected by a smaller model. I would check whether each answer identified both stages, cited the corresponding evidence and distinguished the installer default from the setting in effect after login. I would include retrieval and my own review in the elapsed time. I have yet to run this comparison.
 
 ## Citation retrieval
 

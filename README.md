@@ -4,15 +4,15 @@ I am a security and privacy researcher with roots in the open source movement. I
 
 ## Project objective
 
-My projects range from modifying firmware to developing and maintaining my own Linux distribution. I wanted frontier-level AI assistance across these projects. I envisioned a personal “Jarvis” that I could consult while examining source code, analyzing experimental results or reviewing the literature.
+My projects at [Technicomp Labs](https://technicomplabs.io/) range from modifying firmware to developing and maintaining [Technicomp Benchtop Linux](https://technicomplabs.io/benchtop/). I wanted frontier-level AI assistance across these projects. I envisioned a personal “Jarvis” that I could consult while examining source code, analyzing experimental results or reviewing the literature.
 
 I began planning Galactus shortly after the release of DeepSeek, when OpenAI’s o3 was attracting considerable attention. This notebook documents the experiments I conducted to determine which models I could run locally, how to improve their performance and how to integrate them with the tools I use in my research and development.
 
 ## Project status
 
-**December 26, 2026.** I have met my original objective. By the end of 2026 I plan to [switch from Claude to my own AI infrastructure](results/lab-notebook/2026-12-26-personal-assistant.md) for assistance with **TechniComp Benchtop Linux**.
+**December 26, 2026.** I have met my original objective. By the end of 2026 I plan to [switch from Claude to my locally hosted assistant](results/lab-notebook/2026-12-26-personal-assistant.md) for help developing Technicomp Benchtop Linux.
 
-TechniComp Benchtop Linux is the distribution I develop and maintain. It is currently in alpha, and I use it on my internal computers. The installation CD images are hosted on the Open Build Service (OBS).
+Benchtop is an open source workstation distribution derived from openSUSE Aeon and built on Tumbleweed. I run the alpha on my internal computers. I maintain a separate [Benchtop Linux notebook](https://github.com/pauldmartinphd/benchtop-linux-notebook) with the design, build history and installation tests. The [installer images](https://download.opensuse.org/repositories/home:/technicomp:/benchtop:/installer/images/iso/) are publicly available through the openSUSE Build Service.
 
 I am investigating whether I can match the quality of a single larger model’s responses in less time by [routing requests among several models](investigations/09-routing-work.md) on different servers. This includes evaluating very small, fast models for web browsing and specialized models for tasks such as extracting text from scanned documents.
 
