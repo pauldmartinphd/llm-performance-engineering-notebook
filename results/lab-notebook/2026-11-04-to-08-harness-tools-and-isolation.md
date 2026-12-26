@@ -1,12 +1,10 @@
 # Testing tool access in agent harnesses
 
-[All lab records](README.md) · [Related experiment: 7](../../investigations/07-other-local-machines.md)
-
-**Record type:** Learning notes and exploration; compatibility and isolation tests proposed, not run.
+[Lab notebook](README.md) · [Investigation 7](../../investigations/07-other-local-machines.md)
 
 **Discussion:** November 4–8, 2026, with a November 15 clarification of the harness comparison. [Evidence ledger](../raw-logs/2026-11-15-harness-learning/README.md).
 
-I started by asking how Hermes plugins worked. The useful distinction was between the model that selects an action, the inference server that runs the model, and the harness that executes the action and returns its result. This explains why adding an agent does not require training another model, while connecting an ordinary chat endpoint does not by itself establish reliable tool use.
+When I began looking into Hermes plugins, I wanted to find out what I would have to change to give a model another tool. The model selects an action, the server handles inference and the harness runs the action and returns its result. I could therefore change the tools available to the agent without training another model. I would still have to test whether the model selected and used them correctly.
 
 ## The interfaces serve different purposes
 

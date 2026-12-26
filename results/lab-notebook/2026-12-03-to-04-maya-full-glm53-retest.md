@@ -4,13 +4,13 @@
 
 **Experiments: December 3–4, 2026.**
 
-In November, the full GLM-5.3 UD-Q4_K_XL pack ran on all four V620s after we corrected the layer split. At 6.7 tokens/s mean decode and 47 tokens/s for 8K prefill, we returned to Flash for daily use. After updating Maya from v1.1.70 to v1.1.93 (build `4c85ea5b`), we retested the full pack on the EPYC 7713 with 2 TB of RAM and four Radeon Pro V620s using HIP. We wanted to keep the 1,048,576-token context setting while making prompt processing practical on this host.
+In November, the full GLM-5.3 UD-Q4_K_XL pack ran on all four V620s after I corrected the layer split. At 6.7 tokens/s mean decode and 47 tokens/s for 8K prefill, I returned to Flash for daily use. After updating Maya from v1.1.70 to v1.1.93 (build `4c85ea5b`), I retested the full pack on the EPYC 7713 with 2 TB of RAM and four Radeon Pro V620s using HIP. I wanted to keep the 1,048,576-token context setting while making prompt processing practical on this host.
 
 The selected configuration, Batch K, raised the December baseline from **44 to 96 tokens/s at 8K prefill** and from **7.2 to 8.9 tokens/s median decode**. In a separate run it read a fresh 131,072-token prompt at **85.90 tokens/s**, then generated 256 tokens at **6.97 tokens/s**. The December baseline and Batch K both used v1.1.93, so the comparison measures the combined configuration changes on that build.
 
 ## Layer placement and prefill
 
-Automatic placement gave the first two cards one layer apiece and left about 29,402 MiB free on each. The other two held 40 and 36 layers. The prefill log reported one-token chunks and the engine watchdog stopped the request after 180 seconds without progress. We then tried `20,40,59`, which failed at initialization because layer 20 reuses the previous layer's attention indexer. Each partition must start at a layer with a full indexer.
+Automatic placement gave the first two cards one layer apiece and left about 29,402 MiB free on each. The other two held 40 and 36 layers. The prefill log reported one-token chunks and the engine watchdog stopped the request after 180 seconds without progress. I then tried `20,40,59`, which failed at initialization because layer 20 reuses the previous layer's attention indexer. Each partition must start at a layer with a full indexer.
 
 With `22,42,58`, Maya assigned layers `[0,22)`, `[22,42)`, `[42,58)`, and `[58,78)` to GPUs 0–3. GPU expert slots rose from 1,177 to 3,792 and the short benchmark completed. The first completed run still read 8K at only 44 tokens/s. The per-card log showed a single large chunk moving through the four GPUs in sequence, with expert staging and copy-lane activity accounting for much of each stage. Batch A increased the requested chunk and mixer sub-batch sizes, removed the fixed 4,096 MB prefill budget, and changed CPU and KV settings. It reached only 45 tokens/s at 8K. The next set of changes, which allowed the GPUs to pipeline smaller chunks while increasing expert prestaging and enabling batched speculative expert work, reached 83. Both runs changed several settings together, so the individual contribution of pipelining remains unmeasured.
 
@@ -34,7 +34,7 @@ Maya's built-in benchmark used three greedy 256-token answers with thinking off 
 
 ¹ Two 8K samples appear in the capture for A. The remaining completed runs report three at each length.
 
-D gave the highest 8K prefill rate, but its decode median fell to 6.6 tokens/s. With 48 shared threads, G recovered some of that decode throughput and retained 105 tokens/s at 8K. The selection of K favored decode without giving up most of the prefill gain. Adding the expert profile between J and K made the number of resident experts vary by layer and increased GPU expert slots from 3,792 to 3,848. Median decode rose from 8.1 to 8.9, while the mean of the three answers rose from 8.07 to 8.30. The ranges overlap and we have one run per setting.
+D gave the highest 8K prefill rate, but its decode median fell to 6.6 tokens/s. With 48 shared threads, G recovered some of that decode throughput and retained 105 tokens/s at 8K. The selection of K favored decode without giving up most of the prefill gain. Adding the expert profile between J and K made the number of resident experts vary by layer and increased GPU expert slots from 3,792 to 3,848. Median decode rose from 8.1 to 8.9, while the mean of the three answers rose from 8.07 to 8.30. The ranges overlap and I have one run per setting.
 
 The independent CPU pools proposed for E have no captured result. Batch I lowered the GPU reserve to 512 MiB and restored the `22,42,58` split. Maya reported a host-memory pinning failure on the fourth GPU followed by an expert-table upload error. A later attempt reported too little free VRAM for dense weights. KFD still reported about 117 GiB allocated during cleanup, and the VM subsequently hung. J initially failed while VRAM was still occupied, then completed at 1,024 MiB per GPU after recovery and a check for free GPUs. The incident supports retaining the larger reserve. The cause of the pinning and cleanup failures remains unresolved.
 
@@ -53,7 +53,7 @@ Batch K used all four GPUs with the `glm-fast` HIP engine and the full GLM-5.3 U
 | Expert profile | `--expert-profile /opt/project-maya/data/expert-profile-glm53.bin` |
 | Speculation | Native MTP, `MAYA_GLM_WIN_BATCH=1`; 93% acceptance in the short benchmark |
 
-The short test used `./maya.sh --config production/maya-glm-batch-k.json --bench` with saved CPU-lane timings. Reducing the configured context to 131,072 in Batch L freed room for 466 more GPU expert slots, but 8K prefill stayed at 96 tokens/s and the decode ranges overlapped. We kept the larger configured capacity and skipped the proposed 512K capacity run.
+The short test used `./maya.sh --config production/maya-glm-batch-k.json --bench` with saved CPU-lane timings. Reducing the configured context to 131,072 in Batch L freed room for 466 more GPU expert slots, but 8K prefill stayed at 96 tokens/s and the decode ranges overlapped. I kept the larger configured capacity and skipped the proposed 512K capacity run.
 
 ## Fresh prompts through 128K
 
@@ -66,6 +66,6 @@ A separate engine harness loaded Batch K once, warmed up with a 2,048-token prom
 | 65,536 | 96.95 | 7.67 | 11m 16s | 200/254 (78.7%) |
 | 131,072 | 85.90 | 6.97 | 25m 26s | 206/254 (81.1%) |
 
-At 128K, prefill retained about 92% of the 8K rate and required about 25 minutes. The model completed all four requests and the harness recorded a graceful shutdown. Different prompt contents and one sample per length limit what we can infer from the variation in decode and draft acceptance.
+At 128K, prefill retained about 92% of the 8K rate and required about 25 minutes. The model completed all four requests and the harness recorded a graceful shutdown. Different prompt contents and one sample per length limit what I can infer from the variation in decode and draft acceptance.
 
 This closes the November fit test with a four-GPU configuration that completed fresh prompts through 128K. Full-length 512K and 1M inputs, answer quality, MTP-depth comparisons, and sustained serving stability remain unmeasured. Batch K was selected for production testing. The capture ends with the benchmark and contains no production service restart or DeepSeek redeployment.

@@ -1,12 +1,10 @@
 # Testing search and delegation in Hermes
 
-[All lab records](README.md) · [Related experiment: 7](../../investigations/07-other-local-machines.md)
-
-**Record type:** Functional research tests and reported timings; not a controlled model-speed comparison.
+[Lab notebook](README.md) · [Investigation 7](../../investigations/07-other-local-machines.md)
 
 **Work:** November 12–13, 2026. **System:** Hermes Desktop on Magneto, DeepSeek as parent, Qwen3.6-35B-A3B through oMLX as worker. [Evidence ledger](../raw-logs/2026-11-12-hermes/README.md).
 
-The investigation separated three failures that initially looked like one: a missing search dependency, an unreliable search response, and inconsistent selection of the Qwen worker. Installing DDGS made the search tool available. It did not make DuckDuckGo results reliable, and changing the profile did not make DeepSeek delegate every suitable lookup. One delegated workflow completed, while a later retest still bypassed Qwen.
+At first I could not tell why a search had failed. Installing DDGS made the tool available, but DuckDuckGo still returned results intermittently. Even when search worked, DeepSeek sometimes did the lookup itself. I saw one delegated workflow complete and a later test bypass Qwen.
 
 ## The first test did not invoke delegation
 
@@ -72,4 +70,4 @@ Kagi was considered, then rejected because I did not want per-query billing for 
 
 The final proposal was **SearXNG on an existing LAN container host**, with DuckDuckGo plus another engine and Hermes pointed at its JSON endpoint. The Mac's Colima Docker profile was reported broken, so the proposed location moved off the Mac. No SearXNG deployment or successful JSON query was supplied. **Hermes remained configured for DDGS at the end of the conversation.**
 
-The completed work was dependency repair, restored tool exposure, profile guidance, and a demonstrated Qwen handoff. Reliable search, consistent automatic routing, a clean test of the final fallback instructions, and measured end-to-end gains remained open. This notebook update did not install a provider or rerun the research tests.
+I had a working search dependency and one completed handoff. I still needed to reproduce the routing decision, test the final fallback instructions and time the same task with and without delegation. In December I [checked the model recorded for a delegated task](2026-12-10-hermes-delegation.md).

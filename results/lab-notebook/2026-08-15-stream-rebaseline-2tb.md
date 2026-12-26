@@ -1,31 +1,15 @@
-# STREAM re-baseline on the 2 TB population
+# Measuring bandwidth after the 2 TB upgrade
 
-[All lab records](README.md) · [Related experiment: 1](../../investigations/01-establishing-a-baseline.md)
+[Lab notebook](README.md) · [Investigation 1](../../investigations/01-establishing-a-baseline.md)
 
-## Purpose and reasoning
+After doubling the memory in Galactus, I wanted to know whether I could still use the July bandwidth measurement in my estimates of generation time. I repeated the STREAM sweep at eleven thread counts after replacing a failing DIMM. Bandwidth still saturated near 16 threads, with the corrected rates for Scale, Add and Triad between about 148 and 151 GB/s.
 
-We check whether expanding Galactus from 1 TB to 2 TB changed the sustained memory bandwidth used in inference estimates. More capacity need not produce more bandwidth.
-
-## Experimental design
-
-We repeated the eleven-count STREAM thread sweep on the 2 TB population. We replaced a failing DIMM and reran the sweep, using the repaired system for the retained result. We compared kernel traffic on the same correction basis as July.
-
-## Results
-
-The repaired system measured about 148–151 GB/s after correction, compared with roughly 152 in July. Saturation remained near 16 threads. All eleven counts completed in the retained rerun; the per-kernel difference from July was about 1.2–3.9%.
-
-## Conclusions
-
-The upgrade increased capacity with only a small bandwidth change. We accepted the repaired population at its recorded speed. The earlier missing rows and timing outliers cannot be causally attributed to the removed DIMM from these captures alone.
-
-## Detailed record
-
-**Date:** Friday, August 15, 2026. **Machine:** Galactus, bare-metal host, `~/STREAM`.
-**Object:** Close the open item from the August RAM upgrade. Re-measure the platform DRAM bandwidth on the new population (8 × 256 GB DDR4-2933 3DS RDIMM at rated speed) with the identical July sweep, to use the measured bandwidth of the current DIMMs in the decode estimates.
+**Date:** August 15, 2026. **Machine:** Galactus, bare-metal host, `~/STREAM`.
+The new configuration used eight 256 GB DDR4-2933 3DS RDIMMs at rated speed. I repeated the July thread counts so I could use the results in the same generation-time estimates.
 
 ## Provenance — one DIMM replaced, sweep re-run
 
-The first 2 TB sweep of the day ran with a DIMM that turned out to be failing. We replaced the module the same day and re-ran the sweep on the repaired population. The figures below are from the re-run; the pre-replacement capture is superseded and removed. The two captures agreed on best rates to within 0.3% per kernel at t=16, so the fault was not costing steady-state bandwidth. A dropped channel would have read near 7/8 of these figures, so both captures had all eight channels active. Two defects of the first capture are absent from the re-run: the t=56 rung printed no rows, and t=128 showed about 3× max-time outliers (0.34–0.69 s against 0.23 s minimums). Whether those were symptoms of the failing module cannot be established now that it is out of the machine, so the record leaves their cause open.
+The first 2 TB sweep of the day ran with a DIMM that turned out to be failing. I replaced the module the same day and re-ran the sweep on the repaired population. The figures below are from the re-run; the pre-replacement capture is superseded and removed. The two captures agreed on best rates to within 0.3% per kernel at t=16, so the fault was not costing steady-state bandwidth. A dropped channel would have read near 7/8 of these figures, so both captures had all eight channels active. Two defects of the first capture are absent from the re-run: the t=56 rung printed no rows, and t=128 showed about 3× max-time outliers (0.34–0.69 s against 0.23 s minimums). Whether those were symptoms of the failing module cannot be established now that it is out of the machine, so the record leaves their cause open.
 
 ## Command
 

@@ -17,7 +17,7 @@ Each test requested 128 generated tokens. PP is prompt processing, TG is token g
 | 32,768 | 50,216.8 | 19.2 | 652.5 | 52.6 | 52.7 | 624.7 | 39.0 GB |
 | 65,536 | 111,660.8 | 20.8 | 586.9 | 48.5 | 114.3 | 574.4 | 40.0 GB |
 
-The 64K request still generated 48.5 tokens/s. It took 111.7 seconds before the first token and 114.3 seconds end to end, so almost all the wait came before generation. Reported peak memory rose by 2.5 GB between 1K and 64K. The intermediate rates vary, and the output gives no repeat count or spread for these rows.
+I would have had little reason to optimize generation for the 64K request. At 48.5 tokens/s, the answer took only about 2.6 seconds once it started. The first token arrived 111.7 seconds into a request that lasted 114.3 seconds. Reported peak memory rose by 2.5 GB between 1K and 64K. The intermediate rates vary, and the output gives no repeat count or spread for these rows.
 
 ## Batch results
 

@@ -1,16 +1,14 @@
-# 5. Long-Prompt Tuning
+# 5. Reducing the time to read a long prompt
 
-[Previous: the fork and Maya](04-from-the-fork-to-maya.md) · [Experiments](README.md) · [Next: sharing Galactus](06-sharing-galactus.md)
+[Previous: the fork and Maya](04-from-the-fork-to-maya.md) · [Investigations](README.md) · [Next: sharing Galactus](06-sharing-galactus.md)
 
-## Objective
+At 30 tokens/s, I can generate a 256-token answer in less than nine seconds. At 434 tokens/s, reading the 65,536 tokens preceding it takes about two and a half minutes. For a question about a long document, improving prompt processing could save me more time than eliminating generation altogether.
 
-Fast generation does not make a long document fast to read. A model may produce an answer at 30 tokens/s while spending minutes processing the input first. We wanted to reduce that wait without assuming that a setting from one engine would work in another.
-
-The main variables were prompt chunks, transfer buffers, temporary GPU workspace, and numerical precision. A **chunk** is a group of prompt tokens processed together. A transfer **ring** holds data while it moves between memory and the GPU. Larger buffers can help reuse and overlap, but they also consume memory that could hold model data.
+I varied how many prompt tokens Maya processed together (the **chunk**), how much memory it set aside for transfers (the **ring**), its temporary workspace and the precision of selected computations. A larger buffer might allow a transfer to overlap computation, but it also takes up space I could otherwise use for experts.
 
 ## DeepSeek Chunk and Ring Sizes
 
-After recovering from a later-release stall, we used Maya v1.1.30 for the [October 28 sweep](../results/lab-notebook/2026-10-28-maya-prefill-and-regression.md). It tested three chunk sizes against three ring sizes, plus a repeated baseline. Ten starts produced 60 valid measurements across 8K, 32K, and 64K prompt targets.
+After recovering from a later-release stall, I used Maya v1.1.30 for the [October 28 sweep](../results/lab-notebook/2026-10-28-maya-prefill-and-regression.md). It tested three chunk sizes against three ring sizes, plus a repeated baseline. Ten starts produced 60 valid measurements across 8K, 32K, and 64K prompt targets.
 
 | Configuration | 8K prefill | 32K prefill | 64K prefill |
 |---|---:|---:|---:|
@@ -20,7 +18,7 @@ After recovering from a later-release stall, we used Maya v1.1.30 for the [Octob
 
 Rates are tokens/s; each cell is the median of two requests. The selected combination improved 32K prefill by about 8% and 64K by about 11%, at a small cost on the 8K prompt. At 64K, the rounded rates imply about 14 seconds less prefill time. The closing baseline stayed near the opening one, which made the comparison more useful.
 
-The gain depended on the combination. A larger ring alone did not make the 8K chunk faster at 64K. We carried forward the 32K chunk and 800 MiB ring, then tested parallel layout and workspace separately.
+The gain depended on the combination. A larger ring alone did not make the 8K chunk faster at 64K. I carried forward the 32K chunk and 800 MiB ring, then tested parallel layout and workspace separately.
 
 ## Additional Settings
 
@@ -34,9 +32,9 @@ A separate larger-reserve peer test failed during startup. It completed no trans
 
 ## GLM-Flash Chunk Size
 
-On November 9 we tried the large-chunk approach with GLM-Flash on two V620s. The first tests requested 16K or 32K chunks, but the logs showed an effective size of 8K. The 4096 MB workspace budget could not support the requested larger allocation.
+On November 9 I tried the large-chunk approach with GLM-Flash on two V620s. The first tests requested 16K or 32K chunks, but the logs showed an effective size of 8K. The 4096 MB workspace budget could not support the requested larger allocation.
 
-Increasing the budget to 8192 MB allowed a common 16K chunk across the two devices. That made the larger-chunk experiment real, but did not make it faster:
+Increasing the budget to 8192 MB allowed a common 16K chunk across the two devices. I could then measure the cost of doubling the chunk size.
 
 | Target prompt | 8K effective chunks | 16K effective chunks |
 |---|---:|---:|
@@ -46,7 +44,7 @@ Increasing the budget to 8192 MB allowed a common 16K chunk across the two devic
 
 Rates are medians in tokens/s, rounded to one decimal. The larger chunks lost about 21% at the two longer prompts. The [full record](../results/lab-notebook/2026-11-09-glm-flash-prefill-chunks.md) retains both repetitions, effective allocations, and the failed first benchmark runner.
 
-We kept 8K effective chunks for GLM. The tests did not isolate which internal cost caused the loss, but they were enough to reject copying DeepSeek's chunk size directly.
+I kept 8K effective chunks for GLM. The tests did not isolate which internal cost caused the loss, but they were enough to reject copying DeepSeek's chunk size directly.
 
 ## DeepSeek FP16-Output Prefill
 
@@ -66,8 +64,8 @@ That is useful timing evidence, with an imperfect control: the same-version comp
 
 ## Measurement Limits
 
-A repeated prompt can reuse nearly all of its stored state. In the November 2 matrix, some “32K” repeats processed only one new token. Their low printed prefill rates measured that tiny suffix and its overhead, not a fresh 32K read. We therefore track new tokens and cached tokens separately.
+A repeated prompt can reuse nearly all of its stored state. In the November 2 matrix, some “32K” repeats processed only one new token. Their low printed prefill rates measured that tiny suffix and its overhead, not a fresh 32K read. I therefore track new tokens and cached tokens separately.
 
 A configured context ceiling is also different from a measured prompt. Setting one million tokens does not test a one-million-token request. Most controlled long tests in this investigation stopped at 64K; the optimized DeepSeek sweep stopped at 32K.
 
-The practical result was two different prefill choices: 32K chunks and an 800 MiB ring for DeepSeek, and 8K effective chunks for GLM-Flash. The next chapter explains how those choices fit into a two-model service.
+I kept 32K chunks and an 800 MiB ring for DeepSeek and 8K effective chunks for GLM-Flash. I used those settings when I [divided the GPUs between the two services](06-sharing-galactus.md).

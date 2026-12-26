@@ -1,20 +1,28 @@
 # DeepSeek-V4.1-Flash on Galactus
 
-## Current place in the project
+[Results by model](README.md) · [Galactus](../hardware/README.md#galactus) · [Lab notebook](lab-notebook/README.md)
 
-We host DeepSeek-V4.1-Flash-1017 UD-Q8_K_XL on Galactus's GPUs 0 and 1, leaving the other pair for GLM-Flash. The selected Maya configuration uses TP2, DSpark, 32K prefill chunks, an 800 MiB ring, and FP16-output prefill. That last setting changes a computation path; the stored weights remain Q8.
+## December 16, 2026 · Flash-1214
 
-The [two-model chapter](../investigations/06-sharing-galactus.md) explains the GPU-allocation decision. The [long-prompt chapter](../investigations/05-tuning-long-prompts.md) explains the chunk/ring sweep and later precision test. Older records below use other builds, model exports, and GPU counts, so they should not be read as a single benchmark progression.
+On four V620s, I measured **15.2 tokens/s without drafting and 24.2 with DSpark** in Maya v1.2.19's calibration. The improvement depended on the workload. Chat increased from 15.0 to 18.7 tokens/s, whereas tool calls increased from 15.1 to 30.0.
 
-## November 9–10: TP2 on two V620s
+The calibration log showed that Maya had reduced tensor parallelism from two to one. In a separate six-case benchmark, the case labeled `tp2` processed the 8K prompt at **353 tokens/s** and generated at **31.3 tokens/s median**. The opening and closing baselines both measured 169 at 8K. All six listed four GPUs, but the summaries omit the effective tensor split. The [1214 entry](lab-notebook/2026-12-16-deepseek-1214.md) includes the failed startup, the reason for the fallback and the [six case summaries](data/maya-deepseek-1214.csv).
+
+I plan to pair 1214 with [Mistral 5 Flash](../investigations/06-sharing-galactus.md#the-next-pair). The following measurements concern the earlier 1017 checkpoint, which I paired with GLM-Flash in November.
+
+## Flash-1017
+
+I assigned GPUs 0 and 1 to `UD-Q8_K_XL` with TP2, DSpark, 32K prefill chunks, an 800 MiB transfer ring and FP16-output prefill. FP16 here describes an intermediate computation. The model files stayed the same. The [GPU allocation](../investigations/06-sharing-galactus.md) and [long-prompt investigation](../investigations/05-tuning-long-prompts.md) explain how I selected those settings.
+
+### November 9–10: TP2 on two V620s
 
 The [two-GPU baseline](lab-notebook/2026-11-09-deepseek-tp2-and-tp4.md) measured 29.0 tokens/s built-in mean decode; requested TP4 still executed TP2. The [FP16-output prefill experiment](lab-notebook/2026-11-09-deepseek-fp16-prefill.md) reached median 389.55 / 501.95 / 589.70 tokens/s at 8K / 16K / 32K.
 
 The original baseline used v1.1.54; the optimized run used v1.1.57, while the intervening TP4-fallback observations provide same-binary TP2 context.
 
-Logs report zero nonfinite FP16 outputs, which checks overflow rather than answer quality. Prompt-skip diagnostics do not by themselves identify the excluded aggressive mode. No local quality-equivalence evaluation was supplied. Weights remain UD-Q8_K_XL. The [selected deployment](lab-notebook/2026-11-10-maya-dual-model-production.md) keeps this service on GPUs 0–1 alongside GLM-Flash on 2–3.
+Logs report zero nonfinite FP16 outputs, which checks overflow rather than answer quality. Prompt-skip diagnostics do not by themselves identify the excluded aggressive mode. No local quality-equivalence evaluation was supplied. Weights remain UD-Q8_K_XL. The [selected deployment](lab-notebook/2026-11-10-maya-dual-model-production.md) placed this service on GPUs 0–1 alongside GLM-Flash on 2–3.
 
-## Earlier measurements
+## Earlier measurements on Galactus
 
 ### November 5: Maya v1.1.54 prefill sweep
 
@@ -22,11 +30,11 @@ On the four-V620 configuration identified as UD-Q8_K_XL, the default measured **
 
 ### November 5: proposed style and refusal experiments
 
-We defined a [Heretic evaluation project](lab-notebook/2026-11-05-deepseek-style-and-heretic-plan.md) comparing the original, style-only, refusal-only, and combined models. The objective is to remove unwanted rhetorical prose while preserving technical depth and testing reasoning and factual accuracy directly. Unnecessary-refusal reduction is optional. No model was modified or benchmarked; compatibility with the exact checkpoint, ROCm workflow, and Maya export remains to be established.
+I defined a [Heretic evaluation project](lab-notebook/2026-11-05-deepseek-style-and-heretic-plan.md) comparing the original, style-only, refusal-only, and combined models. The objective is to remove unwanted rhetorical prose while preserving technical depth and testing reasoning and factual accuracy directly. Unnecessary-refusal reduction is optional. No model was modified or benchmarked; compatibility with the exact checkpoint, ROCm workflow, and Maya export remains to be established.
 
 ### October 29: production v1.1.36 at 488.6 tokens/s prefill
 
-The confirmed production configuration, `maya-ds4-production-no-stream-prio.json`, completed a 65,568-token prompt with zero cache hits at **488.6 tokens/s prefill** and **24.4 tokens/s decode**. It uses four V620s, ROCm 7.2, TP2, a 32,768-token chunk, an 800 MiB ring, `DS4_STREAM_PRIO=0`, and port 8081 with DeepSeek-V4.1-Flash-1017 UD-Q8_K_XL. Disabling stream priority was a historical workaround; it was no longer in use by October 30. The prefill rate is about 1.8% above the prior ~480 baseline; one request does not establish a meaningful release improvement. The [dated record](lab-notebook/2026-10-29-maya-production-64k.md) preserves the pasted output, request provenance, working configuration, and historical comparison limits. This documents the existing run without repeating tests or changing production.
+The confirmed production configuration, `maya-ds4-production-no-stream-prio.json`, completed a 65,568-token prompt with zero cache hits at **488.6 tokens/s prefill** and **24.4 tokens/s decode**. It uses four V620s, ROCm 7.2, TP2, a 32,768-token chunk, an 800 MiB ring, `DS4_STREAM_PRIO=0`, and port 8081 with DeepSeek-V4.1-Flash-1017 UD-Q8_K_XL. Disabling stream priority was a historical workaround; it was no longer in use by October 30. The prefill rate is about 1.8% above the prior ~480 baseline; one request does not establish a meaningful release improvement. The [dated record](lab-notebook/2026-10-29-maya-production-64k.md) preserves the pasted output, request provenance, working configuration, and historical comparison limits.
 
 ### October 24: dashboard from ongoing use
 
@@ -48,20 +56,20 @@ The [calibration and memory record](lab-notebook/2026-10-23-deepseek41-cache-and
 
 The newer UD-Q8_K_XL `llamda-bench` capture reports **132.66 ± 0.30 pp8192** and **9.51 ± 0.07 tg1024 tokens/s** with a requested 32 GiB expert cache, 32 threads, layer splitting, and CPU placement for Engram embeddings and routed experts. The source revision is not printed. The accompanying conversation summary reports generation at 10.20 tokens/s without the cache and 11.54 at 64 GiB, plus an OOM at 80 GiB; those entries lack their original command/output captures.
 
-The [cache and Maya comparison record](lab-notebook/2026-10-23-deepseek41-cache-and-maya.md) includes the exact available command, captured Maya benchmark and DSpark calibration (+38% sustained generation), evidence limits. These measurements use a different export and workload from the earlier tests below.
+The [cache and Maya comparison record](lab-notebook/2026-10-23-deepseek41-cache-and-maya.md) includes the exact available command, captured Maya benchmark and DSpark calibration (+38% sustained generation) and the limits of the surviving evidence. These measurements use a different export and workload from the earlier tests below.
 
 ### Earlier Q4_K_M and DSpark tests
 
-We tested the eleven-shard Q4_K_M export from `vcruz305/DeepSeek-V4.1-Flash-GGUF` with the DSpark export from `JigSawPT/DeepSeek-V4.1-Flash-DSpark-GGUF`. Our V620 build combined the V620 patches, older DeepSeek implementation, GLM-5.3 MTP support, and our round-robin prefill patch. It reports `b0-unknown`; the captures do not establish the exact commit or run dates.
+I tested the eleven-shard Q4_K_M export from `vcruz305/DeepSeek-V4.1-Flash-GGUF` with the DSpark export from `JigSawPT/DeepSeek-V4.1-Flash-DSpark-GGUF`. My V620 build combined the V620 patches, older DeepSeek implementation, GLM-5.3 MTP support, and my round-robin prefill patch. It reports `b0-unknown`; the captures do not establish the exact commit or run dates.
 
 | Configuration | Generation t/s | Outcome |
 | --- | ---: | --- |
 | Target only | 11.2 | Completed the 256-token generation test |
 | DSpark, n-max 2, draft GPU offload | — | Failed to allocate 2464.20 MiB on ROCm0 while loading the draft |
 
-We used 32 threads, context 8192, flash attention, `--load-mode none`, and greedy decoding for the ZFS explanation prompt. The target-only command did not explicitly specify CPU-MoE placement or tensor splitting. The output contained unfinished reasoning at the token limit; we did not score answer quality.
+I used 32 threads, context 8192, flash attention, `--load-mode none`, and greedy decoding for the ZFS explanation prompt. The target-only command did not explicitly specify CPU-MoE placement or tensor splitting. The output contained unfinished reasoning at the token limit; I did not score answer quality.
 
-The log ends with commands for a four-way comparison of DSpark off/on and automatic/forced-RAM placement, but it contains no output from those commands. We therefore have no successful V4.1 DSpark timing in this capture and no round-robin-off comparison.
+The log ends with commands for a four-way comparison of DSpark off/on and automatic/forced-RAM placement, but it contains no output from those commands. I therefore have no successful V4.1 DSpark timing in this capture and no round-robin-off comparison.
 
 These results precede the replacement with Unsloth's V4.1-Flash-1017 implementation. They also differ from the earlier [DeepSeek-V4-Flash-0731 results](deepseek-v4-flash.md); those successful DSpark runs cannot substitute for a V4.1 measurement.
 

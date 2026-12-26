@@ -1,24 +1,24 @@
 # Unsuccessful approaches and unresolved tests
 
-We tested these approaches on Galactus for the hybrid CPU-MoE workload (routed experts in system RAM, dense path on GPUs). Some produced no improvement or regressed; others failed to run or did not apply to the supported code path. We have kept those outcomes distinct. For platform context, see [../hardware/galactus/README.md](../hardware/galactus/README.md); for how we tested each item, see [../results/methodology.md](../results/methodology.md) and the [lab notebook](../results/lab-notebook/).
+On [Galactus](../hardware/galactus/README.md) I usually kept the routed experts in RAM and the dense computation on the GPUs. Some changes made this workload slower. Others prevented the engine from loading the model or failed to activate. I could measure the effect on throughput only in the first case and in tests that completed with little change. The [measurement guide](../results/methodology.md) and [lab notebook](../results/lab-notebook/README.md) describe the controls.
 
 ## Earlier Galactus tests
 
 | Hypothesis / attempt | Verdict | Evidence |
 |---|---|---|
 | NUMA imbalance explains slow decode | Refuted | Single node (NPS1); `numactl --hardware` |
-| Container overhead | Refuted | In-container STREAM = host within 1%; cgroups unlimited |
+| Container limits sustained memory bandwidth | No measurable effect | In-container STREAM = host within 1%; cgroups unlimited |
 | Threadpool wake latency (`--poll`) | Refuted | poll 0 vs 100 identical across the sweep |
-| Strict CPU affinity / CCD placement helps llama.cpp | Refuted | ~9% at t=32; −40% at t=16 strict; STREAM's 2× does not transfer |
+| Strict CPU affinity improves throughput | Depended on thread count | ~9% at t=32; −40% at t=16 strict; STREAM's 2× does not transfer |
 | CPU_REPACK (Q4_K 8×8) speeds decode | Refuted | Engaged on 62% of expert bytes; no measurable change |
 | Transparent hugepages help | Refuted | No change on GLM-5.2 or Qwen; mmap weights are file pages, not anon |
-| `-sm row` as a decode lever | Impossible | gfx1030 VMM: no — "device does not support split buffers" |
+| `-sm row` for decode | Unsupported on this build | gfx1030 VMM: no — "device does not support split buffers" |
 | Pipeline parallelism (`n_copies` > 1) | Allocation failure | Compute-buffer OOM at n_copies 2 and 4 |
 | ZenDNN helps | Refuted for these models | Experts are Q4_K/Q5_K on CPU; implicated in v2 crashes; removed |
 | HIP managed memory | Regression | 7.2 t/s prefill |
 | SMT oversubscription (t=128) | Refuted (harmful) | Decode collapses on every model tested |
 
-These results apply to this workload on one class of machine. NUMA imbalance is real on multi-socket boards, transparent huge pages help anonymous-page workloads, and ZenDNN helps Q8_0-on-CPU paths. None of that contradicts the table. The table records what happened here and gives us a basis for choosing tests on another system. See [findings and limits](general-principles.md) for the scope of the evidence.
+The failures below describe the workload and builds I tested. For example, a machine with several NUMA nodes or a workload backed by anonymous pages would change the assumptions behind the NUMA and huge page tests. I use these results to choose which experiments to repeat on another machine. The [findings](general-principles.md) give the corresponding improvements.
 
 ## Later engine and allocation tests
 
@@ -36,8 +36,10 @@ A failed run, an inactive option, and a measured slowdown are different outcomes
 | GLM-Flash speculative cancellation | Lower observed generation than the retained 1 GiB reserve run | [November reserve/cancellation tests](../results/lab-notebook/2026-11-09-glm-flash-reserve-and-speculation.md); one run per setting |
 | Larger effective GLM-Flash prefill chunks | About 21% slower at 32K and 64K targets | [Chunk comparison](../results/lab-notebook/2026-11-09-glm-flash-prefill-chunks.md); 16K versus 8K effective chunks |
 | DFlash with requested ANE on Magneto | Slower trial; ANE did no recorded MLP/GDN work | [oMLX record](../results/qwen-3.8-27b.md); does not measure a correctly running ANE-plus-DFlash combination |
+| DeepSeek 1214 calibration with TP2 requested | The engine reverted to a layer split because the nine expert blocks would not divide evenly. | [Startup warning](../results/raw-logs/2026-12-local-inference/README.md#deepseek-1214-pack-and-calibration) |
+| Gufo with NemoChonk Nano Q8 | The first attempt lacked both weight shards. After the download the provider rejected the export. | [Q4 loaded successfully](../results/lab-notebook/2026-12-21-gufo-nano.md). The Q8 log did not report a memory allocation failure. |
 
-## Workarounds belong to their dates
+## When a workaround stopped being necessary
 
 Disabling stream priority allowed a recorded Maya v1.1.36 benchmark to complete after the reported priority-on deadlock. By October 30, that workaround was no longer in use. It remains part of the failure investigation, not a current requirement for every configuration. [Regression record](../results/lab-notebook/2026-10-28-maya-prefill-and-regression.md) · [Later production tests](../results/lab-notebook/2026-10-30-maya-v1141-benchmark.md).
 

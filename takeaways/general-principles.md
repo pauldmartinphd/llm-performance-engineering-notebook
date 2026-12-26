@@ -1,18 +1,16 @@
 # Findings
 
-The [experiments](../investigations/README.md) trace how each investigation developed. The dated [lab notebook](../results/lab-notebook/README.md) records the conditions for each measurement.
+[Notebook](../README.md) · [Results by model](../results/README.md) · [Results by machine](../hardware/README.md) · [Lab notebook](../results/lab-notebook/README.md) · [Investigations](../investigations/README.md)
 
 ## 1. Large models can be useful without fitting in GPU memory
 
-Galactus has about 120 GB of usable GPU memory across four V620s, far less than the weight size of several tested models. With system RAM holding the remaining data, Maya's October 23 tests nevertheless reached **31.6 generated tokens/s for GLM-5.3-Flash** and **29.3 for DeepSeek-V4.1-Flash** in separate runs.
-
-The workloads differed between models. Both ran individually.
+The four V620s on Galactus have about 120 GiB of usable memory between them. The DeepSeek 1017 weights alone occupy 473.46 GiB. With most of the experts in system RAM, I measured **29.3 generated tokens/s for DeepSeek-V4.1-Flash** and **31.6 for GLM-5.3-Flash** on October 23. I ran the two models separately with different workloads.
 
 [Experiment and controls](../results/lab-notebook/2026-10-23-maya-glm53-speculation.md) · [Why the work moved to Maya](../investigations/04-from-the-fork-to-maya.md)
 
 ## 2. GLM-5.2 read the prompt faster with a larger microbatch
 
-In the July GLM-5.2 ladder, GPU operation offload processed an 8192-token prompt at **25.90 tokens/s with microbatch 512** and **104.97 with microbatch 8192**. At the smaller batch, offload was slower than the CPU-expert control. At the larger batch, it was about three times as fast as that control.
+In July I increased the microbatch from 512 to 8,192 tokens while keeping the prompt length fixed at 8,192. With GPU operation offload, GLM-5.2 processed the prompt at **25.90 tokens/s with the smaller microbatch** and **104.97 with the larger one**. At the smaller batch, offload was slower than the CPU-expert control. At the larger batch, it was about three times as fast as that control.
 
 Larger batches let the engine reuse transferred weights. The early tests had used a smaller microbatch than the one requested.
 
@@ -20,13 +18,13 @@ Larger batches let the engine reuse transferred weights. The early tests had use
 
 ## 3. Removing a wait helped where distribution alone did not
 
-The July scheduler experiment improved GLM-5.2 prefill from **104.97 to 119.36 tokens/s**, a **13.7% gain**, by combining distributed offload with removal of a routing-index readback wait. Distributing the work alone reached 105.71, with little practical gain.
+When I distributed the work across the GPUs in July, GLM-5.2 prefill went from 104.97 to 105.71 tokens/s. The scheduler still waited for the routing indices to come back from the GPU. When I also removed that wait, prefill rose to **119.36 tokens/s**, a **13.7% gain** over the original rate.
 
 Token generation held at 5.51 tokens/s in the matched comparison.
 
 [Patch experiment](../results/lab-notebook/2026-07-21-prefill-patch.md) · [Exact edits](../patches/prefill/README.md)
 
-## 4. Speculative decoding gave useful generation gains
+## 4. How much did speculative decoding help?
 
 Maya's GLM-Flash comparison measured **19.9 tokens/s without speculation and 31.6 with it**, a **58.8% gain**. DeepSeek's separate DSpark calibration measured **21.2 and 29.3**, a **38% gain**.
 
@@ -34,22 +32,26 @@ The draft model costs time per step. In the draft-length tests, a higher accepta
 
 [Speculation chapter](../investigations/03-making-speculation-useful.md) · [October A/B and calibration](../results/lab-notebook/2026-10-23-maya-glm53-speculation.md)
 
-## 5. DeepSeek long-prefill tuning reduced a real waiting cost
+## 5. I saved about 14 seconds on a 64K prompt
 
-The October 28 sweep selected **32K chunks and an 800 MiB transfer ring**. At a 64K prompt target, it reached about **480 tokens/s**, compared with **434** for the opening baseline. The roughly 11% improvement corresponds to about 14 seconds less prefill time for that input length, using the rounded rates.
+On October 28 I changed the size of the chunks DeepSeek processed at a time and the amount of memory available for transfers. With **32K chunks and an 800 MiB transfer ring**, prefill rose from about **434 to 480 tokens/s**. At those rates, processing 65,536 tokens would take 151 and 137 seconds, respectively.
 
 Repeating the original settings at the end reproduced the opening baseline. Later production runs with fresh requests stayed near the selected rate.
 
 [Full sweep](../results/lab-notebook/2026-10-28-maya-prefill-and-regression.md) · [Long-prompt chapter](../investigations/05-tuning-long-prompts.md)
 
-## Later operating choices with more limited evidence
+## 6. Prompt processing varied more than generation in the December DeepSeek test
+
+With DeepSeek 1214 the [six-case benchmark](../results/lab-notebook/2026-12-16-deepseek-1214.md) began and ended at **169 tokens/s** for an 8K prompt. In the case labeled `tp2` I measured **353 tokens/s**. The corresponding decode medians were 27.2, 24.8 and 31.3 tokens/s. The three ranges for decode overlapped. I would repeat the test with an engine log for each start to verify the actual division of work.
+
+## November operating choices
 
 | Choice | What the tests showed | What remains unresolved |
 |---|---|---|
-| DeepSeek FP16-output prefill on two V620s | Median 389.55 / 501.95 / 589.70 tokens/s at 8K / 16K / 32K; about 23–30% above the same-version TP2 fallback observations | No interleaved requested-TP2 control; local answer-quality equivalence unmeasured |
-| GLM-Flash reserve reduced from 3072 to 1024 MB per GPU | Built-in mean generation rose from 18.7 to 21.5 tokens/s in successive runs | One run per setting; placement and warm-up may contribute |
-| GLM-Flash INT8 KV | About 11–13% higher average generation than its paired FP16 control; long prefill near 292 tokens/s | Short samples varied; local quality and full-context behavior unmeasured |
-| Two resident Maya services | Reported operating setup uses two V620s for each model; individual-model tests support the allocation | No controlled overlapping-request benchmark of the final pair |
+| DeepSeek FP16-output prefill on two V620s | Median rates of 389.55, 501.95 and 589.70 tokens/s at 8K, 16K and 32K were about 23–30% above the TP2 fallback on the same version. | I did not alternate the runs with a requested TP2 control or compare answer quality. |
+| GLM-Flash reserve reduced from 3072 to 1024 MB per GPU | Mean generation rose from 18.7 to 21.5 tokens/s in successive runs. | With one run per setting, I cannot separate the effect of the reserve from placement and warm-up. |
+| GLM-Flash INT8 KV | Average generation was about 11–13% faster than with FP16 KV. Long prefill remained near 292 tokens/s. | Short samples varied. I did not measure answer quality or fill the context window. |
+| Two resident Maya services | In November I assigned two V620s to each model. I timed the models separately. | No controlled overlapping-request benchmark of the final pair |
 
 The [two-model chapter](../investigations/06-sharing-galactus.md) connects these choices to the experiments. The [other-machines chapter](../investigations/07-other-local-machines.md) records the separate M2 Max and Ryzen AI Max+ results.
 
@@ -57,6 +59,10 @@ The [two-model chapter](../investigations/06-sharing-galactus.md) connects these
 
 The August upgrade doubled Galactus's RAM capacity while measured bandwidth remained near 150 GB/s. That expanded the set of models that could stay in memory without doubling the rate at which the CPU could read their weights. [Memory remeasurement](../results/lab-notebook/2026-08-15-stream-rebaseline-2tb.md).
 
-Across the investigations, requested settings and actual execution often differed. Examples include clamped microbatches, TP4 requests that ran as TP2, GLM chunks reduced to fit workspace, and an ANE toggle that did not produce ANE work. These observations make runtime verification part of the result, rather than a setup detail to assume.
+Several times I thought I had tested a setting until I read the log. The engine reduced the microbatch in July, used TP2 when I requested TP4 and reduced the GLM chunk size to fit the available workspace. On the Mac I enabled the Apple Neural Engine (ANE) and found it had done no work. I now record the effective setting alongside the one I requested.
 
 The [measurement guide](../results/methodology.md) explains the checks. The [earlier detailed method lessons](measurement-lessons.md) retain the original benchmark pitfalls and cost models. [Unsuccessful approaches](refuted-hypotheses.md) remain a separate reference.
+
+## From token rates to completed tasks
+
+The [Qwen4 batch test](../results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) illustrates the cost of optimizing a single rate. Increasing the batch from one to eight raised reported generation throughput from 73.0 to 90.8 tokens/s, while the average wait for the first token increased from 1.36 to 16.10 seconds. In the [research agent investigation](../investigations/08-research-agents.md) I describe how I would measure that tradeoff when a background task shares a model with an interactive user.

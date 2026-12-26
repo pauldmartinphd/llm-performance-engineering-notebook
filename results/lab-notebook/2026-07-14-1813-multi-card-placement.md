@@ -1,24 +1,13 @@
-# July 14, 2026 (evening) — Multi-card placement experiments and the split histogram
+# July 14, 2026 · How the scheduler divided the work
 
-[All lab records](README.md) · [Related experiment: 2](../../investigations/02-following-the-prefill-bottleneck.md)
+[Lab notebook](README.md) · [Investigation 2](../../investigations/02-following-the-prefill-bottleneck.md)
 
-## Purpose and reasoning
+The scheduler assigned 731 of 1,186 splits to ROCm0. If the concentration of work on that card accounted for the delay, redistributing it should have improved throughput. I was able to change the distribution, but the [subsequent timing](2026-07-21-prefill-patch.md) changed only from 104.97 to 105.71 tokens/s. The split counts identified where the work went. I still needed to determine what the other cards were waiting for.
 
-We test whether the expert-offload work is concentrated on one GPU and whether distributing it changes throughput. A more even split is an intermediate observation; the useful outcome is a faster completed prompt.
+## Session record
 
-## Experimental design
-
-We inspected scheduler traces and effective allocations, then tried the recorded tensor/device placements and distribution change. We retained loading and context-allocation failures separately. We compared split counts with measured throughput; the trace capture times are file-write times, not independently logged run starts.
-
-## Results
-
-The original trace placed 731 of 1186 splits on ROCm0. Distribution spread the work more evenly, but distribution alone later measured 105.71 versus 104.97 tokens/s, with little practical gain. Some manual placements did not reach inference.
-
-## Conclusions
-
-The placement problem was real, but balancing the trace did not remove the main delay. The next test had to examine the routing-index synchronization as well. The incorporated split-count table is evidence for this placement experiment, not a separate test.
-
-## Detailed record
+<details>
+<summary>Read the July session, including the original discussion, commands and intermediate interpretations</summary>
 
 ### 18:13 — newtest.txt named; first read of an incomplete log
 
@@ -845,6 +834,8 @@ hipcc /tmp/h2d4.hip -o /tmp/h2d4 && /tmp/h2d4
 - The h2d4 four-stream pinned host→device probe is queued to decide the next step (~80+ / ~40 / ~22 GB/s thresholds). Current numbers: prefill 104.97 t/s, decode 6.01 t/s.
 
 ---
+
+</details>
 
 ## Scheduler split counts
 

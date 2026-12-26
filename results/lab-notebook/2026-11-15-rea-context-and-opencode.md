@@ -1,8 +1,6 @@
 # REA context overflow and the proposed OpenCode workflow
 
-[All lab records](README.md) · [Related experiment: 7](../../investigations/07-other-local-machines.md)
-
-**Record type:** Reported context failure, architectural investigation, and proposed configuration; no completed comparative run.
+[Lab notebook](README.md) · [Investigation 7](../../investigations/07-other-local-machines.md)
 
 **Discussion:** November 15–16, 2026. [Evidence ledger](../raw-logs/2026-11-16-rea-class/README.md).
 
@@ -62,4 +60,4 @@ The November 16 follow-up clarified where to register REA for OpenCode Desktop. 
 
 Registration, process connectivity, tool discovery, a real tool call, and useful analysis are separate checkpoints. A model identifying its own backend is not sufficient evidence of which endpoint supplied the answer; the selected provider and LM Studio request activity need to agree. Likewise, a listed MCP server does not prove that the native decompiler runs.
 
-The useful follow-up is a bounded analysis with the exact model and loaded context recorded, actual schema/request sizes, successful tool outputs, and any compaction event preserved. That would test whether OpenCode improves this workflow. No such comparison was performed while adding these notes.
+To determine whether OpenCode reduced the problem I would repeat the same small analysis and record the model, the loaded context limit, the tokens used by the tool definitions, the results of each call and any compaction. I have no such comparison.

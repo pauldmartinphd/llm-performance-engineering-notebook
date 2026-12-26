@@ -1,8 +1,19 @@
-# Dated source notes and deployment proposals
+# Reference notes and proposals
 
-These notes were retained from my article folder on September 30, 2026. They add early build details, model-selection context, and design proposals to the measured notebook. The copies preserve the supplied bytes; the [manifest](source-manifest.json) records their original filenames and SHA-256 values. Several sources had already been edited on September 30, so their original subject dates do not imply untouched exports from those dates.
+[Notebook](../../README.md) · [Lab notebook](../lab-notebook/README.md) · [Results by model](../README.md)
 
-The notes are authored records, not raw machine output. A local observation, a vendor specification, an external benchmark, and a proposed role remain different kinds of evidence even when they appear in the same document. Historical commands and open items describe the source's state; they are not instructions to execute now.
+I use these notes to keep track of why I considered a model or an experiment. The [lab notebook](../lab-notebook/README.md) records what I actually tried.
+
+## Model selection and research agents
+
+- [Which models are worth running locally?](2026-12-model-selection.md) combines the November 26 shortlist with the December survey, the proposed DeepSeek 1214 and NemoChonk Flash pairing, and the Kimi engine discussion.
+- [Cost per accepted task](lower-cost-agents.md) examines the referral, batching and adapter studies that suggested the [research comparison](../../investigations/08-research-agents.md).
+
+These two notes summarize the supplied material. The December 25 export dates identify the copies of the conversations, which began on different dates.
+
+## September 30 archive
+
+I saved the following five files from my article folder on September 30, 2026. The [manifest](source-manifest.json) records their original filenames and SHA-256 values. I kept the files as received, including earlier edits. Their subject dates and the dates of the surviving copies therefore differ.
 
 | Source | Date and status | Use in this notebook |
 |---|---|---|
@@ -18,7 +29,7 @@ The practical-stack note proposes a compact default, an efficient agent, a serio
 
 The Max+ 395 observation is more concrete. The note records roughly 3 tokens/s for Qwen27 through Jan's selected HIP path and a much faster Vulkan path, without a numerical Vulkan rate or a complete matched recipe. Jan was installed as a Flatpak. This makes the runtime/backend path a reasonable suspect, but it does not identify sandbox permissions as the cause. It remains an observation for that machine, separate from the oMLX measurements on Magneto.
 
-The architectural notes distinguish total storage from active work. Quantization width, additional lookup tables, MTP weights, cache state, and runtime buffers all affect residency; nominal active parameter count cannot account for them. Their vendor links provide specifications to consult for a selected revision. This import does not newly validate every release claim or endorse the historical rankings as current.
+The architectural notes distinguish total storage from active work. Quantization width, additional lookup tables, MTP weights, cache state, and runtime buffers all affect residency; nominal active parameter count cannot account for them. Their vendor links provide specifications to consult for a selected revision. The rankings describe the candidates I considered at the time.
 
 The two-node proposal similarly separates residency from execution capacity. Keeping several models loaded may avoid a reload, but those models still share memory bandwidth and accelerator resources when they run. Its system-RAM ledger is:
 
@@ -31,12 +42,10 @@ Each GPU needs a separate ledger for its weights, caches, and buffers. A GPU cop
 
 Model agreement also does not supply independent confirmation. A primary source, checked calculation, or reproduced result can support a claim that several models happen to repeat incorrectly. The proposed workflow remains useful as a division of responsibilities, provided evidence collection and review retain that distinction.
 
-## How these notes relate to the results
+## Comparing the proposals with subsequent results
 
-The [August common baseline](../lab-notebook/2026-08-15-to-16-common-baseline-2tb.md) remains the latest normalized Galactus model comparison. [the Magneto measurements](../lab-notebook/undated-magneto-omlx-qwen38.md) remains the latest measurement entry, with the final Magneto settings recorded in its model summary. None of the imported surveys supplies a later common baseline, a measured multi-model residency configuration, or a controlled replacement test.
-
-The build record supports reproducing an earlier configuration. The surveys support understanding why a candidate was considered. The architecture proposal supports examining a design before implementation. Retaining all three kinds of material makes the notebook more complete without turning a shortlist or plan into a measured result.
+The [August comparison](../lab-notebook/2026-08-15-to-16-common-baseline-2tb.md) used five models on one Galactus build. The [Magneto measurements](../lab-notebook/undated-magneto-omlx-qwen38.md) used oMLX on a different machine. In [November](../lab-notebook/2026-11-10-maya-dual-model-production.md) I did leave two services loaded on Galactus, but the individual model timings do not establish how quickly they could respond to simultaneous requests.
 
 ## Historical notebook background
 
-The [July background and source ledger](2026-07-notebook-background.md) preserve the original notebook introduction, hardware/model detail, and compilation history. The current [reading guide](../lab-notebook/overview.md) explains how to navigate the full March–November record.
+The [July background and source ledger](2026-07-notebook-background.md) preserve the original notebook introduction, hardware/model detail, and compilation history. The current [reading guide](../lab-notebook/overview.md) explains how to navigate the lab notebook.

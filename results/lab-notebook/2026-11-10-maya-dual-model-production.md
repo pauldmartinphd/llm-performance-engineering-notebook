@@ -1,12 +1,10 @@
-# Galactus: GLM-Flash INT8 KV and DeepSeek on separate GPU pairs
+# Running DeepSeek 1017 and GLM-Flash on separate GPU pairs
 
-[All lab records](README.md) · [Related experiment: 6](../../investigations/06-sharing-galactus.md)
+[Lab notebook](README.md) · [Investigation 6](../../investigations/06-sharing-galactus.md)
 
-**Record type:** Reported deployment state; measurements are linked to their experiments.
+**November 10, 2026.** I left DeepSeek 1017 and GLM-Flash loaded on separate pairs of V620s. I had measured each model using its own pair of cards. I did not time requests to both services at once or capture the state of both processes at the same instant.
 
-**Deployment status reported November 10, 2026.**
-
-The testing led us to host **GLM-5.3-Flash UD-Q4_K_XL with INT8 KV on GPUs 2 and 3**, alongside **DeepSeek-V4.1-Flash-1017 UD-Q8_K_XL on GPUs 0 and 1**, using separate Project Maya services on Galactus. This operating state is confirmed by our November 10 notebook-update request. The supplied files establish each pair's configuration and individual performance; they do not contain a synchronized two-process readback or an overlapping-request benchmark.
+I later tested [DeepSeek 1214 on all four cards](2026-12-16-deepseek-1214.md). The [planned pairing with Mistral 5 Flash](../../investigations/06-sharing-galactus.md#the-next-pair) is a separate configuration. The table below describes November.
 
 ## Selected layout
 
@@ -51,8 +49,6 @@ The [later service record](2026-11-11-openwebui-services-and-access.md) supplies
 
 ## What remains unmeasured
 
-Hosting both services does not establish throughput while both generate at once. Our November 9 instruction prioritized switching between resident models; shared CPU and DDR4 contention under overlapping requests remains unmeasured. Neither model was tested at its configured 1M ceiling in these experiments. Local numerical-quality checks for INT8 KV and FP16-output prefill are absent. The DeepSeek prompt-skip log message alone does not identify the excluded aggressive mode; the [layout entry](2026-11-09-deepseek-tp2-and-tp4.md#prompt-skip-diagnostics) explains that separate issue. We retain the operating choice and those measurement limits together.
+Hosting both services does not establish throughput while both generate at once. My November 9 instruction prioritized switching between resident models; shared CPU and DDR4 contention under overlapping requests remains unmeasured. Neither model was tested at its configured 1M ceiling in these experiments. Local numerical-quality checks for INT8 KV and FP16-output prefill are absent. The DeepSeek prompt-skip log message alone does not identify the excluded aggressive mode; the [layout entry](2026-11-09-deepseek-tp2-and-tp4.md#prompt-skip-diagnostics) explains that separate issue. I retain the operating choice and those measurement limits together.
 
-## Sources and recording dates
-
-**Sources:** the supplied November 10 Maya archive and conversation exports; [source ledger and retained evidence](../raw-logs/2026-11-10-maya-collection/README.md). Historical commands describe the experiments; this documentation update ran no inference tests.
+[November 10 Maya archive and conversation excerpts](../raw-logs/2026-11-10-maya-collection/README.md).

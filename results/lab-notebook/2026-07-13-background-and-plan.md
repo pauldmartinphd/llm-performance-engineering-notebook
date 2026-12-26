@@ -1,9 +1,13 @@
-# July 13, 2026 (evening) — Background and plan
+# July 13, 2026 · Which weights should stay in RAM?
 
-[All lab records](README.md) · [Related experiment: 2](../../investigations/02-following-the-prefill-bottleneck.md)
+[Lab notebook](README.md) · [Investigation 2](../../investigations/02-following-the-prefill-bottleneck.md)
 
-**Record type:** Background and experimental plan; no local tests in this entry.
+I wanted to find out whether moving just the expert tensors to system RAM would allow me to keep the rest of GLM-5.2 on the GPUs. The initial estimates came from another user's experiment and the sizes of the tensors in the model. I made the [first local measurements](2026-07-14-0700-baselines-and-memory-bandwidth.md) the following morning.
 
+## Session record
+
+<details>
+<summary>Read the July session, including the original discussion, commands and intermediate interpretations</summary>
 
 *Conversation "Applying concepts to Galactus with GLM5.2", opened 7/13/2026 22:43. This session covers background, architecture, sizing, and the initial plan. We had not run any commands on Galactus yet. The figures come from the pasted source material or from estimates, labeled below.*
 
@@ -253,3 +257,5 @@ Re-sweep threads as well. The 64-thread optimum came from Qwen3.5-397B-A17B; GLM
 - Predicted uplift from filling VRAM: ~1.2–1.3× on tg over the `--cpu-moe` baseline — not the post's 200%.
 - Theoretical CPU-side estimates (later revised): pp ~57 t/s at batch 2048; tg ceiling ~14.7 t/s at an assumed ~160 GB/s.
 - No commands executed on Galactus yet; prior reference point is DeepSeek-V4-Flash at 7.16 t/s with `--cpu-moe`.
+
+</details>

@@ -1,27 +1,46 @@
-# Results by model and machine
+# Results by model
 
-This page helps locate a result. The [lab notebook](lab-notebook/README.md) keeps the full experiments; the [Experiments](../investigations/README.md) explain why the tests were run. The [Findings](../takeaways/general-principles.md) give the short conclusions.
+[Notebook](../README.md) · [Results by machine](../hardware/README.md) · [Lab notebook](lab-notebook/README.md) · [Measurement guide](methodology.md)
 
-## Models in the November 10 Galactus setup
+I group the results by checkpoint because a change in the model files, the inference engine or the placement of the experts can change the result considerably. The links in each row lead to the settings and individual measurements. All rates are in tokens/s.
 
-Both models use Project Maya, with a separate pair of V620s for each. Their tests measured individual-model performance. The rates below come from different request types and are not a controlled model ranking.
+## DeepSeek
 
-| Model | Selected layout | Useful measurements | Full account |
-|---|---|---|---|
-| [DeepSeek-V4.1-Flash-1017](deepseek-v4.1-flash.md) | GPUs 0–1; UD-Q8_K_XL; DSpark; FP16-output prefill | Two-GPU built-in generation mean 29.0 tokens/s; later optimized prefill medians 389.55 / 501.95 / 589.70 at 8K / 16K / 32K targets | [Two-GPU test](lab-notebook/2026-11-09-deepseek-tp2-and-tp4.md), [prefill test](lab-notebook/2026-11-09-deepseek-fp16-prefill.md) |
-| [GLM-5.3-Flash](glm-5.3-flash.md) | GPUs 2–3; UD-Q4_K_XL; MTP; INT8 streaming KV | FP16-KV reserve test reached 21.5 tokens/s built-in mean generation; separate INT8 test showed higher mean generation and about 292 tokens/s long prefill | [Reserve test](lab-notebook/2026-11-09-glm-flash-reserve-and-speculation.md), [KV test](lab-notebook/2026-11-09-glm-flash-kv-cache.md) |
+| Model | Machine and test | Result |
+|---|---|---|
+| [V4.1-Flash-1214](lab-notebook/2026-12-16-deepseek-1214.md) | Galactus, four V620s, Maya v1.2.19, `UD-Q8_K_XL` | With DSpark the `tp2` case reached 31.3 median decode and 353 at 8K prefill. Both baselines read 8K at 169. |
+| [V4.1-Flash-1017](deepseek-v4.1-flash.md) | Galactus, GPUs 0–1, DSpark, `UD-Q8_K_XL` | [Short benchmark](lab-notebook/2026-11-09-deepseek-tp2-and-tp4.md) averaged 29.0 decode. [FP16-output prefill](lab-notebook/2026-11-09-deepseek-fp16-prefill.md) reached medians of 389.55, 501.95 and 589.70 at 8K, 16K and 32K. |
+| [V4-Flash-0731](deepseek-v4-flash.md) | Galactus, llama.cpp | August baseline and [DSpark draft-length tests](lab-notebook/2026-08-07-deepseek-v4-dspark-acceptance.md) |
 
-The [deployment record](lab-notebook/2026-11-10-maya-dual-model-production.md) gives the reported operating state and retained settings. A configured one-million-token ceiling is not a measured million-token result. The FP16-output and INT8-KV tests also lack a local answer-quality comparison.
+The [November deployment](lab-notebook/2026-11-10-maya-dual-model-production.md) reserved two cards per model and requested a 1,048,576-token context for each. I did not run a million-token prompt. The [V4.1 history](deepseek-v4.1-flash.md) also includes the earlier Q4 draft allocation failure, cache tests and four-card measurements. The December calibration and November short benchmark used different workloads. They cannot isolate the effect of changing from 1017 to 1214.
 
-## Full GLM-5.3 on four V620s
+## GLM
 
-The [November placement test](lab-notebook/2026-11-09-full-glm53-placement.md) completed at 6.7 tokens/s mean generation and 47 tokens/s at 8K prefill. In December, we retested the full UD-Q4_K_XL pack on Maya v1.1.93. On that build, fitting the layer split, prefill pipeline, CPU pool and expert placement to Galactus raised median decode from **7.2 to 8.9 tokens/s** and 8K prefill from **44 to 96 tokens/s**. The selected fit completed a fresh 131,072-token prompt at **85.90 tokens/s**. Its configured capacity was 1,048,576 tokens. [December retest and settings](lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md)
+| Model | Machine and test | Result |
+|---|---|---|
+| [GLM-5.3](lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md) | Galactus, four V620s, Maya v1.1.93, `UD-Q4_K_XL` | Median decode increased from 7.2 to 8.9 and 8K prefill from 44 to 96. A fresh 131,072-token prompt ran at 85.90. |
+| [GLM-5.3-Flash](glm-5.3-flash.md) | Galactus, GPUs 2–3, MTP, `UD-Q4_K_XL` | [FP16 KV](lab-notebook/2026-11-09-glm-flash-reserve-and-speculation.md) averaged 21.5 short decode. The [INT8 KV tests](lab-notebook/2026-11-09-glm-flash-kv-cache.md) averaged about 292 prefill at 32K and 64K. |
+| [GLM-5.2](glm-5.2.md) | Galactus, llama.cpp | [July scheduler change](lab-notebook/2026-07-21-prefill-patch.md) raised 8K prefill from 104.97 to 119.36. |
 
-## Earlier Galactus common baseline
+In the [November full GLM test](lab-notebook/2026-11-09-full-glm53-placement.md), I measured 6.7 mean decode and 47 at 8K prefill. The December comparison above uses a new baseline on the same build as the tuned run.
 
-These five models were measured on August 15–16 with stock llama.cpp build `3653e6d6d`, 2 TB RAM, CPU-resident routed experts, an 8192-token prompt, 128 generated tokens, and two requested repetitions. GLM used 32 CPU threads; the others used 64. This is a historical common benchmark, not the current Maya setup.
+## Qwen and Mistral
 
-| Model | Prefill, tokens/s | Generation, tokens/s | Separate speculative generation |
+| Model | Machine and test | Result |
+|---|---|---|
+| [Qwen4-35B-A3B](lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) | MacBook, `oQ8e-mtp`, Code (Python), `Auto` | 652.5 prefill and 52.6 decode at 32K. At 64K peak memory reached 40.0 GB. The 8× batch reported 90.8 aggregate decode. |
+| [Qwen3.8-27B](qwen-3.8-27b.md) | Magneto, oMLX | Initial 4K prefill and decode were 156.1 and 16.4. A later screenshot showed 171.0 and 16.9 with incomplete settings. |
+| [Qwen3.8-Flash-Next](qwen-3.8-flash-next.md) | SilverSurfer, Gufo | 318 tokens at 29.85 on battery after a 63-token prompt. |
+| [Qwen 3.5 397B](qwen-3.5-397b.md) | Galactus, llama.cpp | [April placement tests](lab-notebook/2026-04-07-to-17-thread-and-batch-tests.md) and August comparison below. |
+| [Mistral 5 Nano](lab-notebook/2026-12-21-gufo-nano.md) | SilverSurfer, Gufo, NemoChonk Nano | The Q4 export loaded in 14.404 seconds. The Q8 attempt stopped at provider selection. No timed answer. |
+
+The planned [Mistral 5 Flash and DeepSeek 1214 deployment](../investigations/06-sharing-galactus.md#the-next-pair) has no joint measurements. The [Kimi K3 discussion](reference-notes/2026-12-model-selection.md#kimi-as-a-reviewer) also concerns a proposed test. My measured Kimi results cover [K2.5 and K2.6](kimi-k2.5.md).
+
+## August comparison on Galactus
+
+On August 15–16 I ran five models on stock llama.cpp `3653e6d6d` with 2 TB of RAM and CPU-resident routed experts. I requested an 8,192-token prompt, 128 generated tokens and two repetitions. I used 32 CPU threads for GLM and 64 for the other four models.
+
+| Model | Prefill | Decode | Separate speculative decode |
 |---|---:|---:|---|
 | [MiniMax M2.7](minimax-m2.7.md) | 418.83 ± 24.11 | 15.18 ± 0.18 | — |
 | [Qwen 3.5 397B](qwen-3.5-397b.md) | 249.61 ± 19.78 | 9.37 ± 0.16 | MTP did not initialize |
@@ -29,20 +48,7 @@ These five models were measured on August 15–16 with stock llama.cpp build `36
 | [GLM-5.2](glm-5.2.md) | 95.99 ± 3.36 | 5.30 ± 0.00 | 6.6 ± 0.3 with MTP |
 | [Kimi K2.6](kimi-k2.5.md) | 94.23 ± 4.45 | 5.79 ± 0.01 | — |
 
-The baseline spreads are printed llama-bench values. The speculative figures use a different prompt and llama-cli, with two repetitions; their spreads are not confidence intervals. The [common-baseline entry](lab-notebook/2026-08-15-to-16-common-baseline-2tb.md) records all conditions. Each model page also preserves its earlier tests.
+The first two columns of rates reproduce the spreads printed by `llama-bench`. I measured speculative decoding with a different prompt in `llama-cli`. The spreads on those two repetitions are descriptive. See the [individual runs](lab-notebook/2026-08-15-to-16-common-baseline-2tb.md) for the conditions and [unsuccessful approaches](../takeaways/refuted-hypotheses.md) for settings that reduced throughput or prevented loading.
 
-## Other machines
 
-| Machine and model | Retained result | What it supports |
-|---|---|---|
-| [MacBook: Qwen4-35B-A3B-oQ8e-mtp](lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) | Single requests from 1K to 64K. At 32K, 652.5 tokens/s prefill and 52.6 generation. At 64K, 40.0 GB peak memory. | Python benchmark with engine set to `Auto`. The 8× batch reported 90.8 tokens/s generation. |
-| [Magneto: Qwen3.8-27B with oMLX](qwen-3.8-27b.md) | Initial 4K baseline: 156.1 tokens/s prefill, 16.4 generation; later screenshot: 171.0 / 16.9 | Local M2 Max observations; ANE, MTP, thermal state, and recipe differences need to be kept explicit |
-| [SilverSurfer: Qwen3.8-Flash-Next with Gufo](qwen-3.8-flash-next.md) | 318 generated tokens at 29.85 tokens/s on battery, after a 63-token prompt | Direct timing JSON for one successful request; longer Jan rates remain attachment-summary evidence |
-
-The [other-machines chapter](../investigations/07-other-local-machines.md) explains these investigations. Different models and engines prevent a hardware ranking from this table.
-
-## Where to inspect the detail
-
-The [chronological index](lab-notebook/README.md) includes failures, plans, and recovered evidence. [Measurement methods](methodology.md) define the metrics and controls. [Data tables](data/) preserve individual observations, while [raw captures](raw-logs/) and [source notes](reference-notes/README.md) preserve their origin.
-
-For known limitations, see the [unsuccessful approaches](../takeaways/refuted-hypotheses.md). For the experimental fork's outcome, see the [llamda retrospective](lab-notebook/2026-10-29-llamda-experimental-fork-retrospective.md).
+[Investigations](../investigations/README.md) · [Findings](../takeaways/general-principles.md) · [Data tables](data/) · [Raw captures](raw-logs/) · [Reference notes](reference-notes/README.md)

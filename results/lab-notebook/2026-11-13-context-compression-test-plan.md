@@ -1,12 +1,10 @@
-# Qwen context compression: testing whether an agent can resume correctly
+# Can an agent resume an investigation from a Qwen summary?
 
-[All lab records](README.md) · [Related experiment: 7](../../investigations/07-other-local-machines.md)
-
-**Record type:** Proposed experiment; no test transcript, compressed output, or scored result supplied.
+[Lab notebook](README.md) · [Investigation 7](../../investigations/07-other-local-machines.md)
 
 **Discussion:** November 8 and 13, 2026. [Evidence ledger](../raw-logs/2026-11-15-harness-learning/README.md).
 
-I asked whether Qwen3.6-35B could handle context compression, then requested a concrete test case. The useful objective was to test whether another agent could resume the investigation correctly from the summary. A fluent summary can omit an exact command, an overturned conclusion, or a remaining constraint while still looking successful.
+If Qwen3.6-35B omitted a filename, a constraint or the reason I had abandoned an earlier explanation, its summary could read well and still cause the next agent to repeat the same mistake. I would judge the summary by whether another agent could resume the investigation from it.
 
 ## Proposed workload and controls
 
@@ -34,4 +32,4 @@ The broader context-management lesson was to keep active context selective while
 
 The November 8 explanation said that newer Hermes `web_extract` used deterministic extraction/truncation and no longer used an auxiliary LLM. The separate November 12–13 setup conversation reported `auxiliary.web_extract` assigned to local Qwen. Neither export pins the relevant implementation sufficiently to reconcile those claims, and the setup investigation found different CLI and Desktop environments.
 
-These statements should remain separate: a saved auxiliary setting does not prove that the active extraction path calls it. The next verification would identify the running build and trace one page extraction, checking whether any Qwen request occurs. Extraction, summarization, and delegated research are distinct operations even if a particular release connects them. No new trace or compression experiment was run for this notebook entry.
+I would trace one extraction on the running build and look for the corresponding Qwen request. I could then determine whether Qwen had retrieved the text, summarized text retrieved by another tool or handled a separate delegated task. The [December extraction report](2026-12-21-hermes-extraction.md) left this question open.

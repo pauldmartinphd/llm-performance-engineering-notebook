@@ -1,8 +1,6 @@
 # Returning files from the Open WebUI terminal
 
-[All lab records](README.md) · [Related experiment: 6](../../investigations/06-sharing-galactus.md)
-
-**Record type:** Deployment and functional tests; not an inference-speed benchmark.
+[Lab notebook](README.md) · [Investigation 6](../../investigations/06-sharing-galactus.md)
 
 **Work:** November 11, 2026, with file-return troubleshooting and completion reported November 15. **System:** Galactus, Project Maya, Open WebUI, and a separate Debian 13 LXC for Open Terminal. [Evidence and source-turn ledger](../raw-logs/2026-11-11-openwebui-tools/README.md).
 
@@ -72,4 +70,4 @@ CT 104 and Docling's CT 105 received weekly update timers with `OnCalendar=Sun 0
 
 The unattended-upgrade dry run showed allowed Debian and Debian-Security origins on CTs 100, 104, and 105, pending packages on CT 100, and none on the other two. It does not prove that an upgrade subsequently ran, and the allowed origins were broader than the assistant's description of “security only.” I chose to manage **Maya and Open WebUI application updates manually**. No automatic application update for either is established.
 
-The [network and service record](2026-11-11-openwebui-services-and-access.md) retains the firewall failures, corrections, and access tests. Resource contention with simultaneous Maya generation, complete package versions, a final terminal configuration export, and backup coverage remain unmeasured or uncaptured. No commands from this historical conversation were executed while writing these notes.
+The [network and service record](2026-11-11-openwebui-services-and-access.md) retains the firewall failures, corrections, and access tests. Resource contention with simultaneous Maya generation, complete package versions, a final terminal configuration export, and backup coverage remain unmeasured or uncaptured.

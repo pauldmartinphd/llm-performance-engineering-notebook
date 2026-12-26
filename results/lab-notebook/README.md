@@ -1,108 +1,115 @@
-# Lab Notebook
+# Lab notebook
 
-The entries below cover the tests, failed attempts, results, and plans. Each experiment keeps its setup and measurements together. Plans state what has not been tested.
+[Notebook](../../README.md) · [Models](../README.md) · [Machines](../../hardware/README.md) · [Investigations](../../investigations/README.md) · [Findings](../../takeaways/general-principles.md)
 
-Dates refer to the work when known. Undated captures stay labeled as undated; we place them near the related work without inventing a run date. Source files and individual measurements are incorporated into the relevant experiment. Collecting a log does not create another run.
+[December](#december-2026) · [November](#november-2026) · [October](#october-2026) · [August](#august-2026) · [July](#july-2026) · [March–May](#marchmay-2026) · [Undated runs](#undated-runs)
 
-The [Experiments](../../investigations/README.md) connect the tests and decisions. [Findings](../../takeaways/general-principles.md) summarize the results. [Notebook Structure](overview.md) explains the records and evidence.
+I date each entry by the work it describes. Where I know only when I received a report or when a file was saved, I say so in the entry. The [reading guide](overview.md) explains how I use these records. The [September reference notes](../reference-notes/README.md) cover model selection and proposed deployments.
 
 ## March–May 2026
 
-| Date or period | Record | Summary |
+| Date | Entry | Observation or question |
 |---|---|---|
-| Mar 23 | [Galactus build record — March 23, 2026](2026-03-23-galactus-build.md) | Establish a working large-model host, then test whether memory population and expert placement limit its speed. Initial ROCm/LXC setup, DIMM repairs, and placement trials; an earlier configuration. |
-| Apr 7–17 | [Tuning Qwen inference on Galactus](2026-04-07-to-17-thread-and-batch-tests.md) | Find useful CPU thread counts and test how resident experts, batch size, and context change performance. Thread optima differed by workload; expert placement changed the comparison. |
-| May 6 analysis | [Throughput predictions for eight MoE models: speculation and layer offload](2026-05-06-moe-throughput-predictions.md) | Preserves measured inputs and untested predictions; no new run. |
+| Mar 23 | [Building Galactus](2026-03-23-galactus-build.md) | Changing expert placement and replacing mixed DIMMs improved Qwen generation in separate tests. |
+| Apr 7–17 | [CPU threads and batch size](2026-04-07-to-17-thread-and-batch-tests.md) | Generation peaked at 32 threads in the short sweeps. Prefill generally peaked at 96. |
+| May 6 | [Estimating MoE throughput](2026-05-06-moe-throughput-predictions.md) | I used the April measurements to predict the effect of speculation and offload for eight models. |
 
 ## July 2026
 
-| Date or period | Record | Summary |
+| Date | Entry | Observation or question |
 |---|---|---|
-| Jul 13 | [July 13, 2026 (evening) — Background and plan](2026-07-13-background-and-plan.md) | Defined the offload question and initial estimates; external claims stay separate. |
-| Jul 14 | [July 14 morning — Measuring memory bandwidth on Galactus](2026-07-14-0700-baselines-and-memory-bandwidth.md) | Establish a GLM-5.2 baseline and compare it with the memory system's sustained bandwidth. Established a July baseline and measured memory bandwidth near 152 GB/s. |
-| Jul 14 | [July 14, 2026 (mid-day) — v2 crash forensics and the v3 relaunch](2026-07-14-1022-crash-forensics-and-relaunch.md) | Find why most v2 diagnostic phases crashed and choose a configuration that could complete the next investigation. Recorded failed phases, loading issues, and the revised diagnostic launch. |
-| Jul 14 | [July 14 — Diagnosing slow prompt processing on Galactus](2026-07-14-1108-v3-diagnostic-run.md) | The diagnostic series contains 94 v3 rows, 50 completed v4 rows, and their hardware monitors; larger effective batches changed the offload result. |
-| Jul 14 | [July 14, 2026 (afternoon) — Interpreting v3; the untested ubatch regime](2026-07-14-1213-interpreting-v3.md) | Identified the untested larger-microbatch regime and planned a corrected ladder. |
-| Jul 14 | [July 14, 2026 (late afternoon) — The ubatch ladder and the economics of the build](2026-07-14-1529-ubatch-ladder-and-economics.md) | Test whether larger effective microbatches let GPU expert offload repay its transfer cost. Prompt throughput rose with effective microbatch size; examined hardware costs. |
-| Jul 14 | [July 14, 2026 (evening) — Multi-card placement experiments and the split histogram](2026-07-14-1813-multi-card-placement.md) | Test whether the expert-offload work is concentrated on one GPU and whether distributing it changes throughput. Found concentrated offload and tested device placement; some attempts failed. |
-| Jul 14–16 | [evening, July 14 – July 16, 2026 — The H2D result and the patch, interrupted](2026-07-14-to-16-h2d-and-patch-investigation.md) | Compare the available transfer bandwidth with the engine's observed behavior, then determine whether a scheduler change could use that headroom. Measured 65.7 GB/s across four host-to-device streams and developed the patch hypothesis. |
-| Jul 21 | [July 21, 2026 — Building and benchmarking the patch](2026-07-21-prefill-patch.md) | Measure whether distributing offload and removing the routing-index readback wait improve GLM-5.2 prefill. Distribution alone barely helped; the combined patch reached 119.36 tokens/s, a 13.7% gain. |
+| Jul 13 | [Which weights should stay in RAM?](2026-07-13-background-and-plan.md) | The initial plan was to move expert tensors selectively and keep the remaining computation on the GPUs. |
+| Jul 14 | [GLM-5.2 and memory bandwidth](2026-07-14-0700-baselines-and-memory-bandwidth.md) | The short test generated 5.15 tokens/s. Corrected STREAM bandwidth was about 152 GB/s. |
+| Jul 14 | [Why the diagnostics crashed](2026-07-14-1022-crash-forensics-and-relaunch.md) | Four phases failed after allocation warnings. I changed the loading options for the next run. |
+| Jul 14 | [Tracing prompt processing](2026-07-14-1108-v3-diagnostic-run.md) | The third run produced 94 rows and the fourth another 50 before it stopped. |
+| Jul 14 | [Interpreting the first results](2026-07-14-1213-interpreting-v3.md) | A short prompt had prevented me from testing the requested microbatch. |
+| Jul 14 | [Increasing the microbatch](2026-07-14-1529-ubatch-ladder-and-economics.md) | At a fixed 8K prompt length, offload improved from 25.90 to 104.97 tokens/s. |
+| Jul 14 | [Dividing work among four GPUs](2026-07-14-1813-multi-card-placement.md) | ROCm0 received 731 of 1,186 scheduler splits. |
+| Jul 14–16 | [Host-to-device transfers](2026-07-14-to-16-h2d-and-patch-investigation.md) | Four simultaneous transfers reached 65.7 GB/s. I traced where the scheduler waited. |
+| Jul 21 | [Testing the scheduler patch](2026-07-21-prefill-patch.md) | Distribution alone had little effect. With the routing wait removed as well, prefill rose 13.7%. |
 
 ## August 2026
 
-| Date or period | Record | Summary |
+| Date | Entry | Observation or question |
 |---|---|---|
-| Aug 7 | [DeepSeek-V4-Flash-0731: DSpark acceptance and generation speed](2026-08-07-deepseek-v4-dspark-acceptance.md) | Compare draft length, accepted tokens, and actual generation time for DeepSeek-V4-Flash-0731. Length two beat length one and five in these captures; acceptance alone did not rank speed. |
-| Undated | [DeepSeek-V4 DSpark investigation and interval notes](undated-deepseek-v4-dspark-investigation.md) | Investigate DSpark settings and preserve the interval between the July patch work and the August common benchmark. Retains early results, unresolved timing conflicts, and later-superseded plans. |
-| Aug 15 | [STREAM re-baseline on the 2 TB population](2026-08-15-stream-rebaseline-2tb.md) | Check whether expanding Galactus from 1 TB to 2 TB changed the sustained memory bandwidth used in inference estimates. After DIMM replacement, bandwidth was about 148–151 GB/s; capacity rose with little bandwidth change. |
-| Aug 15–16 | [the 2 TB common baseline (stock build)](2026-08-15-to-16-common-baseline-2tb.md) | Establish a comparable five-model reference after the RAM upgrade, then check speculative generation on the same build. One stock build and command structure; also records separate MTP/DSpark tests. |
-
-## September 2026
-
-| Date or period | Record | Summary |
-|---|---|---|
-| Undated | [Qwen3.8-27B performance on Magneto](undated-magneto-omlx-qwen38.md) | Test Qwen3.8-27B on the M2 Max and examine ANE prefill, MTP, DFlash, and the difference from an external leaderboard. ANE, MTP, DFlash, and thermal observations; run dates unknown. |
+| Aug 7 | [DSpark draft length](2026-08-07-deepseek-v4-dspark-acceptance.md) | Two proposed tokens gave the fastest generation, although one gave the highest acceptance rate. |
+| Aug 15 | [Measuring bandwidth after the RAM upgrade](2026-08-15-stream-rebaseline-2tb.md) | With 2 TB and a replacement DIMM, sustained bandwidth remained near 150 GB/s. |
+| Aug 15–16 | [Five models on the same build](2026-08-15-to-16-common-baseline-2tb.md) | I measured prefill and generation on stock llama.cpp, then tested MTP and DSpark separately. |
 
 ## October 2026
 
-| Date or period | Record | Summary |
+| Date | Entry | Observation or question |
 |---|---|---|
-| Undated | [GLM-5.3-Flash: placement mattered more than the build label](undated-glm53-flash-placement.md) | Compare GLM-5.3-Flash expert placement, cache budgets, and draft settings on Galactus. Automatic placement reached 19.1–19.4 tokens/s; effective tensor placement was not captured. |
-| Undated | [DeepSeek-V4.1: target inference worked; DSpark ran out of VRAM](undated-deepseek41-dspark.md) | Establish target-only DeepSeek-V4.1 inference and then test whether its DSpark drafter can load and improve generation. Target-only generation completed at 11.2 tokens/s; draft loading ran out of VRAM. |
-| Oct 21 | [llamda: the experimental AMD integration](2026-10-21-llamda-amd-fork.md) | Records combined model support and patches; separates integration from proven performance. |
-| Oct 21 | [Why STREAM bandwidth is not a decode prediction](2026-10-21-bandwidth-and-placement.md) | Explains missing execution costs and the measurements needed to test the model. |
-| Oct 22 | [GLM-5.3-Flash: revision-identified builds and placement tests](2026-10-22-glm53-build-comparison.md) | Compare the integrated AMD fork with upstream on the same named GLM-Flash export, then test CLI placement and draft length. Dedicated benchmarks were nearly identical; CLI banners exposed build ambiguity. |
-| Oct 23 | [DeepSeek-V4.1: expert-cache capacity and Maya DSpark results](2026-10-23-deepseek41-cache-and-maya.md) | Compare DeepSeek cache behavior and establish a useful Maya configuration, including whether DSpark improves sustained generation. Retains one full cache benchmark, Maya calibration, RAM checks, and October 24 service observations. |
-| Oct 23 | [Two large MoE models at roughly 30 tokens/s on four V620s](2026-10-23-maya-glm53-speculation.md) | Test Maya with the existing GLM-Flash export, measure the effect of its speculative path, and check whether head grouping or draft-expert settings improve on the defaults. Separate runs reached roughly 30 tokens/s; GLM speculation A/B and head/expert sweeps retained. |
-| Oct 28–29 | [DeepSeek prefill tuning on Maya v1.1.30](2026-10-28-maya-prefill-and-regression.md) | Restore a working Maya service, tune DeepSeek long-prefill throughput, and investigate the later-release stall. Selected 32K chunks and an 800 MiB ring; partial layout sweep and stream-priority trigger retained. |
-| Oct 28 | [Galactus: prioritizing Maya and reassessing upstream performance work](2026-10-28-maya-priority-and-upstream-status.md) | Prioritized Maya; records dated upstream status and model choices without claiming new tests. |
-| Undated | [GLM-5.3-Flash: 80 GiB expert-cache benchmark and investigation](2026-10-29-glm53-expert-cache.md) | Document GLM-Flash performance with an 80 GiB requested expert cache and determine what evidence would establish whether that cache helps. The benchmark is retained, but no matching cache-off control establishes its effect; run date unknown. |
-| Oct 29 | [Maya v1.1.36: production configuration and uncached 64K confirmation](2026-10-29-maya-production-64k.md) | Confirm that the selected DeepSeek production settings complete a fresh long request at the expected prefill rate. 65,568 prompt tokens, zero cache hits, 488.6 tokens/s prefill. |
-| Oct 29 | [Restoring Open WebUI responses](2026-10-29-openwebui-settings-and-next-steps.md) | Records restored responses and pending integration work; not an inference benchmark. |
-| Oct 29 | [Open questions about sparse models](2026-10-29-sparse-architecture-research.md) | Four proposed experiments; none run in this record. |
-| Oct 29 | [llamda: what the experimental fork established, and what it did not fix](2026-10-29-llamda-experimental-fork-retrospective.md) | Withdraws the performance announcement; preserves code history, failures, and unfinished comparisons. |
-| Oct 30 | [Maya v1.1.41: short benchmark and uncached 32K/64K production tests](2026-10-30-maya-v1141-benchmark.md) | Check that Maya v1.1.41 completes both its built-in benchmark and the saved long requests without a meaningful loss of the working prefill performance. Two fresh 32K/64K passes; 64K prefill 469.6 and 485.6 tokens/s; original responses now retained. |
+| Oct 21 | [Building the llamda fork](2026-10-21-llamda-amd-fork.md) | I combined the V620 changes with support for newer models. |
+| Oct 21 | [Estimating decode from STREAM](2026-10-21-bandwidth-and-placement.md) | Reading expert weights accounts for only part of the time required to generate a token. |
+| Oct 22 | [Comparing the fork with upstream](2026-10-22-glm53-build-comparison.md) | The two builds processed 8K at 284.20 and 284.36 tokens/s. The CLI banners exposed a separate build mismatch. |
+| Oct 23 | [DeepSeek cache and DSpark](2026-10-23-deepseek41-cache-and-maya.md) | With Maya, drafting raised sustained generation from 21.2 to 29.3 tokens/s. |
+| Oct 23 | [GLM-Flash speculation](2026-10-23-maya-glm53-speculation.md) | On four V620s, mean generation increased from 19.9 to 31.6 tokens/s. |
+| Oct 28 | [Choosing Maya for Galactus](2026-10-28-maya-priority-and-upstream-status.md) | I reviewed the engine results and the remaining work on the fork. |
+| Oct 28–29 | [DeepSeek chunks and transfer buffers](2026-10-28-maya-prefill-and-regression.md) | A 32K chunk and an 800 MiB ring gave about 480 tokens/s at the 64K target. |
+| Oct 29 | [Checking a fresh 64K request](2026-10-29-maya-production-64k.md) | Maya v1.1.36 processed 65,568 tokens at 488.6 tokens/s with no cache hits. |
+| Oct 29 | [Restoring Open WebUI responses](2026-10-29-openwebui-settings-and-next-steps.md) | I kept the working settings and deferred the remaining interface changes. |
+| Oct 29 | [Sparse model designs](2026-10-29-sparse-architecture-research.md) | Four proposals for testing memory use and computation remain open. |
+| Oct 29 | [What I learned from llamda](2026-10-29-llamda-experimental-fork-retrospective.md) | I withdrew the performance announcement after the build comparison. |
+| Oct 30 | [Repeating the long requests](2026-10-30-maya-v1141-benchmark.md) | Maya v1.1.41 processed the two fresh 64K prompts at 469.6 and 485.6 tokens/s. |
 
 ## November 2026
 
-| Date or period | Record | Summary |
+| Date | Entry | Observation or question |
 |---|---|---|
-| Nov 2 | [Maya v1.1.49: production replay and the two-pair utilization question](2026-11-02-maya-v1149-production-recheck.md) | Check whether the updated DeepSeek installation retains its long-prefill performance, and put the observation of alternating GPU pairs in context. Fresh 32K/64K replays at 461.1 and 480.9 tokens/s. |
-| Nov 2 | [Maya v1.1.49: one versus four GPUs and reduced expert-cache budgets](2026-11-02-maya-gpu-cache-matrix.md) | Measure the performance cost of giving DeepSeek and GLM-Flash fewer GPUs and smaller requested expert-cache budgets. Nine variants completed; 54 long observations and nine short reports; next GLM case failed loading. |
-| Nov 2–8 discussion | [Planning memory allocation for Maya](2026-11-02-maya-release-and-capacity-planning.md) | Keeps release claims, memory proposals, and operational guidance separate from measurements. |
-| Nov 1–3 | [Running Gufo on SilverSurfer](2026-11-02-silversurfer-gufo.md) | Bring Qwen3.8-Flash-Next up on SilverSurfer and test whether the shared-memory laptop can serve it usefully on battery. Resolved successive loading obstacles; retained a 318-token answer at 29.85 tokens/s on battery. |
-| Nov 4–8; Nov 15 clarification | [Testing tool access in agent harnesses](2026-11-04-to-08-harness-tools-and-isolation.md) | Learning notes on tool execution, MCP/OpenAPI, model formats, harness choice, and proposed isolation tests. |
-| Nov 5 | [DeepSeek-V4.1-Flash: style optimization and optional refusal reduction](2026-11-05-deepseek-style-and-heretic-plan.md) | Proposed accuracy and style checks; no model modification or evaluation run. |
-| Nov 5 | [Maya v1.1.54: prefill sweep and HIP peer all-reduce failure](2026-11-05-maya-v1154-prefill-and-peer-ar.md) | Test whether new prefill, kernel, and transport switches improve DeepSeek on four V620s, then isolate the HIP peer-probe limitation with more reserve memory. Default 64K prefill 479.4 tokens/s; no useful gain; peer retest failed before readiness. |
-| Nov 9 | [Throughput bounds and alternative Qwen deployments](2026-11-09-throughput-models-and-alternative-hardware.md) | Keeps bandwidth estimates, Qwen alternatives, and external quality claims distinct from local tests. |
-| Nov 9 | [DeepSeek on two V620s: baseline and requested TP4 fallback](2026-11-09-deepseek-tp2-and-tp4.md) | Test whether DeepSeek can keep useful speed on GPUs 0 and 1, freeing the other pair, and check whether a requested TP4 layout actually activates. 29.0 tokens/s built-in mean generation; requested TP4 later executed TP2. |
-| Nov 9 | [DeepSeek RDNA 2 FP16-output prefill: measured speedup and fidelity limits](2026-11-09-deepseek-fp16-prefill.md) | Measure whether the RDNA 2 FP16-output path speeds DeepSeek dense prefill operations. Optimized medians 389.55/501.95/589.70 tokens/s at 8K/16K/32K; control and quality limits retained. |
-| Nov 9 | [Fitting full GLM-5.3 Q4 on Galactus](2026-11-09-full-glm53-placement.md) | Test the full GLM-5.3 Q4 model on Galactus and determine whether correcting the layer split makes it practical for the intended interactive use. A corrected four-card split completed at 6.7 generation tokens/s; returned to Flash for daily use. |
-| Nov 9 | [Tuning GLM-5.3-Flash on two V620s](2026-11-09-glm-flash-reserve-and-speculation.md) | Establish GLM-Flash on the second GPU pair, reclaim reserve memory for experts, and test speculative cancellation. Lower reserve raised observed mean generation to 21.5 tokens/s; cancellation was slower. |
-| Nov 9 | [GLM-Flash prefill: requested versus effective chunks and the failed first harness](2026-11-09-glm-flash-prefill-chunks.md) | Test whether larger effective chunks improve GLM-Flash long-prefill throughput, as they had for DeepSeek. Verified 16K chunks were about 21% slower on long prompts; kept 8K effective chunks. |
-| Nov 9 | [GLM-Flash FP16 versus INT8 KV: repeated prefill and decode observations](2026-11-09-glm-flash-kv-cache.md) | Compare FP16 and INT8 attention KV caches for GLM-Flash after selecting 8K effective chunks. INT8 had 11–13% higher mean generation across paired samples; no local quality-equivalence test. |
-| Nov 10 | [Galactus: GLM-Flash INT8 KV and DeepSeek on separate GPU pairs](2026-11-10-maya-dual-model-production.md) | DeepSeek on GPUs 0–1 and GLM-Flash INT8 KV on 2–3; overlapping-load throughput unmeasured. |
-| Nov 11–15 | [Returning files from the Open WebUI terminal](2026-11-11-openwebui-terminal.md) | Shell execution, reported Python/persistence checks, Ghidra smoke test, and presentation download resolved by selecting the terminal's working context. |
-| Nov 11–15 | [What Open WebUI sends from an uploaded document](2026-11-11-to-15-docling-and-retrieval.md) | One CPU conversion at 31.04 seconds; selected embedding/reranking settings; later conversion succeeded after the timeout change. Private document names and content omitted. |
-| Nov 11–13 | [Connecting Open WebUI to Maya](2026-11-11-openwebui-services-and-access.md) | Maya service setup; failed firewall enforcement corrected and retested; Caddy HTTPS reported working; remote-policy verification limits retained. |
-| Nov 12–13 | [Hermes: model routing and earlier context compaction](2026-11-12-hermes-routing-and-compaction.md) | Direct Maya discovery, local Qwen auxiliary routing, and a reported 20% compaction trigger; full-context behavior untested. |
-| Nov 12–13 | [Open WebUI and Hermes: prompt candidates and research guidance](2026-11-12-hermes-and-openwebui-prompts.md) | Replacement candidates remained uninstalled; narrower research instructions were applied and exercised with mixed results. |
-| Nov 13 plan | [Qwen context compression: can an agent resume correctly?](2026-11-13-context-compression-test-plan.md) | Proposed synthetic fact-retention and state-reconstruction experiment; no scored result; extraction-version conflict retained. |
-| Nov 13 | [Testing search and delegation in Hermes](2026-11-13-hermes-search-and-delegation.md) | Search tool restored and one automatic handoff completed; retrieval and routing remained intermittent; SearXNG proposed. |
-| Nov 14–15 | [Open WebUI: research token usage and per-question reasoning effort](2026-11-15-openwebui-reasoning-effort.md) | Different research breadth explains the usage comparison; completed Thinking menus for both models, with local request-log verification still uncaptured. |
-| Nov 15 | [Hermes prompt overhead and bounded delegation](2026-11-15-harness-overhead-and-delegation.md) | CLI reported 72,638 bytes of system instructions plus 30 tool schemas; latency and concurrency comparisons remain proposed. |
-| Nov 15 | [Persistent learning and shared agent memory](2026-11-15-shared-agent-memory-exploration.md) | Hindsight and Oh My Pi configuration plan, bidirectional recall, and an external process test before revisiting Hermes delegation. |
-| Nov 15 | [Magneto: REA registration for LM Studio and Hopper](2026-11-15-magneto-rea-lm-studio.md) | Node PATH issue resolved for setup; installer reported registration; temporary Hopper choice and later context failure retained. |
-| Nov 15–16 | [REA context overflow and the proposed OpenCode workflow](2026-11-15-rea-context-and-opencode.md) | Reported overflow; compact schemas, bounded results, compaction, and the distinction between model serving and agent orchestration. |
-| Nov 16–19 | [A 75-minute team demonstration of local AI-assisted reverse engineering](2026-11-16-rea-classroom-demo.md) | Notes-first workshop with Ghidra deferred, plus follow-up setup and built-in native examples for Windows and macOS. |
+| Nov 1–3 | [Gufo on SilverSurfer](2026-11-02-silversurfer-gufo.md) | Qwen3.8-Flash-Next generated 318 tokens at 29.85 tokens/s on battery. |
+| Nov 2 | [Checking Maya v1.1.49](2026-11-02-maya-v1149-production-recheck.md) | Fresh requests ran at 461.1 and 480.9 tokens/s for the 32K and 64K targets. |
+| Nov 2 | [One GPU versus four](2026-11-02-maya-gpu-cache-matrix.md) | Nine configurations completed. Of 54 long requests, 18 processed the prompt without reuse. |
+| Nov 2–8 | [Dividing GPU memory](2026-11-02-maya-release-and-capacity-planning.md) | I considered how much room to leave for a second service. |
+| Nov 4–8 | [Tool access and isolation](2026-11-04-to-08-harness-tools-and-isolation.md) | I examined which parts of the agent select, execute and report a tool call. |
+| Nov 5 | [Testing DeepSeek writing style](2026-11-05-deepseek-style-and-heretic-plan.md) | I designed a comparison of writing, accuracy and refusal behavior. No weights changed. |
+| Nov 5 | [Maya v1.1.54 on four cards](2026-11-05-maya-v1154-prefill-and-peer-ar.md) | The default reached 479.4 tokens/s at 64K. Neither requested peer transport ran. |
+| Nov 9 | [Alternative Qwen deployments](2026-11-09-throughput-models-and-alternative-hardware.md) | I estimated bandwidth requirements for other hardware and placements. |
+| Nov 9 | [DeepSeek on two V620s](2026-11-09-deepseek-tp2-and-tp4.md) | Mean decode was 29.0 tokens/s. The later TP4 request ran as TP2. |
+| Nov 9 | [DeepSeek FP16-output prefill](2026-11-09-deepseek-fp16-prefill.md) | At 32K the median reached 589.70 tokens/s. Answer quality remains unmeasured. |
+| Nov 9 | [Fitting full GLM-5.3](2026-11-09-full-glm53-placement.md) | Correcting the layer boundaries allowed the benchmark to finish at 6.7 tokens/s mean decode. |
+| Nov 9 | [GLM-Flash reserve memory](2026-11-09-glm-flash-reserve-and-speculation.md) | After I reduced the reserve, mean generation rose from 18.7 to 21.5 tokens/s. |
+| Nov 9 | [GLM-Flash chunk size](2026-11-09-glm-flash-prefill-chunks.md) | After increasing the workspace, 16K chunks proved about 21% slower than 8K on long prompts. |
+| Nov 9 | [GLM-Flash KV precision](2026-11-09-glm-flash-kv-cache.md) | INT8 improved mean generation by 11–13% across the paired comparisons. |
+| Nov 10 | [Two resident Maya services](2026-11-10-maya-dual-model-production.md) | I assigned GPUs 0–1 to DeepSeek 1017 and 2–3 to GLM-Flash. I measured each model separately. |
+| Nov 11–13 | [Connecting Open WebUI to Maya](2026-11-11-openwebui-services-and-access.md) | I corrected the container firewall rules and repeated the access checks. |
+| Nov 11–15 | [Returning terminal output and files](2026-11-11-openwebui-terminal.md) | Selecting the terminal in the chat exposed the generated presentation for download. |
+| Nov 11–15 | [Docling and document retrieval](2026-11-11-to-15-docling-and-retrieval.md) | One CPU conversion took 31.04 seconds. Extending the timeout allowed a later conversion to finish. |
+| Nov 12–13 | [Hermes routing and compaction](2026-11-12-hermes-routing-and-compaction.md) | I moved auxiliary work to Qwen and lowered the reported compaction trigger to 20%. |
+| Nov 12–13 | [Research instructions](2026-11-12-hermes-and-openwebui-prompts.md) | I tested a narrower set of instructions in the existing profile. |
+| Nov 13 | [Can an agent resume after compression?](2026-11-13-context-compression-test-plan.md) | I designed a test of fact retention and recovery of unfinished work. |
+| Nov 13 | [Search and delegation](2026-11-13-hermes-search-and-delegation.md) | One automatic handoff completed. Search and routing remained intermittent. |
+| Nov 14–15 | [Reasoning effort in Open WebUI](2026-11-15-openwebui-reasoning-effort.md) | The models differed in how much research they did. I added controls for individual requests. |
+| Nov 15 | [Hermes prompt overhead](2026-11-15-harness-overhead-and-delegation.md) | The CLI reported 72,638 bytes for instructions and 30 tool schemas combined. |
+| Nov 15 | [Shared agent memory](2026-11-15-shared-agent-memory-exploration.md) | I planned a test of whether two agents could retrieve one another's findings. |
+| Nov 15 | [LM Studio and REA on Magneto](2026-11-15-magneto-rea-lm-studio.md) | Correcting the Node search path allowed registration to complete. |
+| Nov 15–16 | [Context limits in REA](2026-11-15-rea-context-and-opencode.md) | A context overflow prompted a review of tool schemas, result size and the OpenCode workflow. |
+| Nov 16–19 | [Classroom demonstration](2026-11-16-rea-classroom-demo.md) | I revised the 75-minute workshop and added follow-up instructions for Windows and macOS. |
+| Nov 26 | [Choosing specialized models](../reference-notes/2026-12-model-selection.md#specialized-models) | I compared selection criteria for speech, translation, OCR, retrieval and other tasks. |
 
 ## December 2026
 
-| Date or period | Record | Summary |
+| Date | Entry | Observation or question |
 |---|---|---|
-| Dec 3–4 | [Fitting full GLM-5.3 to Galactus](2026-12-03-to-04-maya-full-glm53-retest.md) | Tuned the full Q4 pack on four V620s with Maya v1.1.93. Median decode rose from 7.2 to 8.9 tokens/s and 8K prefill from 44 to 96. Validated fresh inputs through 128K with 1M configured. |
-| Dec 8 report | [Qwen4-35B-A3B on the MacBook](2026-12-08-macbook-qwen4-35b-benchmark.md) | Python prompt sweep from 1K to 64K and 1×–8× batching. At 32K, 652.5 tokens/s prefill and 52.6 generation. |
+| Dec 3–4 | [Full GLM-5.3 on four GPUs](2026-12-03-to-04-maya-full-glm53-retest.md) | After tuning, 8K prefill rose from 44 to 96 tokens/s. I tested fresh prompts through 128K. |
+| Dec 8 report | [Qwen4 on the MacBook](2026-12-08-macbook-qwen4-35b-benchmark.md) | I compared single requests from 1K to 64K and batches of up to eight. |
+| Dec 10 | [DeepSeek delegating to Qwen4](2026-12-10-hermes-delegation.md) | One tool inventory took 19.58 seconds. I examined what the citation tools could verify. |
+| Dec 15–16 | [DeepSeek 1214 on Galactus](2026-12-16-deepseek-1214.md) | The `tp2` case read 8K at 353 tokens/s. Both baselines measured 169. |
+| Dec 19–21 | [NemoChonk Nano on SilverSurfer](2026-12-21-gufo-nano.md) | Gufo rejected the Q8 export. Q4 loaded in 14.404 seconds and appeared in Hermes. |
+| Dec 20–21 | [What reached the research agent?](2026-12-21-hermes-extraction.md) | The extractor returned 92,033 characters. The amount sent to the model remains unknown. |
+| Dec 21–22 | [Moving 3.7T of model files](2026-12-22-galactus-model-storage.md) | I kept the `/models` path and reduced the container root quota from 8T to 64G. |
+| Dec 22–25 | [Kimi and Mistral as reviewers](../reference-notes/2026-12-model-selection.md#kimi-as-a-reviewer) | I considered expert traffic, prompt length and the cost of a second review. |
+
+## Undated runs
+
+| Model or machine | Entry | Observation or question |
+|---|---|---|
+| DeepSeek V4 | [Early DSpark tests](undated-deepseek-v4-dspark-investigation.md) | Hand timings, a conflicting threshold result and the subsequent common-build comparison. |
+| Magneto | [Qwen3.8-27B with oMLX](undated-magneto-omlx-qwen38.md) | Neural Engine operation counts and thermal readings help interpret the prefill tests. |
+| GLM-Flash | [Expert placement](undated-glm53-flash-placement.md) | Automatic placement reached 19.1–19.4 tokens/s. I could not recover the tensor distribution. |
+| DeepSeek V4.1 | [Loading the drafter](undated-deepseek41-dspark.md) | The target ran at 11.2 tokens/s. The draft model ran out of GPU memory. |
+| GLM-Flash | [Requesting an 80 GiB expert cache](2026-10-29-glm53-expert-cache.md) | I have a benchmark but no matched run with the cache disabled. |
 
 ## Supporting material
 
-[Model results](../README.md) collect measurements by model. [Data tables](../data/) retain individual observations. [Raw captures](../raw-logs/) and [source notes](../reference-notes/README.md) preserve the evidence and its origin. The [old filename map](filename-map.md) helps resolve earlier links.
+[Data tables](../data/) · [Raw captures](../raw-logs/) · [Reference notes](../reference-notes/README.md) · [Earlier filenames](filename-map.md) · [Reproducing the measurements](../../REPRODUCE.md)

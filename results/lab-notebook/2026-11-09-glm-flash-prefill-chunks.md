@@ -1,28 +1,12 @@
-# GLM-Flash prefill: requested versus effective chunks and the failed first harness
+# How much workspace did GLM-Flash need for a larger chunk?
 
-[All lab records](README.md) · [Related experiment: 5](../../investigations/05-tuning-long-prompts.md)
+[Lab notebook](README.md) · [Investigation 5](../../investigations/05-tuning-long-prompts.md)
 
-## Purpose and reasoning
-
-We test whether larger effective chunks improve GLM-Flash long-prefill throughput, as they had for DeepSeek. More work per chunk can reduce overhead, but also requires more workspace and can change expert staging.
-
-## Experimental design
-
-We first requested 16K/32K chunks with 4096 MB workspace and inspected effective allocation; then increased workspace to 8192 MB. We used the replacement long-prompt runner for an actual 8K-versus-16K comparison: one fresh start per config, warm-up, two repeats at each 8K/32K/64K target, and 128 output tokens. We excluded rows with more than 1% prefix reuse.
-
-## Results
-
-The smaller workspace kept both requested chunk sizes at an effective 8K. The larger workspace enabled a common 16K chunk. In the completed long sweep, 16K chunks were about 21% slower at 32K and 64K targets, with no useful small-prompt gain. The first runner failed before collecting throughput.
-
-## Conclusions
-
-We retained 8K effective chunks and the 4096 MB budget. The observed loss rejects transferring DeepSeek's chunk choice directly, but does not isolate the internal cause. Requested chunk size is not the measured layout, and the long-run printed status does not independently prove exactly zero cache reuse.
-
-## Detailed record
+Larger chunks had improved DeepSeek prefill. When I requested them for GLM-Flash, the first two settings both produced an 8K chunk. After increasing the workspace I could finally compare 8K and 16K. The larger chunk reduced throughput by about 21% at both the 32K and 64K prompt lengths.
 
 **Experiments: November 9, 2026.**
 
-We tried to transfer the successful DeepSeek large-chunk approach to GLM-Flash, but the effective allocation and long-prompt measurements favored different settings. Asking for 16K or 32K with a 4096 MB workspace still produced 8K chunks. Increasing the workspace to 8192 MB produced a common 16K chunk, but that setting was substantially slower on long prompts.
+The 4096 MB workspace limited both the 16K and 32K requests to an effective 8K. With 8192 MB available I obtained a common 16K chunk, which made the comparison possible.
 
 ## Short benchmarks and allocation readback
 
@@ -36,7 +20,7 @@ Rates are tokens/s. The first two logs report 8192 on both local devices, borrow
 
 ## First harness failed before measurement
 
-`bench-glm-long.py` first failed parsing the selected tokenizer JSON (`ModelUntagged`, line 2 column 16). After changes, it reached server startup but exited before readiness, then cleanup raised `ProcessLookupError` while signaling an already-exited process. The pasted server traceback establishes an engine exit; it does not supply the underlying engine failure. No throughput was collected by those failed attempts. We deleted that attempt and requested a replacement based on the earlier DeepSeek sweep.
+`bench-glm-long.py` first failed parsing the selected tokenizer JSON (`ModelUntagged`, line 2 column 16). After changes, it reached server startup but exited before readiness, then cleanup raised `ProcessLookupError` while signaling an already-exited process. The pasted server traceback establishes an engine exit; it does not supply the underlying engine failure. No throughput was collected by those failed attempts. I deleted that attempt and requested a replacement based on the earlier DeepSeek sweep.
 
 The replacement [GLM prefill runner](../raw-logs/2026-11-10-maya-collection/extracted/maya-glm-prefill-sweep.py) uses Maya's token endpoints and engine timing fields, one fresh server per configuration, a warm-up, two repetitions per length, and 128 generated tokens. It obtains expected chat token counts through `/api/tokens` and excludes rows with more than 1% prefix reuse. Thus `ok` is not an independent assertion of exactly zero cached tokens. The terminal transcript lacks individual cache counters.
 
@@ -50,10 +34,8 @@ The replacement [GLM prefill runner](../raw-logs/2026-11-10-maya-collection/extr
 | 32K | 297.7 / 297.3 | 233.8 / 234.0 | −21.4% | 19.5 / 24.0 | 20.4 / 24.0 |
 | 64K | 293.1 / 294.9 | 231.9 / 231.8 | −21.1% | 23.5 / 23.9 | 22.5 / 24.0 |
 
-The larger chunk does not improve the small prompt and loses about one fifth of sustained prefill at 32K/64K. The transcript does not identify whether workspace, expert borrowing, staging or another kernel effect accounts for the loss, so we do not assign a measured cause. The result is sufficient to retain **8K effective chunks with the 4096 MB budget** for the next experiment. DeepSeek's 32K chunk choice does not transfer to this engine.
+The larger chunk does not improve the small prompt and loses about one fifth of sustained prefill at 32K/64K. The transcript does not identify whether workspace, expert borrowing, staging or another kernel effect accounts for the loss, so I do not assign a measured cause. The result is sufficient to retain **8K effective chunks with the 4096 MB budget** for the next experiment. DeepSeek's 32K chunk choice does not transfer to this engine.
 
-We explicitly limited the sweep to 64K; no 128K or 1M request was tested. The [KV comparison](2026-11-09-glm-flash-kv-cache.md) follows with that 8K chunk baseline.
+I explicitly limited the sweep to 64K; no 128K or 1M request was tested. The [KV comparison](2026-11-09-glm-flash-kv-cache.md) follows with that 8K chunk baseline.
 
-## Sources and recording dates
-
-**Sources:** the supplied November 10 Maya archive and conversation exports; [source ledger and retained evidence](../raw-logs/2026-11-10-maya-collection/README.md). Historical commands describe the experiments; this documentation update ran no inference tests.
+[November 10 Maya archive and conversation excerpts](../raw-logs/2026-11-10-maya-collection/README.md).

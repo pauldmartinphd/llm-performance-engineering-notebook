@@ -1,12 +1,10 @@
-# Open WebUI: research token usage and per-question reasoning effort
+# Research scope and reasoning effort in Open WebUI
 
-[All lab records](README.md) · [Related experiment: 6](../../investigations/06-sharing-galactus.md)
-
-**Record type:** Comparison of reported usage and completed interface configuration; not a controlled inference benchmark.
+[Lab notebook](README.md) · [Investigation 6](../../investigations/06-sharing-galactus.md)
 
 **Discussion:** November 14–15, 2026. **System:** Open WebUI with DeepSeek-V4.1-Flash and GLM-5.3-Flash served by Project Maya on Galactus. **Sources:** [conversation and evidence ledger](../raw-logs/2026-11-15-openwebui-reasoning/README.md).
 
-I began by comparing the time and token usage of two research answers. GLM produced fewer tokens in its final call, while DeepSeek generated individual tokens faster. The more important difference emerged later in the discussion: DeepSeek had searched roughly 40–50 websites and had done substantially more research. The cumulative totals therefore describe different amounts of work, rather than a controlled comparison of the cost of producing an equivalent answer.
+GLM used fewer tokens in its final call, while DeepSeek generated individual tokens faster. When I looked at what each had done, I found that DeepSeek had searched roughly 40–50 websites. Comparing the totals would have charged DeepSeek for a substantially more extensive investigation.
 
 The practical change was to add a **Thinking** control to each model in Open WebUI, so I could choose reasoning effort before submitting a question. I confirmed that the setup was done on November 15. The conversation records the menu configuration and a documentation-based compatibility check, but does not retain the installed settings or an end-to-end request trace.
 
@@ -108,7 +106,7 @@ Numerical changes during prefill can change later token choices, so unchanged si
 
 ## Published comparisons discussed
 
-The conversation searched for external evidence after the first comparison proved too broad. The following are **claims reported by the prior assistant**, retained to document the discussion rather than independently validated benchmark results. The underlying papers, pages, and raw data were not supplied or rechecked for this notebook update.
+The conversation searched for external evidence after the first comparison proved too broad. The following are **claims reported by the prior assistant**, retained to document the discussion rather than independently validated benchmark results. The underlying papers, pages, and raw data were not available for verification.
 
 | Report named in the conversation | Result reported there | Limit on using it here |
 |---|---|---|
@@ -123,4 +121,4 @@ The export retains the source links and other reported quality and tokenizer com
 
 The completed operational result is the reported setup of model-specific reasoning-effort menus in Open WebUI. The usage comparison also established why I should inspect research scope before treating a cumulative token ratio as model efficiency.
 
-The remaining useful checks are an installed-version and settings snapshot, a captured request and effective effort value for each menu option, and repeated comparisons with the same task and context. A tool-free comparison would help isolate generation behavior; a separate research comparison should retain tool counts, per-call input and output, cache accounting, elapsed time, and answer quality. The FP16 on/off quality comparison remains unrun in this record. This documentation update performed no inference tests and changed no serving configuration.
+The remaining useful checks are an installed-version and settings snapshot, a captured request and effective effort value for each menu option, and repeated comparisons with the same task and context. A tool-free comparison would help isolate generation behavior; a separate research comparison should retain tool counts, per-call input and output, cache accounting, elapsed time, and answer quality. The FP16 on/off quality comparison remains unrun in this record.

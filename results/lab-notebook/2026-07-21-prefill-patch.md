@@ -1,24 +1,13 @@
-# July 21, 2026 — Building and benchmarking the patch
+# July 21, 2026 · Testing the prefill patch
 
-[All lab records](README.md) · [Related experiment: 2](../../investigations/02-following-the-prefill-bottleneck.md)
+[Lab notebook](README.md) · [Investigation 2](../../investigations/02-following-the-prefill-bottleneck.md)
 
-## Purpose and reasoning
+Distributing expert operations among the four GPUs increased GLM-5.2 prefill from 104.97 to 105.71 tokens/s. When I also removed the wait for the routing indices, the rate increased to 119.36 ± 0.12 tokens/s. After reverting the subsequent graph and pipeline experiments, I measured 119.29 ± 0.19. With expert placement held constant, generation stayed at 5.51 tokens/s. I did not test removal of the wait in isolation.
 
-We measure whether distributing offload and removing the routing-index readback wait improve GLM-5.2 prefill. Source inspection predicted that distribution alone could leave the binding dependency in place.
+## Session record
 
-## Experimental design
-
-We compared the original scheduler, distribution alone, and the combined two-edit patch with the recorded pp8192 configuration. We checked split distribution and throughput separately. We tested later graph/pipeline changes, reverted those that failed or did not help, then repeated prefill and compared generation with the same expert placement.
-
-## Results
-
-Prefill measured 104.97 tokens/s before the change, 105.71 with distribution alone, and 119.36 ± 0.12 with the combined patch. After the later changes were reverted, it measured 119.29 ± 0.19. The matched generation check was 5.51 tokens/s before and after.
-
-## Conclusions
-
-The combined patch established a 13.7% prefill gain on this build. Distribution alone did not explain that gain, and generation did not improve in the matched check. The earlier 6.01 generation comparison used another placement and is not the control. Unsuccessful pipeline experiments did not add a validated improvement.
-
-## Detailed record
+<details>
+<summary>Read the July session, including the original discussion, commands and intermediate interpretations</summary>
 
 This session is the separate thread in which the scheduler patch was built and benchmarked. The transcript (`llamacpp_patch.md`, exported 07:37 ET) has no timestamps; entries below follow sequence order. A second analysis stream, whose output Paul pasted in, appears at several points. Context artifact: "Claude State Export.zip" (saved 7/21 06:53 ET) contains the openwebui system prompt and knowledge files Paul prepared for local-model use — the workload the patched machine was being tuned to serve.
 
@@ -686,6 +675,8 @@ git stash pop && cmake --build build -j64 && cmake --install build
 - **Pipeline parallelism is a dead end on this hardware:** `-ot` trips `!model.has_tensor_overrides()`; bypassing it plus `LLAMA_GRAPH_REUSE_DISABLE=1` OOMed identically at n_copies=4 and n_copies=2 (reserve 522.47 / 516.42 ms, `sched copies = 1`; post-revert 422.59 ms) because `n_copies > 1` sets input/output flags that disable ggml-alloc reuse — staging is layers × copies ≈ ~200 GiB/card against 30. The upstream guard is correct as written; a WEIGHTS-usage single-copy allocator change is the proposed upstream fix.
 - **Deliverable:** the kept configuration is Edits 1+2+3 in `ggml/src/ggml-backend.cpp` (diff saved to `~/moe-offload-edits.patch`; build flags `-DGGML_SCHED_MAX_COPIES=4 -DGGML_HIP=ON -DGGML_VULKAN=OFF -DAMDGPU_TARGETS=gfx1030 -DGGML_ZENDNN=OFF -DCMAKE_BUILD_TYPE=Release`), plus the drafted `PR-moe-offload-prefill.md` with six placeholders outstanding.
 - Across the investigation, prefill improved 3.2× (37.6 → 119.36), while decode held at the memory wall (~5.5–6.0 t/s). The measurements and source analysis explain these limits and identify the remaining headroom (concurrent copies, ~200 t/s prefill; speculation, ~11 t/s decode). These further gains remain estimates.
+
+</details>
 
 ## Original logs added October 22, 2026
 

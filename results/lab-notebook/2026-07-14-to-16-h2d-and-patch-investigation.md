@@ -1,24 +1,13 @@
-# evening, July 14 – July 16, 2026 — The H2D result and the patch, interrupted
+# July 14–16, 2026 · Measuring transfers from the host to the GPUs
 
-[All lab records](README.md) · [Related experiment: 2](../../investigations/02-following-the-prefill-bottleneck.md)
+[Lab notebook](README.md) · [Investigation 2](../../investigations/02-following-the-prefill-bottleneck.md)
 
-## Purpose and reasoning
+I measured 65.7 GB/s across four simultaneous transfers from the host to the GPUs. I then examined the scheduler to determine which copies could already proceed asynchronously and where the engine still waited. I encountered both build and allocation failures while testing the change. The roughly 120 tokens/s mentioned later in this discussion came from the [July 21 patch experiment](2026-07-21-prefill-patch.md).
 
-We compare the available transfer bandwidth with the engine's observed behavior, then determine whether a scheduler change could use that headroom. The proposed mechanism changed as source inspection revealed which copies were already asynchronous.
+## Session record
 
-## Experimental design
-
-We measured concurrent host-to-device streams, inspected the copy/synchronization path, and attempted the proposed patch builds and launches. We checked device memory when an allocation failed. We kept later reports from the separate patch test distinguishable from the measurements made in this thread.
-
-## Results
-
-Four concurrent host-to-device streams reached 65.7 GB/s in aggregate. The patch attempts encountered build and allocation problems; a live service was later found occupying the cards. The thread subsequently received a report of roughly 120 tokens/s from the separate patch investigation.
-
-## Conclusions
-
-The hardware probe showed transfer headroom, but it did not prove that the inference scheduler could use all of it. Build/runtime state had to be fixed before timing the patch. The completed controlled patch results are documented in the July 21 entry; the larger early projections were not measurements.
-
-## Detailed record
+<details>
+<summary>Read the July session, including the original discussion, commands and intermediate interpretations</summary>
 
 ### 19:25 — Four-stream H2D: 65.7 GB/s; the copy-mechanism diagnosis changes again
 
@@ -593,3 +582,5 @@ Paul issued `/export`, which closed the transcript.
 - Comparison with hosted models: ~10x slower than hosted decode today (~10.5x end-to-end on an 8K prompt: ~54 s vs ~9.5 min); the realistic software path is ~7x, with 5x requiring DFlash (an ecosystem bet — no GLM-5.2 draft exists) and the scheduler copy rewrite; the usability threshold that matters is reading speed, ~7–10 t/s.
 
 ---
+
+</details>

@@ -1,14 +1,12 @@
-# Hermes on Magneto: model routing and earlier context compaction
+# Routing and context compaction in Hermes on Magneto
 
-[All lab records](README.md) · [Related experiment: 7](../../investigations/07-other-local-machines.md)
-
-**Record type:** Configuration inspection and reported changes; not a throughput benchmark.
+[Lab notebook](README.md) · [Investigation 7](../../investigations/07-other-local-machines.md)
 
 **Work:** November 12–13, 2026. **System:** Hermes Desktop on Magneto, DeepSeek and GLM-Flash on Galactus, and Qwen through local oMLX. [Evidence ledger](../raw-logs/2026-11-12-hermes/README.md).
 
 I already had Hermes connected to a backend, but wanted the smaller model on the Mac to take work away from DeepSeek. The inspection reported that Qwen was already assigned to context compression and long-page summarization. Delegation was a separate route: initially the worker still used DeepSeek, and it needed to be assigned to Qwen. Later [research tests](2026-11-13-hermes-search-and-delegation.md) established that this handoff could work, although it was not consistently selected.
 
-The export includes the prior assistant's inspection summaries and tool-activity labels rather than the underlying configuration files and most tool outputs. The direct model-discovery JSON is an exception. I keep that distinction with the results rather than treating every reported inspection as a fresh readback in this notebook update.
+I have the JSON returned by model discovery. For most other checks I have only the assistant's account of what it found. I cannot reconstruct the complete configuration or verify every setting from that account.
 
 ## Routing and the direct Maya connections
 
@@ -60,4 +58,4 @@ The intended worker tasks were bounded evidence extraction, log inspection, sour
 
 ## Outcome and limits
 
-The record establishes reachable direct Maya model-discovery endpoints, reported auxiliary routing and earlier compaction, and a subsequently functioning Qwen delegation path. It does not contain a matched DeepSeek-only versus delegated latency study, a compaction-quality evaluation, or complete effective configuration snapshots. The missing web dependencies and inconsistent autonomous tool choices are recorded separately. No model configuration was changed during this notebook update.
+I could reach the Maya discovery endpoints directly. The configuration described earlier compaction and auxiliary routing, and the [later Qwen handoff](2026-11-13-hermes-search-and-delegation.md) worked. I have no complete configuration snapshot, measurement of summary accuracy or comparison of elapsed time with DeepSeek doing the same work alone.

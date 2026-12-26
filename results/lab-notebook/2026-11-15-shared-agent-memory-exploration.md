@@ -1,12 +1,10 @@
-# Persistent learning and a shared memory service for Hermes and Oh My Pi
+# Could Hermes and Oh My Pi share what they learn?
 
-[All lab records](README.md) · [Related experiment: 7](../../investigations/07-other-local-machines.md)
-
-**Record type:** Preference, architecture exploration, and proposed validation; no shared-memory deployment demonstrated.
+[Lab notebook](README.md) · [Investigation 7](../../investigations/07-other-local-machines.md)
 
 **Discussion:** November 15, 2026, with a configuration follow-up at 23:00. [Evidence ledger](../raw-logs/2026-11-15-harness-learning/README.md).
 
-Although a smaller tool catalog appealed to me, I specifically liked the possibility that Hermes could accumulate information about my environment and workflows over time. That changed the comparison from selecting the lightest coding harness to deciding where durable knowledge should live. I agreed to explore a shared, self-hosted knowledge store that Hermes and Oh My Pi could both use. That agreement was to investigate the idea; the export ends with a deployment plan rather than a working service.
+One reason I was reluctant to give up Hermes was the information it could accumulate about my environment and the way I work. I wanted to know whether I could use a smaller set of tools in Oh My Pi and still retrieve what I had learned in Hermes. I decided to investigate a shared, self-hosted store. I did not deploy one during this discussion.
 
 ## What learning means here
 
@@ -52,6 +50,6 @@ Give Hermes a distinctive, non-sensitive fact about a synthetic test project and
 
 The next questions are whether project scoping behaves as intended, whether a corrected decision supersedes its older value, and whether recalled statements retain usable provenance. Retention and recall latency, added prompt tokens, background inference, and interference with interactive requests should be measured before increasing the recall budget or depending on reflection. These are open checks, not completed tests.
 
-Private documents are excluded from these notes and should not become test fixtures for the proposed experiment. The conversation raised separate protected storage for confidential material; neither bank tags nor automatic secret scrubbing were established as an access-control boundary. No material was ingested during this notebook update.
+Private documents are excluded from these notes and should not become test fixtures for the proposed experiment. The conversation raised separate protected storage for confidential material; neither bank tags nor automatic secret scrubbing were established as an access-control boundary.
 
-The follow-up establishes the order I wanted to try. Host selection, deployment, bidirectional recall, external process invocation, and further Hermes delegation tests remain open.
+I still needed to choose a host, deploy the service, check recall in both directions and test the external process before returning to delegation in Hermes.

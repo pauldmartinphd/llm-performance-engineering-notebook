@@ -1,8 +1,6 @@
 # What Open WebUI sends from an uploaded document
 
-[All lab records](README.md) · [Related experiment: 6](../../investigations/06-sharing-galactus.md)
-
-**Record type:** Document-pipeline deployment, one timed conversion, and qualitative retrieval checks.
+[Lab notebook](README.md) · [Investigation 6](../../investigations/06-sharing-galactus.md)
 
 **Work:** November 11–15, 2026. **System:** Open WebUI in Galactus CT 100; CPU Docling Serve in CT 105. [Evidence and source-turn ledger](../raw-logs/2026-11-11-openwebui-tools/README.md).
 
@@ -93,7 +91,7 @@ Reindexing after the embedding change was proposed. Resetting vector storage was
 
 A later screenshot prompted a diagnosis of Docling's synchronous conversion timeout. The prior assistant described a 120-second default and proposed adding **`DOCLING_SERVE_MAX_SYNC_WAIT=900`** to `/etc/docling.env`, then restarting `docling.service`. The original error image is not retained, so the exact error wording and default are attributed to that diagnosis.
 
-In the notebook-update continuation, I clarified that **the file converted after that setting change**. This resolves the reported timeout for that file. It is a user-confirmed successful retry, not a captured timing run; the final environment file and conversion duration were not supplied. It also does not establish that this was the same roughly 1,500-page document mentioned earlier.
+The file converted successfully after I changed the timeout. I did not save the final environment file or measure the duration of the successful conversion. I also cannot establish whether this was the roughly 1,500-page document mentioned earlier.
 
 Two details limit the historical command as a verification procedure. It only appended the variable when the key was absent, so it would not replace a pre-existing value. Also, the suggested `systemctl show ... -p Environment` alone would not reliably establish the values loaded from an `EnvironmentFile`. Neither caveat changes the reported successful outcome. They explain why the notebook records the applied setting as reported rather than claiming a read-back configuration snapshot.
 
@@ -101,6 +99,6 @@ The client-side Open WebUI timeout was left unknown. Increasing a server wait li
 
 ## Outcome
 
-Docling extraction worked through Open WebUI, the selected retrieval configuration produced useful answers by my report, and the later file conversion succeeded after the timeout adjustment. End-to-end web research was already working: on November 11 I explicitly said the search → page fetch → cited answer workflow had been working for weeks. It should no longer be described as awaiting its first functional confirmation, although no new citation-quality benchmark was supplied here.
+I could retrieve useful answers from the documents once Open WebUI could reach Docling. By November 11 I had also been searching the web, retrieving pages and receiving cited answers through Open WebUI for several weeks. I did not score the accuracy of those citations.
 
-Remaining measurements concern retrieval quality on known answers, very large-document coverage, indexing and conversion latency across repeated inputs, and contention with Maya. The [terminal record](2026-11-11-openwebui-terminal.md) covers file creation and the separately resolved download problem. This update documents prior tests and user follow-up; it ran no new conversions.
+Remaining measurements concern retrieval quality on known answers, very large-document coverage, indexing and conversion latency across repeated inputs, and contention with Maya. The [terminal record](2026-11-11-openwebui-terminal.md) covers file creation and the separately resolved download problem.

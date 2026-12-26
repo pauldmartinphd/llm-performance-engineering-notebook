@@ -1,14 +1,10 @@
-# 3. Speculative Decoding
+# 3. Speculative decoding
 
-[Previous: the prefill bottleneck](02-following-the-prefill-bottleneck.md) · [Experiments](README.md) · [Next: the fork and Maya](04-from-the-fork-to-maya.md)
+[Previous: the prefill bottleneck](02-following-the-prefill-bottleneck.md) · [Investigations](README.md) · [Next: the fork and Maya](04-from-the-fork-to-maya.md)
 
-## Objective
+The July scheduler change reduced the time required to read the prompt. It had essentially no effect on generation. Since I needed the preceding token to predict the next one, I could not simply increase the batch size as I had done for prefill.
 
-The scheduler work made prompts faster to read, but generation remained slow. Each new token normally depends on the previous one. Could a cheaper predictor draft tokens ahead, allowing the main model to verify several positions together?
-
-This is **speculative decoding**. A draft path proposes tokens. The target model checks them and accepts the usable part. The potential gain comes from doing fewer expensive target steps per output token. Drafting and verification also take time, so accepted tokens are useful only if they save more work than they add.
-
-The notebook tests two approaches: MTP, a model's multi-token prediction path, and DSpark drafting for DeepSeek. Model support, draft loading, and a measured speedup are separate milestones.
+With **speculative decoding**, a less expensive predictor proposes several tokens and the target model checks them together. The time saved depends on how many it accepts and how much time both models spend producing and checking the proposed sequence. I tested multi-token prediction (MTP) and, for DeepSeek, a separate DSpark drafter.
 
 ## Drafter Compatibility
 
@@ -18,7 +14,7 @@ Those failures do not measure a speculative speedup or slowdown. They show that 
 
 ## Acceptance and Throughput
 
-The [August 7 DeepSeek-V4-Flash-0731 captures](../results/lab-notebook/2026-08-07-deepseek-v4-dspark-acceptance.md) show why we had to measure time as well as acceptance:
+The [August 7 DeepSeek-V4-Flash-0731 captures](../results/lab-notebook/2026-08-07-deepseek-v4-dspark-acceptance.md) show why I had to measure time as well as acceptance:
 
 | Maximum draft length | Draft acceptance | Generation, tokens/s |
 |---|---:|---:|
@@ -32,7 +28,7 @@ A longer draft can yield more accepted tokens per cycle while making that cycle 
 
 ## Common-Build Results
 
-In [August we repeated speculation on the same build used for the five-model baseline](../results/lab-notebook/2026-08-15-to-16-common-baseline-2tb.md). The ordinary baseline used llama-bench. The speculative runs used a ZFS explanation prompt in llama-cli with greedy decoding. They are separate workloads, which limits the precision of the comparison.
+In [August I repeated speculation on the same build used for the five-model baseline](../results/lab-notebook/2026-08-15-to-16-common-baseline-2tb.md). The ordinary baseline used llama-bench. The speculative runs used a ZFS explanation prompt in llama-cli with greedy decoding. They are separate workloads, which limits the precision of the comparison.
 
 | Model | Ordinary baseline | Speculative generation | Approximate gain over baseline |
 |---|---:|---:|---:|
@@ -54,7 +50,7 @@ The October 23 Maya tests used a different engine and newer models. They should 
 
 The GLM run generated three distinct answers of up to 256 tokens. The DeepSeek calibration measured 1152 tokens per mode after warm-up and reported 69% draft acceptance. These are separate tests, not a model-to-model ranking.
 
-GLM's default run also measured 29.4 tokens/s on an earlier pass. Changing its speculative head from two GPUs to one or three reduced the observed rate. Several draft-expert settings were close to the default, but none established a better choice. We kept the working defaults rather than treating one favorable run as a precise optimum.
+GLM's default run also measured 29.4 tokens/s on an earlier pass. Changing its speculative head from two GPUs to one or three reduced the observed rate. Several draft-expert settings were close to the default, but none established a better choice. I kept the working defaults rather than treating one favorable run as a precise optimum.
 
 ## Conclusions
 

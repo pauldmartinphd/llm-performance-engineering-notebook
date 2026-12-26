@@ -1,8 +1,6 @@
-# Hermes prompt overhead and the case for bounded delegation
+# Measuring the size of a Hermes request
 
-[All lab records](README.md) · [Related experiment: 7](../../investigations/07-other-local-machines.md)
-
-**Record type:** Direct CLI size report, perceived latency, and proposed comparisons; no paired timing benchmark.
+[Lab notebook](README.md) · [Investigation 7](../../investigations/07-other-local-machines.md)
 
 **Discussion:** November 14–15, 2026. **Measurement supplied:** November 15, 09:44:48, export timezone unspecified. [Evidence ledger and retained size report](../raw-logs/2026-11-15-harness-learning/README.md).
 
@@ -50,4 +48,4 @@ I expressed interest in subagents and questioned whether a swarm was worthwhile;
 
 ## Working question
 
-The question is how much correct work the complete system finishes per unit time, with enough evidence to check the result. Tool count, model size, agent count, and an attractive benchmark score do not answer it individually. A custom read-only harness was illustrated as a way to capture exact requests and vary one factor at a time; it was not built or executed in this record.
+I considered building a small read-only harness to capture the requests and vary one setting at a time. I did not build it. The [December research comparison](../../investigations/08-research-agents.md) describes how I would include errors, retries and review time in the cost of a completed task.

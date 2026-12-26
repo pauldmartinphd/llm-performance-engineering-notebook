@@ -1,24 +1,13 @@
-# July 14, 2026 (mid-day) — v2 crash forensics and the v3 relaunch
+# July 14, 2026 · Why the second diagnostic run failed
 
-[All lab records](README.md) · [Related experiment: 2](../../investigations/02-following-the-prefill-bottleneck.md)
+[Lab notebook](README.md) · [Investigation 2](../../investigations/02-following-the-prefill-bottleneck.md)
 
-## Purpose and reasoning
+Only B0 had completed when I examined the second set of diagnostics. B1 through B4 crashed after reporting failed pinned-memory allocations and a fallback to CPU buffers. B5 was still incomplete. The successful run had 155 graph splits, but the build and several runtime settings had changed together. I used the failure logs to revise the next run without attributing the crashes to any one of those changes.
 
-Find why most v2 diagnostic phases crashed and choose a configuration that could complete the next investigation. Pinned-memory allocation, backend behavior, and graph splitting were competing explanations.
+## Session record
 
-## Experimental design
-
-We compared the successful and failed phase logs, buffer types, memory limits, signals, graph counts, and system readbacks. We recorded which flags and build changed. We prepared the next diagnostic run with revised loading/backend choices; the patterns do not isolate a root cause on their own.
-
-## Results
-
-B0 completed, while B1–B4 crashed and B5 was initially incomplete. Failed phases reported pinned-allocation failure and CPU-buffer fallback. The successful capture showed 155 graph splits. Several settings and the build had changed together.
-
-## Conclusions
-
-The logs identified concrete failure conditions and justified a revised diagnostic setup. They did not isolate one cause for every crash or prove a driver leak. Allocation success, a usable benchmark, and an explanation of the failure remained separate steps.
-
-## Detailed record
+<details>
+<summary>Read the July session, including the original discussion, commands and intermediate interpretations</summary>
 
 ### 10:22 — v2 battery output arrives: B0 alone survived
 
@@ -469,3 +458,5 @@ Estimate at this point:
 - The v3 battery (16 phases) is running as `diag-20260714-110813`; phases D, F, H, J, L are the ones that matter.
 
 ---
+
+</details>

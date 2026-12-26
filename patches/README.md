@@ -1,9 +1,9 @@
-# Patches
+# llama.cpp prefill patch
 
-This directory holds the patches to llama.cpp that we developed from the experiments in this repository. Each patch lives in its own subdirectory, with the exact edits, the steps to apply them, and the before-and-after measurements that justify it.
+[Experiment scripts](../experiments/README.md) · [Reproduction guide](../REPRODUCE.md) · [Findings](../takeaways/general-principles.md)
 
-| Patch | What it does | Measured effect | Status |
-|---|---|---|---|
-| [prefill/](prefill/) | Distributes offloaded MoE expert matmuls across all GPUs (layer-keyed) and skips the expert-ids readback at prefill batch sizes, removing a per-split serializing synchronize | +13.7% prefill on GLM-5.2 (104.97 → 119.36 t/s pp8192); decode unchanged | Upstream submission remains open in the August record |
+The [scheduler traces](../results/lab-notebook/2026-07-14-1813-multi-card-placement.md#scheduler-split-counts) showed that one GPU received most of the offloaded work. I changed the scheduler to distribute expert matrix multiplications by layer. That made the distribution more even, but GLM-5.2 prefill changed only from 104.97 to 105.71 tokens/s.
 
-The lab notebook records how we got to the patch: the split-histogram measurement that found the bottleneck ([Session 7](../results/lab-notebook/2026-07-14-1813-multi-card-placement.md)), the pre-registered null result for distribution alone and the identification of the true serializer ([Session 9](../results/lab-notebook/2026-07-21-prefill-patch.md)), and the resulting finding ([general-principles](../takeaways/general-principles.md)). The code here is under the MIT license; see [LICENSING](../LICENSING.md).
+I then removed a wait for expert routing indices during prefill. With both changes in place, the same 8,192-token test reached **119.36 tokens/s**, a 13.7% improvement over the original scheduler. Generation held at 5.51 tokens/s. I tested distribution alone and the two changes together. I did not measure the effect of removing the wait by itself.
+
+The [patch and application procedure](prefill/README.md) identify the source edits. The [July 21 experiment](../results/lab-notebook/2026-07-21-prefill-patch.md) records the controls and the changes I reverted. Upstream submission remained open in the August record. The code is covered by the [MIT license](../LICENSING.md).

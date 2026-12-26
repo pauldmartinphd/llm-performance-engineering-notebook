@@ -2,7 +2,7 @@
 
 [Workshop guide](../README.md) · [Notebook record](../../../lab-notebook/2026-11-16-rea-classroom-demo.md)
 
-The final workshop is ungraded. These notes preserve expected findings and the optional challenge solution for the instructor; the earlier proposal for student reports and formal deliverables was superseded. Students should receive only the exercise materials appropriate to their stage.
+The workshop is ungraded. I kept the expected findings and the optional exercise solution here so the students can form their own conclusions before seeing the instructor's notes.
 
 ## Notes example: expected findings
 
@@ -34,7 +34,7 @@ strip -x license_checker
 
 The intended output is an ARM64 Mach-O with no debug information and local symbols stripped. Imported function names may remain useful. Optimizer decisions can inline validation, so students should not be promised a separately named `validate_license` function in the binary.
 
-Prepare Windows x64 PE and Intel Mac x86-64 Mach-O versions separately if those teams will execute the challenge. The source conversation did not contain those platform build commands or binaries, and this notebook update does not supply tested cross-platform builds. REA/Ghidra support for a format is also distinct from the host's ability to execute it.
+Prepare Windows x64 PE and Intel Mac x86-64 Mach-O versions separately if those teams will execute the challenge. I have no tested build commands or binaries for those platforms. REA/Ghidra support for a format is also distinct from the host's ability to execute it.
 
 ### Cases to verify before class
 

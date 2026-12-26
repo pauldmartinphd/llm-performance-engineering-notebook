@@ -1,24 +1,13 @@
-# July 14, 2026 (late afternoon) — The ubatch ladder and the economics of the build
+# July 14, 2026 · Microbatch size and the cost of the GPUs
 
-[All lab records](README.md) · [Related experiment: 2](../../investigations/02-following-the-prefill-bottleneck.md)
+[Lab notebook](README.md) · [Investigation 2](../../investigations/02-following-the-prefill-bottleneck.md)
 
-## Purpose and reasoning
+I held the prompt length at 8,192 tokens and varied the number of tokens the engine processed together. At a microbatch of 512, offloading expert operations to the GPUs was slower than leaving them on the CPU (25.90 versus 31.88 tokens/s). At 8,192 the same comparison favored the GPUs by a factor of about three (104.97 versus 33.77). Increasing the requested sizes again on a different, longer workload did not produce a comparable gain.
 
-We test whether larger effective microbatches let GPU expert offload repay its transfer cost. We use the result to assess the practical value of the GPUs for prompt processing.
+## Session record
 
-## Experimental design
-
-We kept the prompt at 8192 tokens and compared offload across microbatches from 512 to 8192. We used the CPU-expert path as a control and retained the separate hardware-cost discussion. The ladder runs while the interpretation develops, so interim explanations are preserved below.
-
-## Results
-
-The completed ladder reached 25.90 tokens/s with offload at microbatch 512 and 104.97 at 8192. The CPU-expert control changed little, from 31.88 to 33.77. Increasing configured sizes in a different, longer-prompt workload did not produce another comparable gain.
-
-## Conclusions
-
-Large-batch offload was useful for the tested pp8192 workload. The finding does not mean that the largest possible setting always wins. It also does not establish a generation gain or make the hardware-cost discussion a controlled benchmark.
-
-## Detailed record
+<details>
+<summary>Read the July session, including the original discussion, commands and intermediate interpretations</summary>
 
 ### 15:29 — Why these GPUs were bought
 
@@ -610,3 +599,5 @@ tail -20 /root/ot-placement-test.txt
 - The `-ot` placement test has been issued (tee to `/root/ot-placement-test.txt`); its output has not yet been seen — the file upload failed twice.
 
 ---
+
+</details>

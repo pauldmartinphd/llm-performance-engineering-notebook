@@ -1,20 +1,24 @@
 # Reproducing the measurements
 
-These experiments use a large MoE model with routed experts in system RAM and the dense path on one or more GPUs. Repeating the method on another machine starts with its measured bandwidth, placement, and effective batch sizes. The commands below describe the recorded llama.cpp workflow; flags and backend behavior can differ by build.
+The procedure depends on the engine, the checkpoint and the question I was trying to answer. The [measurement guide](results/methodology.md) defines the metrics and controls. For a repeat run I start with the dated entry and check which inputs, configurations and logs are available.
 
-For the initial March installation, the [earlier build record](results/lab-notebook/2026-03-23-galactus-build.md) links the retained compiler, device-access, and server commands. It is a historical configuration on a different build and storage setup, rather than the recipe for the August common baseline. The [source-note index](results/reference-notes/README.md) records the evidence status of the later model-selection and residency plans.
+## Recorded configurations
 
-## Recorded Configurations
+| Test | What I can reconstruct |
+|---|---|
+| [DeepSeek 1214](results/lab-notebook/2026-12-16-deepseek-1214.md) | Maya v1.2.19 reported `f8cbd3e0+changes`. I have [six case summaries](results/data/maya-deepseek-1214.csv) and the [calibration output](results/raw-logs/2026-12-local-inference/README.md). The local changes, generated configurations and effective tensor splits for the six cases are missing. |
+| [Full GLM-5.3](results/lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md) | Start with the completed baseline and Batch K on v1.1.93. The short benchmark and fresh long-prompt runs used different requests. |
+| [November GPU split](results/lab-notebook/2026-11-10-maya-dual-model-production.md) | The [archive](results/raw-logs/2026-11-10-maya-collection/README.md) maps the test scripts, configurations, requests and responses. Some production filenames survive only in the discussion. |
+| [October prefill tests](investigations/05-tuning-long-prompts.md) | The [scripts](experiments/README.md) include the completed chunk and ring sweep and the interrupted layout sweep. Preserve each run's cache and layout checks. |
+| [August baseline](results/lab-notebook/2026-08-15-to-16-common-baseline-2tb.md) | Use the stock build, the 2 TB memory configuration and the thread count specified for each model. |
+| [July scheduler](patches/README.md) | Use the original build, distribution alone and the combined patch with identical prompt and microbatch lengths. |
+| [March installation](results/lab-notebook/2026-03-23-galactus-build.md) | The compiler, device and server commands describe the original container and storage layout. The [December migration](results/lab-notebook/2026-12-22-galactus-model-storage.md) changed the backing dataset while preserving `/models`. |
 
-The current two-model service is described in the [November 10 deployment record](results/lab-notebook/2026-11-10-maya-dual-model-production.md). It identifies the retained experimental configs and the production filenames requested later. Those are not all present as ready-to-run files, so the notebook does not claim a verified one-command reconstruction of the final service.
-
-The [November 10 evidence ledger](results/raw-logs/2026-11-10-maya-collection/README.md) maps the archived scripts, configs, request payloads, and responses. The [long-prompt chapter](investigations/05-tuning-long-prompts.md) explains which control each sweep used. We preserve those distinctions when repeating a test: a newer binary, another model pack, or a cached prompt changes the comparison.
-
-The procedures below retain the older recorded workflows. Their dates matter. We use the [measurement guide](results/methodology.md) to interpret the rates and the dated entry to identify the original conditions.
+For [Gufo on SilverSurfer](results/lab-notebook/2026-11-02-silversurfer-gufo.md), record the image revision, model shards, predictor, firmware reservation, reported memory limits, session count and power source. The [December Nano test](results/lab-notebook/2026-12-21-gufo-nano.md) reached the listener and model picker. A throughput comparison would also require a timed completion. The [MacBook Qwen4 output](results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) leaves the backend set to `Auto` and does not identify the hardware.
 
 ## October 23 Maya measurements
 
-The [GLM experiment record](results/lab-notebook/2026-10-23-maya-glm53-speculation.md) preserves the actual v1.1.24 HIP arguments, environment, and configuration names used for the 31.6/19.9 tokens/s A/B test. We run the two configurations separately with other inference engines stopped:
+The [GLM experiment record](results/lab-notebook/2026-10-23-maya-glm53-speculation.md) preserves the actual v1.1.24 HIP arguments, environment, and configuration names used for the 31.6/19.9 tokens/s A/B test. I run the two configurations separately with other inference engines stopped:
 
 ```sh
 cd /opt/project-maya
@@ -22,38 +26,38 @@ cd /opt/project-maya
 ./maya.sh --backend hip --bench --config maya-glm-no-spec-hip.json
 ```
 
-The second file must be a copy of the first with `MAYA_GLM_NO_SPEC=1` in its environment. We preserve each benchmark output before the next run overwrites `maya-bench.txt`. These are the filenames printed during measurement; the later requested renames are recorded separately. On this HIP build, `--calibrate` did not tune the GLM engine. The [DeepSeek record](results/lab-notebook/2026-10-23-deepseek41-cache-and-maya.md) documents its different successful calibration path and the CLI command that returned without testing.
+The second file must be a copy of the first with `MAYA_GLM_NO_SPEC=1` in its environment. I preserve each benchmark output before the next run overwrites `maya-bench.txt`. These are the filenames printed during measurement; the later requested renames are recorded separately. On this HIP build, `--calibrate` did not tune the GLM engine. The [DeepSeek record](results/lab-notebook/2026-10-23-deepseek41-cache-and-maya.md) documents its different successful calibration path and the CLI command that returned without testing.
 
-## Configuration
+## Building llama.cpp for Galactus
 
-We build llama.cpp for our GPU backend and record the commit, build options, and loaded backend libraries. The measurements here used ROCm. CUDA, Metal, and Vulkan share scheduler code, but this repository does not establish the patch's performance on those backends.
+I build llama.cpp for my GPU backend and record the commit, build options, and loaded backend libraries. The Galactus measurements used ROCm. CUDA, Metal, and Vulkan share scheduler code, but this repository does not establish the patch's performance on those backends.
 
-We choose an MoE GGUF whose routed experts must live in RAM, and record the exact export, quantization, shard names, and sizes. We compile STREAM (`stream.c`) for the machine. We record the memory population, channel count, configured transfer rate, CPU topology, GPU placement, and available VRAM. These details distinguish a repeat measurement from a comparison between different configurations.
+I choose an MoE GGUF whose routed experts must live in RAM, and record the exact export, quantization, shard names, and sizes. I compile STREAM (`stream.c`) for the machine. I record the memory population, channel count, configured transfer rate, CPU topology, GPU placement, and available VRAM. These details distinguish a repeat measurement from a comparison between different configurations.
 
 ## Memory Bandwidth
 
-We run STREAM across a thread-count sweep. For ordinary stores that incur read-for-ownership traffic, the corrections used here are Scale ×1.5 and Add/Triad ×4/3. Copy needs no correction when compiled to non-temporal stores. We check the generated store behavior before applying these factors on another system; an adjusted rate above the theoretical DRAM peak is a reason to investigate the assumption. The [diagnostic script](experiments/galactus-diag.sh) and [Galactus STREAM capture](hardware/galactus/galactus_triad.txt) provide the recorded procedure and output.
+I run STREAM across a thread-count sweep. For ordinary stores that incur read-for-ownership traffic, the corrections used here are Scale ×1.5 and Add/Triad ×4/3. Copy needs no correction when compiled to non-temporal stores. I check the generated store behavior before applying these factors on another system; an adjusted rate above the theoretical DRAM peak is a reason to investigate the assumption. The [diagnostic script](experiments/galactus-diag.sh) and [Galactus STREAM capture](hardware/galactus/galactus_triad.txt) provide the recorded procedure and output.
 
-We use the result to estimate decode time:
+I use the result to estimate decode time:
 
 ```
 time_per_token ≈ C + bytes_read_per_token / bandwidth
 ```
 
-The bytes term is the active-expert footprint at the chosen quantization. `C` represents the remaining cost for the configuration; the GLM-5.2 investigation estimated about 90 ms on Galactus. We fit and check that term for our model and placement. A large gap between prediction and measurement leaves two possibilities to check: the setup and the model's assumptions.
+The bytes term is the active-expert footprint at the chosen quantization. `C` represents the remaining cost for the configuration; the GLM-5.2 investigation estimated about 90 ms on Galactus. I fit and check that term for my model and placement. A large gap between prediction and measurement leaves two possibilities to check: the setup and the model's assumptions.
 
 ## Prefill and Decode Baselines
 
-We substitute the model path and one thread count per run:
+I substitute the model path and one thread count per run:
 
 ```bash
 llama-bench -m <model> -ngl 99 -ot "exps=CPU" -fa 1 \
   -t <threads> -b 8192 -ub 8192 -p 8192 -n 128 -r 2 -o md
 ```
 
-We sweep thread counts rather than assuming that all logical CPUs will help. Galactus's GLM-5.2 decode peaked around 24–32 threads and slowed sharply when the sweep reached SMT siblings. Other models and prefill had different optima.
+I sweep thread counts rather than assuming that all logical CPUs will help. Galactus's GLM-5.2 decode peaked around 24–32 threads and slowed sharply when the sweep reached SMT siblings. Other models and prefill had different optima.
 
-Set `-ub` explicitly and keep `-p` large enough for the intended micro-batch: in the recorded builds, `-p` clamps the effective `n_ubatch`. Asking for `-ub 8192` with `-p 512` still tests the smaller regime. We record the effective values from the run. The [August baseline](results/lab-notebook/2026-08-15-to-16-common-baseline-2tb.md) used f16 KV; the April runs used q8_0 and smaller prompts.
+Set `-ub` explicitly and keep `-p` large enough for the intended micro-batch: in the recorded builds, `-p` clamps the effective `n_ubatch`. Asking for `-ub 8192` with `-p 512` still tests the smaller regime. I record the effective values from the run. The [August baseline](results/lab-notebook/2026-08-15-to-16-common-baseline-2tb.md) used f16 KV; the April runs used q8_0 and smaller prompts.
 
 ## Scheduler Placement
 
@@ -63,29 +67,29 @@ GGML_SCHED_DEBUG=2 llama-bench -m <model> -ngl 99 -ot "exps=CPU" -fa 1 -v \
 grep '## SPLIT' sched.txt | sed -E 's/.*: (GPU?[0-9]|CPU|ROCm[0-9]|CUDA[0-9]).*/\1/' | sort | uniq -c
 ```
 
-We adapt the backend names and thread count for our machine. This small-batch run checks placement; it is not the large-batch throughput benchmark. `-v` is required because llama-bench otherwise suppresses the scheduler log.
+I adapt the backend names and thread count for my machine. This small-batch run checks placement; it is not the large-batch throughput benchmark. `-v` is required because llama-bench otherwise suppresses the scheduler log.
 
 Concentration on one GPU is a reason to inspect the [prefill patch](patches/prefill/README.md). On Galactus, balancing the split counts alone did not improve throughput: the routing-index synchronization also had to change. An equal histogram establishes placement, not a speedup.
 
 ## Patch Comparison
 
-We follow the patch note's source anchors, build instructions, and two checks. We hold the model, flags, loading mode, and hardware state constant across stock and patched runs. We confirm the changed split distribution, measure large-batch prefill, and check decode for regressions. The recorded gain was 13.7% on GLM-5.2; the four-model comparison on the August build remains open.
+I follow the patch note's source anchors, build instructions, and two checks. I hold the model, flags, loading mode, and hardware state constant across stock and patched runs. I confirm the changed split distribution, measure large-batch prefill, and check decode for regressions. The recorded gain was 13.7% on GLM-5.2; the four-model comparison on the August build remains open.
 
-The July commands use `-mmp 0` for pinned host loading. The [Session 10 interval notes](results/lab-notebook/undated-deepseek-v4-dspark-investigation.md) record its later replacement by `--load-mode none`; `-dio 1` maps to `--load-mode dio`. We use the flags supported by the build under test and record the buffer type actually allocated.
+The July commands use `-mmp 0` for pinned host loading. The [Session 10 interval notes](results/lab-notebook/undated-deepseek-v4-dspark-investigation.md) record its later replacement by `--load-mode none`; `-dio 1` maps to `--load-mode dio`. I use the flags supported by the build under test and record the buffer type actually allocated.
 
 ## Speculative Decoding
 
 For the tested exports, GLM-5.2 used `--spec-type draft-mtp --spec-draft-n-max 2`. DeepSeek-V4-Flash used `--spec-type draft-dspark --spec-draft-n-max 3`, with the block-5 drafter in VRAM. The [model notes](results/README.md) give the files and conditions. These are starting points for a sweep, not established optima for other models or prompts.
 
-Sweep `n-max` from 1 to 5 with the prompt, context, sampling settings, placement, and fitter state held constant. We use an explicit context size (`-c`): the tested 1M-context model otherwise attempted a KV allocation that exhausted VRAM. We record the baseline and repetitions, generated token count, acceptance rates, and timings. The Galactus tests used greedy decoding and mostly one technical-prose prompt; p-min truncation did not establish an improvement for that workload.
+Sweep `n-max` from 1 to 5 with the prompt, context, sampling settings, placement, and fitter state held constant. I use an explicit context size (`-c`): the tested 1M-context model otherwise attempted a KV allocation that exhausted VRAM. I record the baseline and repetitions, generated token count, acceptance rates, and timings. The Galactus tests used greedy decoding and mostly one technical-prose prompt; p-min truncation did not establish an improvement for that workload.
 
-We use llama-server's JSON timings or capture llama-cli through a pseudo-terminal. On the Linux test host, `script -q <file> -c "<command>"` preserves terminal output; piping llama-cli or relying on its log file lost timing lines in the recorded builds. llama-bench did not support speculation in these experiments. We keep the tool difference explicit when comparing its baseline with a llama-cli result.
+I use llama-server's JSON timings or capture llama-cli through a pseudo-terminal. On the Linux test host, `script -q <file> -c "<command>"` preserves terminal output; piping llama-cli or relying on its log file lost timing lines in the recorded builds. llama-bench did not support speculation in these experiments. I keep the tool difference explicit when comparing its baseline with a llama-cli result.
 
 ## Evidence
 
-We keep raw output alongside the [CSV extracts](results/data/). We record date, experiment, configuration (including exact flags and build), metric, value, and source. We preserve individual repetitions and explain what a reported ± value represents. The speculative repeats in the August common baseline show about 9% timing variation, so a single run cannot reliably distinguish nearby settings.
+I keep raw output alongside the [CSV extracts](results/data/). I record date, experiment, configuration (including exact flags and build), metric, value, and source. I preserve individual repetitions and explain what a reported ± value represents. The speculative repeats in the August common baseline show about 9% timing variation, so a single run cannot reliably distinguish nearby settings.
 
-We record failed runs, unsupported configurations, and null results as well as improvements. The [negative-results table](takeaways/refuted-hypotheses.md) is specific to the tested workload and machine; it helps prioritize new experiments without ruling out different behavior elsewhere.
+I record failed runs, unsupported configurations, and null results as well as improvements. The [negative-results table](takeaways/refuted-hypotheses.md) is specific to the tested workload and machine; it helps prioritize new experiments without ruling out different behavior elsewhere.
 
 ## oMLX measurements on Apple Silicon
 
@@ -93,4 +97,4 @@ The workflow above describes Galactus/llama.cpp. [Magneto's oMLX record](results
 
 The recorded benchmark conditions include the corpus, context and generation lengths, full/quick warm-up, ANE-aligned prompt setting, cache state, and acceleration toggles. Single-request PP/TG and continuous-batching throughput are separate metrics. Thermal comparisons also depend on power mode, adapter, cooling conditions, and the timing of powermetrics relative to prefill and decode. A thermal snapshot does not establish the state of an entire sweep.
 
-The initial recorded configuration used Lightning MTP on and ANE Prefill, SpecPrefill, DFlash, VLM MTP, and TurboQuant KV off. It provides a reference with MTP active; no MTP-off control was recorded. Since the model/MLX revisions, macOS build, full benchmark recipes and original logs were not retained, the evidence in [the Magneto measurements](results/lab-notebook/undated-magneto-omlx-qwen38.md) does not support exact reproduction of those runs. Our settings at the end of the investigation are logged in the [model note](results/qwen-3.8-27b.md).
+The initial recorded configuration used Lightning MTP on and ANE Prefill, SpecPrefill, DFlash, VLM MTP, and TurboQuant KV off. It provides a reference with MTP active; no MTP-off control was recorded. Since the model/MLX revisions, macOS build, full benchmark recipes and original logs were not retained, the evidence in [the Magneto measurements](results/lab-notebook/undated-magneto-omlx-qwen38.md) does not support exact reproduction of those runs. My settings at the end of the investigation are logged in the [model note](results/qwen-3.8-27b.md).

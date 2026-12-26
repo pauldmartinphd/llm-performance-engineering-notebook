@@ -1,20 +1,16 @@
-# 2. Prefill Bottlenecks
+# 2. Why GLM-5.2 processed prompts slowly
 
-[Previous: the baseline](01-establishing-a-baseline.md) · [Experiments](README.md) · [Next: speculation](03-making-speculation-useful.md)
+[Previous: the baseline](01-establishing-a-baseline.md) · [Investigations](README.md) · [Next: speculation](03-making-speculation-useful.md)
 
-## Objective
-
-GLM-5.2 was slow to read prompts on Galactus even with four GPUs available.
-
-Prompt processing is often called **prefill**. It reads the input and builds the state used to generate an answer. Unlike generation, it can process many input tokens together. That should give the GPU enough work to make large matrix operations worthwhile.
+The first result suggested that I would be better off leaving GLM-5.2's expert computations on the CPU. This seemed odd. During **prefill**, the engine has the entire prompt available and can process many tokens together. If several of those tokens use the same expert, one transfer of its weights to a GPU may serve all of them. I needed to determine how many tokens the engine was actually processing together.
 
 ## Effective Batch Size
 
-Early tests appeared to show that sending expert operations to the GPU could hurt performance. The diagnostic work found an important interaction: in the tested llama-bench build, the prompt length limited the effective microbatch size. Asking for a microbatch of 8192 while testing a 512-token prompt still exercised the smaller case.
+In the build of llama-bench I was using, the length of the prompt limited the effective microbatch size. Asking for a microbatch of 8192 while testing a 512-token prompt still exercised the smaller case.
 
 A **microbatch** is the group of tokens the engine processes together in one part of the calculation. The distinction matters because transferring expert weights has a cost. A larger group can reuse those weights for more work before moving on.
 
-We repeated the comparison with an 8192-token prompt and verified the effective sizes. The [completed ladder](../results/lab-notebook/2026-07-14-1108-v3-diagnostic-run.md#follow-up-tests-and-hardware-monitoring) showed a clear change:
+I repeated the comparison with an 8192-token prompt and verified the effective sizes. The [measurements](../results/lab-notebook/2026-07-14-1108-v3-diagnostic-run.md#follow-up-tests-and-hardware-monitoring) explain why the initial conclusion changed.
 
 | Microbatch | Expert operations offloaded to GPU | CPU-expert control |
 |---|---:|---:|
@@ -24,13 +20,13 @@ We repeated the comparison with an 8192-token prompt and verified the effective 
 | 4096 | 84.62 | 33.54 |
 | 8192 | 104.97 | 33.77 |
 
-Rates are tokens/s. At 512, offload was slower. At 8192, it was about three times as fast as the control. The small-batch result was real, but it answered a narrower question than we had intended.
+Rates are tokens/s. At 512, offload was slower. At 8192, it was about three times as fast as the control. The small-batch result was real, but it answered a narrower question than I had intended.
 
 ## Work Distribution
 
-The scheduler decides which device runs each part of the computation. Its trace showed **731 of 1186 execution splits on ROCm0**. That concentration suggested that the offloaded expert work was not being spread across the cards as we expected.
+The scheduler decides which device runs each part of the computation. Its trace showed **731 of 1186 execution splits on ROCm0**. That concentration suggested that the offloaded expert work was not being spread across the cards as I expected.
 
-A split count is a count of scheduled work segments, not a direct measure of time. Equal counts would show a change in placement, but would not prove that the cards were equally busy or that the model ran faster. We therefore measured both placement and throughput.
+A split count is a count of scheduled work segments, not a direct measure of time. Equal counts would show a change in placement, but would not prove that the cards were equally busy or that the model ran faster. I therefore measured both placement and throughput.
 
 The [placement tests](../results/lab-notebook/2026-07-14-1813-multi-card-placement.md) and [scheduler traces](../results/lab-notebook/2026-07-14-1813-multi-card-placement.md#scheduler-split-counts) led to a round-robin change. It distributed the eligible work across the GPUs. The measured prefill rate moved from **104.97 to 105.71 tokens/s**—too little to establish a useful gain.
 
@@ -54,10 +50,10 @@ The final split counts were 285, 300, 294, and 292. Decode did not show a measur
 
 ## Alternative Hypotheses
 
-We checked container overhead, memory topology, CPU threads, affinity, and transfer behavior. The container's memory bandwidth was within about 1% of the host's. The sampled diagnostic intervals showed no swap traffic or reported CPU steal. A four-stream host-to-device test reached 65.7 GB/s.
+I checked container overhead, memory topology, CPU threads, affinity, and transfer behavior. The container's memory bandwidth was within about 1% of the host's. The sampled diagnostic intervals showed no swap traffic or reported CPU steal. A four-stream host-to-device test reached 65.7 GB/s.
 
 Those observations narrowed the search. They did not mean that every transfer path could sustain that rate or that utilization was balanced at every moment. The complete tests and failures remain in the [July records](../results/lab-notebook/README.md#july-2026) and the [unsuccessful-approach summary](../takeaways/refuted-hypotheses.md).
 
 ## Conclusions
 
-The July comparison applies to GLM-5.2. We moved to Maya before testing the same patch in isolation on later Flash models.
+The July comparison applies to GLM-5.2. I moved to Maya before testing the same patch in isolation on later Flash models.

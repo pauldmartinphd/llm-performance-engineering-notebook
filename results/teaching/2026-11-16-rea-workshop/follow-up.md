@@ -2,7 +2,7 @@
 
 [Workshop guide](README.md) · [Classroom record](../../lab-notebook/2026-11-16-rea-classroom-demo.md)
 
-If your team is still setting up, first check that OpenCode can run the model in LM Studio and call REA. Once those connections work, you can add Ghidra and use it to examine a program that came with your operating system. The native exercise uses an existing executable and requires no sample download or compilation.
+First check that OpenCode can send a request to the model in LM Studio and call REA. Once both connections work, you can finish the exercise with a program already installed on your computer. You can add Ghidra without downloading or compiling a sample program.
 
 ## Finish the model and tool connections
 

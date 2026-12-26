@@ -2,9 +2,9 @@
 
 [Notebook record](../../lab-notebook/2026-11-16-rea-classroom-demo.md) · [Student follow-up](follow-up.md) · [Instructor notes and native exercise](instructor/README.md)
 
-**Format:** 75-minute instructor-led demonstration; Windows and macOS; one capable computer per team. No grading, submission, or formal deliverable.
+This is a 75-minute demonstration for teams using Windows or macOS. Each team needs one computer. There is nothing to submit and the exercise is ungraded.
 
-**Status:** This guide uses the revised November 16 plan. The live sequence starts with the Notes example and leaves Ghidra for the end. Some students needed help finishing setup. The record gives no team-by-team results or successful native analysis.
+The revised November 16 plan starts with the Notes example. Teams that finish setup can add Ghidra at the end. The [classroom record](../../lab-notebook/2026-11-16-rea-classroom-demo.md) describes the setup problems and follow-up.
 
 The goal is to see how a local model can direct a real software investigation and then check its conclusions against evidence. OpenCode runs the agent loop, LM Studio serves the model, REA provides MCP analysis tools, and Ghidra performs native analysis when required. OpenCode connects separately to LM Studio and REA. **Do not install Hopper for this workshop.**
 

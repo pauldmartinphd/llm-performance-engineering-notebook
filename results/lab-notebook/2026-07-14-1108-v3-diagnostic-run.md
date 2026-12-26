@@ -1,24 +1,13 @@
-# July 14 — Diagnosing slow prompt processing on Galactus
+# July 14, 2026 · Tracing prompt processing on Galactus
 
-[All lab records](README.md) · [Related experiment: 2](../../investigations/02-following-the-prefill-bottleneck.md)
+[Lab notebook](README.md) · [Investigation 2](../../investigations/02-following-the-prefill-bottleneck.md)
 
-## Purpose and reasoning
+I collected 94 benchmark rows in the third diagnostic run and another 50 before the fourth run was interrupted. The useful comparison held the prompt at 8,192 tokens. As I increased the microbatch from 512 to 8,192, throughput with expert operations offloaded to the GPUs rose from 25.90 to 104.97 tokens/s. The CPU control stayed near 32–34 tokens/s. This reversal explained why the earlier short prompts had made offload look so unattractive.
 
-Locate the causes of slow GLM-5.2 inference by testing the execution path rather than assuming four GPUs were already fully used. The work covers runtime settings, effective batch size, expert placement, and hardware behavior.
+## Session record
 
-## Experimental design
-
-We ran the v3 diagnostic phases on the recorded July build, retaining individual benchmarks and monitors. We followed with the v4 pp8192 microbatch ladder and placement/workspace tests. We compared offloaded expert operations with the CPU-expert control, and kept completed phases separate from planned or interrupted ones.
-
-## Results
-
-The v3 record contains 94 benchmark rows; the v4 capture contains 50 completed rows before interruption. In the pp8192 ladder, offload rose from 25.90 tokens/s at microbatch 512 to 104.97 at 8192; the CPU-expert control stayed near 32–34. Sampled monitor intervals reported no swap traffic or CPU steal.
-
-## Conclusions
-
-Effective batch size changed whether offload helped. The original small-prompt tests could not answer the large-batch question. Placement and workspace measurements narrowed the next tests, but monitor maxima alone did not prove balanced execution or a thermal cause. The detailed follow-up belongs to this diagnostic investigation, not another experiment created by collecting its logs.
-
-## Detailed record
+<details>
+<summary>Read the July session, including the original discussion, commands and intermediate interpretations</summary>
 
 This entry follows the machine log from the 16-phase `galactus-diag.sh` run. It ran unattended on Galactus from 11:08:13 to 14:25:10 ET (total runtime 3h16m), while the conversation in Sessions 3 and 5 continued in parallel. We run directory `/root/diag-20260714-110813`; MAIN.log (uploaded as results.txt, 175,463 lines) is the source for everything below. We build under test: `657e01125 (10001)`. Hang guard: 10800 s per invocation; deadline: none. Wall-clock times below are mapped from the log's elapsed markers against the 11:08 start.
 
@@ -631,6 +620,8 @@ After teardown: VRAM back to ~16.4 MiB used per GPU; 436 GiB of model still resi
 - Artifacts: `/root/diag-20260714-110813/MAIN.log` (= results.txt, saved 14:33:44 ET) and `monitors/`; script `galactus-diag.sh` saved 11:05:36 ET.
 
 ---
+
+</details>
 
 ## Original logs added October 22, 2026
 

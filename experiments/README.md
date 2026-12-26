@@ -1,6 +1,6 @@
 # Experiment scripts
 
-[galactus-diag.sh](galactus-diag.sh) is the 16-phase diagnostic harness used in the July investigation. Its commands and assumptions belong to that historical configuration; [Session 4](../results/lab-notebook/2026-07-14-1108-v3-diagnostic-run.md) records the run and its failures.
+[galactus-diag.sh](galactus-diag.sh) is the 16-phase diagnostic harness used in the July investigation. Its commands and assumptions belong to that historical configuration; [the July 14 diagnostics](../results/lab-notebook/2026-07-14-1108-v3-diagnostic-run.md) records the run and its failures.
 
 [session-10-rerun.sh](session-10-rerun.sh) records the proposed controlled rerun of the first DSpark sweep. The later measurements in [the August common baseline](../results/lab-notebook/2026-08-15-to-16-common-baseline-2tb.md) superseded that protocol. It remains here as part of the experimental record.
 
@@ -12,4 +12,4 @@ The [reproduction guide](../REPRODUCE.md) covers the model file, build, memory p
 
 ## November 5 Maya v1.1.54 sweep
 
-[maya_benchmark_1154_fixed.py](maya_benchmark_1154_fixed.py) is the supplied historical runner, retained unchanged. It fetches and checks out v1.1.54 in the supplied Maya repository, refreshes the HIP engine, and runs isolated child configurations; it does not make a separate checkout. Production must already be stopped and remains stopped afterward. The [experiment record](../results/lab-notebook/2026-11-05-maya-v1154-prefill-and-peer-ar.md) documents the completed sweep, failed peer retest, dependency and directory-collision failures, and limitations of its blocking reads, cache checks, and quality validation. This notebook update syntax-checks the file but does not execute it or apply the later proposed patches.
+[maya_benchmark_1154_fixed.py](maya_benchmark_1154_fixed.py) is the supplied historical runner, retained unchanged. It fetches and checks out v1.1.54 in the supplied Maya repository, refreshes the HIP engine, and runs isolated child configurations; it does not make a separate checkout. Production must already be stopped and remains stopped afterward. The [experiment record](../results/lab-notebook/2026-11-05-maya-v1154-prefill-and-peer-ar.md) documents the completed sweep, failed peer retest, dependency and directory-collision failures, and limitations of its blocking reads, cache checks, and quality validation. The file preserves the version used for the sweep.

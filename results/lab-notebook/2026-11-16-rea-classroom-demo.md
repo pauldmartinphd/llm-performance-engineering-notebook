@@ -1,12 +1,10 @@
-# A 75-minute team demonstration of local AI-assisted reverse engineering
+# A 75-minute workshop on local AI-assisted reverse engineering
 
-[All lab records](README.md) · [Related experiment: 7](../../investigations/07-other-local-machines.md)
-
-**Record type:** Classroom design, partial setup report, and follow-up exercises.
+[Lab notebook](README.md) · [Investigation 7](../../investigations/07-other-local-machines.md)
 
 **Preparation:** November 15–16, 2026. **Follow-up:** November 18–19, 2026. [Evidence ledger](../raw-logs/2026-11-16-rea-class/README.md) · [Workshop instructions](../teaching/2026-11-16-rea-workshop/README.md) · [Student follow-up](../teaching/2026-11-16-rea-workshop/follow-up.md) · [Instructor exercise and source](../teaching/2026-11-16-rea-workshop/instructor/README.md).
 
-I wanted an engaging demonstration near the end of the semester in which students could assemble a local model, an agent harness, and reverse-engineering tools, then watch them investigate unfamiliar software. The final format was ungraded, with no submission or formal deliverable. Students would work in teams around the strongest available Windows and Mac computers while I demonstrated the sequence.
+Near the end of the semester I wanted the students to see how much they could learn about an unfamiliar program using a model running on one of their own machines. I set aside 75 minutes and organized the demonstration around the Windows and Mac computers available to each team. The exercise was ungraded and there was nothing to turn in.
 
 ## Decisions and changes to the plan
 

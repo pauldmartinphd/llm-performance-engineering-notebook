@@ -1,28 +1,12 @@
-# DeepSeek RDNA 2 FP16-output prefill: measured speedup and fidelity limits
+# FP16 outputs during DeepSeek prefill on RDNA 2
 
-[All lab records](README.md) · [Related experiment: 5](../../investigations/05-tuning-long-prompts.md)
+[Lab notebook](README.md) · [Investigation 5](../../investigations/05-tuning-long-prompts.md)
 
-## Purpose and reasoning
-
-We measure whether the RDNA 2 FP16-output path speeds DeepSeek dense prefill operations. Keeping those outputs in FP16 before widening to FP32 can change both kernel speed and rounding.
-
-## Experimental design
-
-We enabled MAYA_DS4_PROMPT_F16 and its nonfinite check on the two-GPU v1.1.57 setup. We used TP2, 32K chunks, an 800 MiB ring, 1024 MiB reserve, and 128 output tokens. Two starts provide four observations per length. We compared the earlier v1.1.54 baseline separately from the intervening same-version run that requested TP4 but actually used TP2.
-
-## Results
-
-Optimized prefill medians were 389.55, 501.95, and 589.70 tokens/s at 8K, 16K, and 32K. They were about 23.4%, 26.9%, and 29.6% above the same-version TP2 fallback observations. Logs identify the FP16-output path and zero nonfinite outputs.
-
-## Conclusions
-
-The observed timing gain supports the faster path, with an imperfect control and no interleaved requested-TP2 A/B. Zero nonfinite outputs checks overflow, not answer quality. The test does not establish numerical equivalence, optimized 64K performance, or a million-token result. Q8 model weights were unchanged.
-
-## Detailed record
+I wanted to know whether keeping the outputs of selected dense operations in FP16 before widening them to FP32 would reduce prefill time. On two V620s I measured median rates of 389.55, 501.95 and 589.70 tokens/s at 8K, 16K and 32K. The logs showed no nonfinite outputs. That check would catch overflow, but it would miss a change in an answer caused by rounding.
 
 **Experiments: November 9, 2026.**
 
-We enabled `MAYA_DS4_PROMPT_F16=1` with `MAYA_DS4_PROMPT_F16_CHECK=1` on DeepSeek TP2. The dense prompt projections produce FP16 output and widen it to FP32, taking a faster RDNA 2 path while changing rounding. This is a prefill computation setting, separate from DeepSeek's Q8 model weights and its attention-cache representation.
+I enabled `MAYA_DS4_PROMPT_F16=1` with `MAYA_DS4_PROMPT_F16_CHECK=1` on DeepSeek TP2. The dense prompt projections produce FP16 output and widen it to FP32, taking a faster RDNA 2 path while changing rounding. This is a prefill computation setting, separate from DeepSeek's Q8 model weights and its attention-cache representation.
 
 ## Configuration and comparison limits
 
@@ -52,8 +36,6 @@ Zero nonfinite outputs checks overflow, not semantic accuracy, perplexity, or eq
 
 ## Configuration decision
 
-We requested two production profiles, one with this prefill route and one without, keeping TP2 on GPUs 0 and 1. The archive retains `maya-ds4-tp2-fp16.json` and `maya-ds4-tp2-baseline.json`; the final production-named copies are requested in the conversation but absent from the collection. The [deployment record](2026-11-10-maya-dual-model-production.md) distinguishes those retained settings from the later reported operating state.
+I requested two production profiles, one with this prefill route and one without, keeping TP2 on GPUs 0 and 1. The archive retains `maya-ds4-tp2-fp16.json` and `maya-ds4-tp2-baseline.json`; the final production-named copies are requested in the conversation but absent from the collection. The [deployment record](2026-11-10-maya-dual-model-production.md) distinguishes those retained settings from the later reported operating state.
 
-## Sources and recording dates
-
-**Sources:** the supplied November 10 Maya archive and conversation exports; [source ledger and retained evidence](../raw-logs/2026-11-10-maya-collection/README.md). Historical commands describe the experiments; this documentation update ran no inference tests.
+[November 10 Maya archive and conversation excerpts](../raw-logs/2026-11-10-maya-collection/README.md).

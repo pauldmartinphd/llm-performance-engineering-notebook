@@ -1,0 +1,7 @@
+case,context_tokens,gpus,dspark_accepted_pct,load_seconds,outer_wall_seconds,exit_status,decode_median_tps,decode_min_tps,decode_max_tps,prefill_2k_median_tps,prefill_2k_min_tps,prefill_2k_max_tps,prefill_8k_median_tps,prefill_8k_min_tps,prefill_8k_max_tps
+baseline,1048576,4,90,322,587,0,27.2,22.6,34.2,144,143,146,169,169,170
+tp2,1048576,4,88,323,489,0,31.3,26.3,38.8,215,214,217,353,353,354
+adaptive,1048576,4,80,320,584,0,25.0,23.2,34.1,143,143,145,170,170,170
+cpu32,1048576,4,90,204,471,0,24.4,21.4,32.6,143,143,145,169,169,169
+cpu48,1048576,4,89,313,578,0,25.5,22.1,33.6,143,142,145,169,169,170
+baseline-end,1048576,4,87,310,575,0,24.8,23.9,33.5,143,142,145,169,169,169

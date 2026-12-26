@@ -1,16 +1,12 @@
-# 4. Engine Comparisons
+# 4. Comparing llama.cpp, llamda and Maya
 
-[Previous: speculation](03-making-speculation-useful.md) · [Experiments](README.md) · [Next: long prompts](05-tuning-long-prompts.md)
+[Previous: speculation](03-making-speculation-useful.md) · [Investigations](README.md) · [Next: long prompts](05-tuning-long-prompts.md)
 
-## Objective
-
-The July patch improved one part of inference. Later models needed more support, and community work offered more AMD optimizations. Could we combine those changes into a useful local engine?
-
-We called the experimental fork **llamda**. It brought model support, V620 patches, GLM MTP work, and our scheduler changes into one place. The goal was practical: run large models well on the hardware we owned. The test was whether that integration improved measured performance and daily use.
+I combined the V620 changes, support for newer models, GLM multi-token prediction and the July scheduler patch in an experimental fork of llama.cpp that I called **llamda**. Once the code would build and the models would load, I still had to determine whether any of this made inference faster. For that I needed to establish which executable and which libraries had produced each result.
 
 ## Fork Performance
 
-An integrated build can load a model that an older build cannot. That is a real capability change. It does not establish that the engine is faster than a current upstream build that supports the same model.
+I had initially needed the fork simply to load some of the models. Once upstream supported the same export, I could compare the two builds on the same machine.
 
 The [October 22 comparison](../results/lab-notebook/2026-10-22-glm53-build-comparison.md) made that distinction clear. Both benchmarks used the same named GLM-5.3-Flash UD-Q4_K_XL export, 32 CPU threads, CPU-resident routed experts, and an 8192-token prompt.
 
@@ -19,13 +15,13 @@ The [October 22 comparison](../results/lab-notebook/2026-10-22-glm53-build-compa
 | llama.cpp `184f65360` | 284.36 ± 16.33 | 10.16 ± 0.04 |
 | llamda `ca3b1fc30` | 284.20 ± 16.42 | 10.09 ± 0.02 |
 
-Rates are tokens/s. The results were essentially the same under these conditions. The builds differed, so this was not a controlled test of our scheduler patch alone. It also did not support announcing the combined fork as a proven performance improvement.
+Rates are tokens/s. The results were essentially the same under these conditions. The builds differed, so this was not a controlled test of my scheduler patch alone. It also did not support announcing the combined fork as a proven performance improvement.
 
-Some CLI commands created a second problem. Both `llama-cli` and `llamda-cli` printed the same upstream build banner. The command name did not establish which implementation or shared libraries actually ran. We could retain their timings, but we could not use those labels as a sound fork-versus-upstream comparison.
+Some CLI commands created a second problem. Both `llama-cli` and `llamda-cli` printed the same upstream build banner. The command name did not establish which implementation or shared libraries actually ran. I could retain their timings, but I could not use those labels as a sound fork-versus-upstream comparison.
 
 ## Expert Placement
 
-The [earlier GLM-Flash captures](../results/lab-notebook/undated-glm53-flash-placement.md) measured about 19.1–19.4 generated tokens/s with automatic placement. Forcing the routed experts into system RAM produced about 13.7–14.4 without an explicit cache allocation. The effective tensor placement was not captured, so we could not identify the exact reason for the difference.
+The [earlier GLM-Flash captures](../results/lab-notebook/undated-glm53-flash-placement.md) measured about 19.1–19.4 generated tokens/s with automatic placement. Forcing the routed experts into system RAM produced about 13.7–14.4 without an explicit cache allocation. The effective tensor placement was not captured, so I could not identify the exact reason for the difference.
 
 Larger requested expert caches were not consistently faster. Some configurations failed to allocate memory. The [80 GiB cache record](../results/lab-notebook/2026-10-29-glm53-expert-cache.md) also lacked a matching cache-disabled control. Those tests preserved useful questions about residency and execution, but did not establish a general cache-size rule.
 
@@ -33,14 +29,14 @@ The broader lesson was about the complete forward pass. Faster isolated kernels 
 
 ## Maya Results
 
-On October 23 we tested Project Maya v1.1.24 on Galactus. It produced useful interactive generation rates with models that exceeded GPU memory:
+On October 23 I tested Project Maya v1.1.24 on Galactus. It produced useful interactive generation rates with models that exceeded GPU memory:
 
 | Model | Recorded generation rate | Conditions |
 |---|---:|---|
 | GLM-5.3-Flash UD-Q4_K_XL | 31.6 tokens/s | Four V620s; native speculative path; three-answer benchmark |
 | DeepSeek-V4.1-Flash-1017, identified as UD-Q8_K_XL | 29.3 tokens/s | Four V620s; DSpark calibration |
 
-The [GLM A/B test and DeepSeek calibration](../results/lab-notebook/2026-10-23-maya-glm53-speculation.md) established the benefit of speculation within Maya. They also gave us a working path for daily use.
+The [GLM A/B test and DeepSeek calibration](../results/lab-notebook/2026-10-23-maya-glm53-speculation.md) established the benefit of speculation within Maya. They also gave me a working path for daily use.
 
 This did not mean Maya won every comparison. Its dedicated GLM 8K prefill measured about 240–242 tokens/s, below the roughly 284 in the earlier llama-bench comparison. The engines also used different prompts, context allocations, placement, and speculative paths. Dividing one generation rate by another would hide those differences.
 
@@ -48,9 +44,9 @@ The practical reason to move was that Maya's tested configurations generated ans
 
 ## Conclusions
 
-We withdrew the performance announcement for llamda and kept it as an experimental record. The integration work, failed tests, and July patch still belong in the notebook. Their value does not depend on presenting the combined fork as a success it had not demonstrated.
+I withdrew the performance announcement for llamda and kept it as an experimental record. The integration work, failed tests, and July patch still belong in the notebook. Their value does not depend on presenting the combined fork as a success it had not demonstrated.
 
-We then prioritized Maya for the large-model service. The [October 28 status review](../results/lab-notebook/2026-10-28-maya-priority-and-upstream-status.md) separates that choice from unfinished upstream work and proposed model alternatives. From there, the main questions became how to reduce long-prompt waits and how to allocate four GPUs between two models.
+I then prioritized Maya for the large-model service. The [October 28 status review](../results/lab-notebook/2026-10-28-maya-priority-and-upstream-status.md) separates that choice from unfinished upstream work and proposed model alternatives. From there, the main questions became how to reduce long-prompt waits and how to allocate four GPUs between two models.
 
 ## Operational Observations
 

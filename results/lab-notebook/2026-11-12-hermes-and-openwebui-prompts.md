@@ -1,12 +1,10 @@
-# Open WebUI and Hermes: prompt revision candidates and applied research guidance
+# Revising research instructions in Open WebUI and Hermes
 
-[All lab records](README.md) · [Related experiment: 7](../../investigations/07-other-local-machines.md)
-
-**Record type:** Prompt design discussion, generated candidates, and limited profile edits; no controlled prompt-quality benchmark.
+[Lab notebook](README.md) · [Investigation 7](../../investigations/07-other-local-machines.md)
 
 **Work:** November 12–13, 2026. [Evidence ledger](../raw-logs/2026-11-12-hermes/README.md).
 
-I considered combining my existing instructions with published Claude system prompts for Open WebUI and Hermes. The discussion converged on keeping my evidence and writing requirements as the foundation, adapting tool instructions to each runtime, and borrowing useful behaviors rather than copying another product's full prompt. Claims about training or distillation did not establish that a published Claude chat prompt would improve these local models.
+I wanted to keep the instructions I had written about evidence and writing style while adapting the tool instructions to Open WebUI and Hermes. I reviewed published Claude prompts for ideas. I had no measurements showing that a complete prompt written for another model and tool environment would improve either of mine.
 
 Private supplied prompt files, archives, writing samples, and personal background are not reproduced here. This record preserves the design decisions and test status without their attachment names or contents.
 

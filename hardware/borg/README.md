@@ -1,6 +1,8 @@
-# Borg — platform
+# Borg
 
-Borg is the second machine in the fleet, alongside [Galactus](../galactus/README.md). It has two roles: LLM inference for agentic coding, and multi-era Windows support, with native 3D audio and video from Windows 98 through 11 through period-correct GPU and sound hardware. The [methodology](../../results/methodology.md) applies here too. Figures marked unmeasured have no benchmark on record yet.
+[Machines](../README.md) · [Models](../../results/README.md) · [Lab notebook](../../results/lab-notebook/README.md)
+
+I use Borg for two purposes. I want to run coding models on its two Radeon cards and retain native 3D audio and video support for Windows versions from 98 through 11. The latter explains the additional hardware below. I have yet to measure [memory bandwidth or inference throughput](../../results/methodology.md) on this machine.
 
 ## Compute
 
@@ -10,7 +12,7 @@ The CPU is an AMD Threadripper Pro 3995WX (Zen 2, 64C/128T, WRX80, 8-channel).
 
 The memory is 512 GB of DDR4 ECC RDIMM (8 channels, 2400 MT/s, Samsung).
 
-We have not measured the bandwidth. The theoretical 8-channel DDR4-2400 peak is 153.6 GB/s. At Galactus-like efficiency (81% of theoretical), that would give roughly 120 to 125 GB/s, about 20% below Galactus's 152 GB/s, with proportionally lower CPU-MoE decode expectations for the shared models. That estimate depends on a STREAM sweep (spread binding, RFO-corrected, per methodology §1) confirming the bandwidth.
+Eight channels of DDR4-2400 have a theoretical peak of 153.6 GB/s. If Borg sustained the 81% of peak I measured on [Galactus](../galactus/README.md) with 1 TB of RAM, I would expect roughly 120–125 GB/s. A STREAM sweep on Borg would let me check that assumption before using it to estimate generation speed.
 
 ## GPUs
 

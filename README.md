@@ -1,57 +1,43 @@
 # LLM Performance Engineering Notebook
 
-We measure how fast large language models run when some of their weights must stay in system RAM. Most of the tests use Galactus, a four-GPU AMD server.
+How fast can I run a language model when most of its weights will not fit on the GPUs? I started looking into this question on [Galactus](hardware/galactus/README.md), an AMD EPYC 7713 server with four Radeon Pro V620s. The four cards provide about 120 GiB of GPU memory. Several of the models I wanted to use require hundreds of gigabytes just to store the weights.
 
-## Contents
+A mixture-of-experts model uses only a subset of its experts for each token. On Galactus I have enough system RAM to hold the entire model. I can leave most of the experts there and still use the GPUs for the rest of the computation. The difficulty is determining which weights to keep on the cards and how much time I spend moving the others.
 
-| Section | Content |
+## Reading the notebook
+
+| Start here | What you’ll find |
 |---|---|
-| [Results by Model](results/README.md) | Measurements across Galactus and other machines |
-| [Lab Notebook](results/lab-notebook/README.md) | Dated experiments and results |
-| [Experiments](investigations/README.md) | Connected accounts of the tests and decisions |
-| [Findings](takeaways/general-principles.md) | Measured gains and limitations |
+| [Results by model](results/README.md) | Measurements for each model and checkpoint, including the five-model comparison on Galactus |
+| [Results by machine](hardware/README.md) | The hardware, software and experiments on Galactus, SilverSurfer, Magneto and the other machines |
+| [Lab notebook](results/lab-notebook/README.md) | Dated entries with settings, measurements, failures and the decisions I made at the time |
+| [Investigations](investigations/README.md) | How I worked through a problem across several experiments |
+| [Findings](takeaways/general-principles.md) | What changed performance, how much it changed and which explanations I could rule out |
 
-## Open-Weight Model Results
+## Selected measurements
 
-The Galactus rows use Project Maya on Radeon Pro V620 GPUs. The MacBook run reports an engine selection of `Auto`. All rates are in tokens/s.
+I measure **prefill**, the rate at which the model processes the prompt, separately from **decode**, the rate at which it generates the answer. All rates in the table are in tokens/s. A dash means I have no corresponding measurement for that run.
 
-| Model | Tested setup | Short decode | Prefill at 32K | Decode after 32K |
+| Model | Machine and configuration | Short decode | 32K prefill | Decode after 32K |
 |---|---|---:|---:|---:|
-| [GLM-5.3-Flash](results/glm-5.3-flash.md) | 2 V620s, `UD-Q4_K_XL`, MTP, INT8 streaming KV for the 32K run | 21.5 mean (FP16 KV) | 292.0 mean | 22.1 mean |
-| [DeepSeek-V4.1-Flash-1017](results/deepseek-v4.1-flash.md) | 2 V620s, `UD-Q8_K_XL`, DSpark, FP16-output prefill for the 32K run | 29.0 mean | 589.70 median | 28.60 median |
-| [GLM-5.3 (full)](results/lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md) | 4 V620s, `UD-Q4_K_XL`, MTP, tuned layer split and expert profile | 8.9 median | 100.01 | 6.10 |
-| [Qwen4-35B-A3B](results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) | MacBook, `oQ8e-mtp`, Code (Python) | 73.0 (1K prompt) | 652.5 | 52.6 |
+| [DeepSeek-V4.1-Flash-1214](results/lab-notebook/2026-12-16-deepseek-1214.md) | Galactus, 4 V620s, `UD-Q8_K_XL`, DSpark, `tp2` case | 31.3 median | — | — |
+| [DeepSeek-V4.1-Flash-1017](results/deepseek-v4.1-flash.md) | Galactus, 2 V620s, `UD-Q8_K_XL`, DSpark, FP16-output prefill for 32K | 29.0 mean | 589.70 median | 28.60 median |
+| [GLM-5.3-Flash](results/glm-5.3-flash.md) | Galactus, 2 V620s, `UD-Q4_K_XL`, MTP, FP16 KV for short decode and INT8 streaming KV for 32K | 21.5 mean | 292.0 mean | 22.1 mean |
+| [GLM-5.3](results/lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md) | Galactus, 4 V620s, `UD-Q4_K_XL`, MTP, tuned layer split and expert placement | 8.9 median | 100.01 | 6.10 |
+| [Qwen4-35B-A3B](results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) | MacBook, `oQ8e-mtp`, Code (Python), engine set to `Auto` | 73.0 at 1K | 652.5 | 52.6 |
 
-The Galactus short decode figures come from separate built-in benchmarks. The two Flash runs used 32K prompt targets. Full GLM used one exact 32,768-token input. The MacBook rates come from one single-request sweep. The runs used different prompts, software, and hardware. Answer quality at these settings remains unmeasured. [GLM-Flash KV test](results/lab-notebook/2026-11-09-glm-flash-kv-cache.md) · [DeepSeek prefill test](results/lab-notebook/2026-11-09-deepseek-fp16-prefill.md)
+The Galactus results come from Project Maya. The short decode tests were separate from the long requests. [DeepSeek 1017](results/lab-notebook/2026-11-09-deepseek-fp16-prefill.md) and [GLM-Flash](results/lab-notebook/2026-11-09-glm-flash-kv-cache.md) used 32K prompt targets. Full GLM processed exactly 32,768 tokens. The machines, prompts and software differ, and I did not score the answers. For a comparison under common conditions, see the [August baseline](results/README.md#august-comparison-on-galactus).
 
-The November 10 setup hosted DeepSeek on GPUs 0–1 and GLM-Flash on GPUs 2–3. The December retest used all four GPUs for full GLM-5.3, raising 8K prefill from 44 to 96 tokens/s on Maya v1.1.93. All three configurations requested a 1,048,576-token capacity. The full-model retest completed a fresh 131,072-token prompt at 85.90 tokens/s. [November deployment](results/lab-notebook/2026-11-10-maya-dual-model-production.md) · [December retest](results/lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md)
+The distinction between prefill and decode matters when I give a model a long document. At 64K, Qwen4 on the MacBook still generated 48.5 tokens/s, yet 111.7 seconds of the 114.3-second request elapsed before the first token appeared. In this case there was considerably more time to be saved in reading the document than in writing the answer.
 
-On the MacBook, Qwen4 processed a 64K prompt at 586.9 tokens/s and generated at 48.5 tokens/s, with 40.0 GB of reported peak memory. The 8× batch reported 90.8 tokens/s generation and a 16.10-second average wait to first token. [Full MacBook results](results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md)
+## Sharing Galactus
 
-## Purpose
+In [November](results/lab-notebook/2026-11-10-maya-dual-model-production.md) I assigned two cards to DeepSeek 1017 and two to GLM-5.3-Flash. In December I used all four cards for separate tests of full GLM-5.3 and DeepSeek 1214. Full GLM completed a fresh 131,072-token prompt at 85.90 tokens/s. With DeepSeek 1214, the `tp2` case processed the 8K prompt at 353 tokens/s, compared with 169 in both baseline runs.
 
-Some of the models exceed the combined memory of all four GPUs. Reading weights from system RAM can limit how quickly the engine processes a prompt or generates the next token.
+I plan to split the cards between **DeepSeek-V4.1-Flash-1214 and Mistral 5 Flash (NemoChonk Flash)**. I have yet to measure [how the two models perform together](investigations/06-sharing-galactus.md#the-next-pair). [NemoChonk Nano](results/lab-notebook/2026-12-21-gufo-nano.md) is the smaller model I loaded on SilverSurfer.
 
-A mixture-of-experts model uses a subset of its expert networks for each token. Galactus can keep the full set in system RAM and cache frequently used experts on the GPUs.
+## Methods and evidence
 
-We measure prompt reading and answer generation separately. A model that writes quickly may still take minutes to read a long input. We also distinguish a model's configured context limit from the prompt lengths we have actually tested.
+The [unsuccessful approaches](takeaways/refuted-hypotheses.md) include settings that slowed the model and those that prevented it from loading. The [measurement guide](results/methodology.md) explains the controls. The [reproduction guide](REPRODUCE.md) links the [experiment scripts](experiments/README.md), [patches](patches/README.md) and the procedures for particular builds. The [data tables](results/data/), [original captures](results/raw-logs/) and [reference notes](results/reference-notes/README.md) supply the supporting material.
 
-## Experimental History
-
-The main machine is **Galactus**, an EPYC 7713 server with eight-channel DDR4 and four Radeon Pro V620 GPUs. It had 1 TB of RAM during the July work and 2 TB from August onward. The [hardware notes](hardware/README.md) give the configurations and changes.
-
-We measured memory bandwidth and benchmarked five models under the same settings.
-
-The July GLM-5.2 investigation found two prefill problems: tests had used a smaller effective batch than intended, and the scheduler concentrated offloaded work while waiting on routing information. A combined patch improved the tested prefill rate by 13.7%. Spreading the work alone did not produce that gain.
-
-We later combined AMD and model-support work in an experimental fork called llamda. Its revision-identified benchmarks were nearly the same as upstream llama.cpp. We kept the work as an experiment and withdrew the performance announcement.
-
-On October 23, Project Maya generated 31.6 tokens/s with GLM-5.3-Flash and 29.3 tokens/s with DeepSeek-V4.1-Flash in separate four-GPU tests. The later tests focused on long prompts, expert-cache memory, precision settings, and dividing the four GPUs between two models. Separate notebook branches cover oMLX on an M2 Max laptop and Gufo on a Ryzen AI Max+ laptop.
-
-## Supporting Material
-
-The [results index](results/README.md) collects the model measurements. The [measurement guide](results/methodology.md) explains the terms and controls; the [reproduction guide](REPRODUCE.md) links the recorded procedures. [Data tables](results/data/), [raw captures](results/raw-logs/), and [source notes](results/reference-notes/README.md) preserve the details behind the accounts.
-
-The [unsuccessful approaches](takeaways/refuted-hypotheses.md) include settings that reduced throughput or prevented a model from loading.
-
-Code in `patches/` and `experiments/` is MIT-licensed. Authored text and data are CC BY 4.0; third-party snapshots retain their own licenses. Licensing details are in [LICENSING.md](LICENSING.md). This project is not affiliated with AMD, llama.cpp, or a model vendor.
+Code in `patches/` and `experiments/` is MIT-licensed. Authored text and data are CC BY 4.0. Third-party snapshots retain their own licenses. See [Licensing](LICENSING.md). This project is independent of AMD, llama.cpp and the model vendors.

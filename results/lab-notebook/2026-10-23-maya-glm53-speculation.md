@@ -1,28 +1,12 @@
-# Two large MoE models at roughly 30 tokens/s on four V620s
+# Testing speculative decoding on four V620s
 
-[All lab records](README.md) · [Related experiment: 4](../../investigations/04-from-the-fork-to-maya.md)
+[Lab notebook](README.md) · [Investigation 4](../../investigations/04-from-the-fork-to-maya.md)
 
-## Purpose and reasoning
-
-We test Maya with the existing GLM-Flash export, measure the effect of its speculative path, and check whether head grouping or draft-expert settings improve on the defaults.
-
-## Experimental design
-
-We used four V620s, the recorded Q4 pack, 32768 context, greedy decoding, and three 256-token answers. We compared default speculation with NO_SPEC=1, then varied the head GPU count and MTP_KEEP. We measured 2K/8K prefill separately. DeepSeek's DSpark calibration is a distinct workload linked in this entry.
-
-## Results
-
-GLM mean generation was 31.6 tokens/s with speculation and 19.9 without; an earlier default pass measured 29.4. Head counts one and three were slower than the default two. The KEEP sweep did not establish a better default. DeepSeek's separate calibration reached 29.3 tokens/s.
-
-## Conclusions
-
-GLM speculation gave a 58.8% within-test gain, and the working defaults were worth retaining. Nearby KEEP results need repeated trials to rank reliably. The GLM and DeepSeek rates do not form a matched model comparison or demonstrate simultaneous serving at those rates.
-
-## Detailed record
+I ran GLM-5.3-Flash on the four V620s with and without Maya's speculative decoding. Over three 256-token answers, the mean generation rate increased from 19.9 to 31.6 tokens/s. I then varied the number of GPUs assigned to the prediction head and the number of draft experts kept resident. Neither change gave me a reason to replace the defaults. I measured 2K and 8K prefill separately.
 
 **Measured:** October 23, 2026. **Machine:** Galactus, EPYC 7713, 2 TiB RAM, four Radeon Pro V620 GPUs in Proxmox LXC. **Engine:** Project Maya v1.1.24, HIP. [GLM source record](../raw-logs/2026-10-23-maya-glm-and-builds/README.md) · [DeepSeek benchmark and calibration](2026-10-23-deepseek41-cache-and-maya.md).
 
-This is a substantial milestone for Galactus. We now have **GLM-5.3-Flash UD-Q4_K_XL at 31.6 generated tokens/s** and **DeepSeek-V4.1-Flash-1017 UD-Q8_K_XL at 29.3 tokens/s with DSpark** on the same four V620s. Both models exceed the available GPU memory, yet the recorded configurations reach approximately 30 tokens/s using the server's GPU and system memory together. We are using Maya for this stage of the investigation.
+On the same four cards I also measured **29.3 tokens/s with DSpark** for [DeepSeek-V4.1-Flash-1017](2026-10-23-deepseek41-cache-and-maya.md). The two models each exceeded the available GPU memory. I ran them separately and used different workloads, so the small difference between their rates tells me little about their relative performance.
 
 The GLM result uses the existing Unsloth Q4_K_XL export. The DeepSeek conversation identifies UD-Q8_K_XL as the intended export; the retained Maya output does not print its actual model path. That filename describes a mixed-format model, not uniform eight-bit weights. The measurements are separate runs, not evidence that both models sustain these rates concurrently. The GLM result is for Flash, not the larger GLM-5.3 flagship.
 
@@ -64,7 +48,7 @@ The second configuration was prepared with `MAYA_GLM_NO_SPEC=1`. The source reco
 | 16:29 | Default speculative path | 78 | 30.7 / 31.1 / 33.1 | 31.6 | 238 | 242 |
 | 16:32 | `MAYA_GLM_NO_SPEC=1` | 78 | 19.7 / 20.2 / 19.8 | 19.9 | 239 | 241 |
 
-Speculation improves generation substantially in this comparison while the dedicated prefill rates remain nearly unchanged. The two default runs also differ by about 7.5%, so we retain both rather than present 31.6 as an invariant rate. These are benchmark means across different prompts, not repeated measurements of one identical request, and we did not perform a long-context quality evaluation or sustained service-load test.
+Speculation improves generation substantially in this comparison while the dedicated prefill rates remain nearly unchanged. The two default runs also differ by about 7.5%, so I retain both rather than present 31.6 as an invariant rate. These are benchmark means across different prompts, not repeated measurements of one identical request, and I did not perform a long-context quality evaluation or sustained service-load test.
 
 ## Speculative-head sweep
 
@@ -92,7 +76,7 @@ The same version's documentation gives `MAYA_GLM_MTP_KEEP` a default of two. It 
 
 The final KEEP=4 capture stops before the summary; 28.6 is the arithmetic mean of its three printed rates, not a printed benchmark mean. The default row is reused from the A/B test, not an additional repetition. All variant loads report 78 seconds.
 
-The defaults gave the highest observed result in both sweeps, so we retained them. KEEP=0 and KEEP=3 were close enough to the default that repeated interleaved trials would be needed to rank them reliably. The evidence supports retaining a working configuration more strongly than it supports calling that configuration a universal optimum.
+The defaults gave the highest observed result in both sweeps, so I retained them. KEEP=0 and KEEP=3 were close enough to the default that repeated interleaved trials would be needed to rank them reliably. The evidence supports retaining a working configuration more strongly than it supports calling that configuration a universal optimum.
 
 ## Operational findings
 
@@ -106,8 +90,7 @@ The conversation ends with requests to rename the configurations to `maya-glm5.3
 
 The [October 22 dedicated benchmarks](2026-10-22-glm53-build-comparison.md) measured approximately 284 tokens/s at pp8192 and 10 tokens/s at tg128/tg256 for both llama.cpp and llAMDa. Their CLI runs reached 17.8–18.1 generated tokens/s with automatic placement and requested MTP. Maya now delivers roughly 30 tokens/s from the same named GLM export, with a speculation-off control that explains a substantial part of its own generation improvement.
 
-The engines still differ in context allocation, prompts, speculation paths, and placement. We therefore do not treat the ratio between Maya generation and a llama-bench tg row as an isolated engine speedup. Nor does Maya lead every metric: the dedicated llama-bench pp8192 rates are numerically higher than Maya's 240–242. The practical milestone is that both large models now generate at roughly 30 tokens/s in the recorded Maya configurations, with the GLM A/B result and DeepSeek calibration showing why speculative execution is worth retaining.
-
+The engines still differ in context allocation, prompts, speculation paths, and placement. I therefore do not treat the ratio between Maya generation and a llama-bench tg row as an isolated engine speedup. Nor does Maya lead every metric: the dedicated llama-bench pp8192 rates are numerically higher than Maya's 240–242. The practical milestone is that both large models now generate at roughly 30 tokens/s in the recorded Maya configurations, with the GLM A/B result and DeepSeek calibration showing why speculative execution is worth retaining.
 
 ## Setup choices and proposals retained from the source discussion
 

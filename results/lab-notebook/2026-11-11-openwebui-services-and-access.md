@@ -1,8 +1,6 @@
 # Connecting Open WebUI to Maya
 
-[All lab records](README.md) · [Related experiment: 6](../../investigations/06-sharing-galactus.md)
-
-**Record type:** Deployment configuration and access tests; no model-throughput measurement.
+[Lab notebook](README.md) · [Investigation 6](../../investigations/06-sharing-galactus.md)
 
 **Work:** November 11–13, 2026. **System:** Galactus, Open WebUI and Maya in CT 100, Open Terminal in CT 104, Docling in CT 105. [Evidence and source-turn ledger](../raw-logs/2026-11-11-openwebui-tools/README.md).
 
@@ -85,4 +83,4 @@ The access-policy objective was to permit that user to reach **Open WebUI on `10
 
 Split DNS for the internal domain through `10.0.0.1`, including use with an exit node, was also discussed. No successful DNS query was captured. Reachability of the resolver must be considered together with the restricted user's ACL, rather than assuming a nameserver setting alone grants DNS access. The broader router, Proxmox administration, storage, and home-automation discussion is separated into topic transcripts outside this notebook.
 
-The service and access changes made the local tool pipeline usable while preserving the tuned Maya setup. Remaining limits include complete final configuration snapshots, overlapping-load performance, and independent remote-access verification. This documentation update applied no network or service changes.
+I could use the local tools with the tuned Maya configuration. I still lacked complete snapshots of the final settings, a test under concurrent load and an independent check of remote access.

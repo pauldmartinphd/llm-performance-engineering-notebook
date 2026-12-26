@@ -1,28 +1,12 @@
-# DeepSeek-V4 DSpark investigation and interval notes
+# Early DSpark tests with DeepSeek-V4-Flash-0731
 
-[All lab records](README.md) · [Related experiment: 3](../../investigations/03-making-speculation-useful.md)
+[Lab notebook](README.md) · [Investigation 3](../../investigations/03-making-speculation-useful.md)
 
-## Purpose and reasoning
+I recorded the first DeepSeek draft-length tests by hand. One observation reached 14.7 tokens/s, but a conflicting threshold result and an unsuccessful attempt to capture the terminal output limit the comparison. I use the later common-build result of 14.1 ± 0.7 tokens/s when comparing speculative generation across models.
 
-We investigate DSpark settings and preserve the interval between the July patch work and the August common benchmark. Drafting was intended to reduce the cost of sequential target-model generation.
+*Later results: [the 2 TB STREAM sweep](2026-08-15-stream-rebaseline-2tb.md) confirmed the sustained bandwidth, and [the August common baseline](2026-08-15-to-16-common-baseline-2tb.md) repeated speculative decode on a common build. The table below remains provisional, with the p-min conflict unresolved. The description of 14.7 t/s as the fastest result on any model overlooks the April MiniMax resident-offload result of 17.37 t/s.*
 
-## Experimental design
-
-We compared the hand-collected DeepSeek-V4-Flash-0731 draft-length and confidence-threshold results, and recorded the attempted terminal-capture method. We kept hardware changes, uncompleted plans, and the later common-build checks separate. Exact run times and some acceptance counters were not retained.
-
-## Results
-
-The compiled record reports useful DSpark generation results, including an initial 14.7 tokens/s observation, but also contains a conflicting confidence-threshold row and failed timing capture. The later common-build tests record 14.1 ± 0.7 tokens/s for DeepSeek speculation.
-
-## Conclusions
-
-The early observations justified a cleaner repeated test; they did not establish every setting comparison. The unresolved row stays unresolved. The later common-build result is the stronger reference, while the original measurements and capture failure remain part of this record.
-
-## Detailed record
-
-*Later results: [the 2 TB STREAM rebaseline](2026-08-15-stream-rebaseline-2tb.md) completed the memory rebaseline, and [the August common baseline](2026-08-15-to-16-common-baseline-2tb.md) repeated speculative decode on a common build. The table below remains provisional, with the p-min conflict unresolved. The description of 14.7 t/s as the fastest result on any model overlooks the April MiniMax resident-offload result of 17.37 t/s.*
-
-*Continuation of the Galactus Lab Notebook (Sessions 1–9, July 13–21, 2026). We run dates are unknown. Benchmark figures in Session 10 were hand-collected from our terminal — the log-capture instrumentation failed (recorded below as its own finding). Times of day were not recorded, so the entries follow the order of the conversation, as in Session 9.*
+*Continuation of the Galactus Lab Notebook (Sessions 1–9, July 13–21, 2026). I did not record the dates of the runs. Benchmark figures in Session 10 were hand-collected from my terminal — the log-capture instrumentation failed (recorded below as its own finding). Times of day were not recorded, so the entries follow the order of the conversation, as in Session 9.*
 
 ---
 
@@ -73,7 +57,7 @@ huggingface-cli download am17an/DeepseekV4-Flash-20260731-DSpark \
   --local-dir /models/DeepSeek-V4-Flash/DSpark
 ```
 
-We check with gguf_dump before loading:
+I check with gguf_dump before loading:
 
 ```
 general.architecture = 'dflash'
@@ -146,4 +130,4 @@ The baseline without speculation was measured twice during the session: **10.3**
 
 ## Original logs added October 22, 2026
 
-The October archive supplies four V4-Flash-0731 server logs with explicit draft acceptance counts, including n-max 5 runs at 11.35 and 12.22 t/s. [the speculation and rebenchmark records](2026-08-15-to-16-common-baseline-2tb.md#individual-runs-and-benchmark-file-checks) records all four and separates them from the August CLI runs and later V4.1 tests.
+The October archive supplies four V4-Flash-0731 server logs with explicit draft acceptance counts, including n-max 5 runs at 11.35 and 12.22 t/s. [The speculation and rebenchmark records](2026-08-15-to-16-common-baseline-2tb.md#individual-runs-and-benchmark-file-checks) records all four and separates them from the August CLI runs and later V4.1 tests.
