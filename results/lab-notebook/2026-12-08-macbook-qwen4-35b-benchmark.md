@@ -1,8 +1,8 @@
-# Qwen4-35B-A3B on the MacBook
+# Qwen4-35B-A3B on my MacBook M2 Max
 
 [All lab records](README.md) · [Results by model and machine](../README.md)
 
-**Reported December 8, 2026.** The benchmark output identifies the context as **Code (Python)**, the model as `Qwen4-35B-A3B-oQ8e-mtp`, and the engine selection as `Auto`. The run date, MacBook chip and memory configuration, resolved backend, and benchmark version are unrecorded.
+**Reported December 8, 2026.** I ran this benchmark on my MacBook M2 Max. The output identifies the context as **Code (Python)**, the model as `Qwen4-35B-A3B-oQ8e-mtp` and the engine selection as `Auto`. It does not give the run date, memory configuration, engine actually used or benchmark version.
 
 ## Single requests
 

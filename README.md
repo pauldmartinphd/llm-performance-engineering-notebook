@@ -45,17 +45,17 @@ I used AI to help design the experiments, write [benchmark scripts](experiments/
 
 I measure **prefill**, the rate at which the model processes the prompt, separately from **decode**, the rate at which it generates the answer. All rates in the table are in tokens/s. A dash means I have no corresponding measurement for that run.
 
-| Model | Machine and configuration | Short decode | 32K prefill | Decode after 32K |
-|---|---|---:|---:|---:|
-| [DeepSeek-V4.1-Flash-1214](results/lab-notebook/2026-12-16-deepseek-1214.md) | Galactus, 4 V620s, `UD-Q8_K_XL`, DSpark, `tp2` case | 31.3 median | — | — |
-| [DeepSeek-V4.1-Flash-1017](results/deepseek-v4.1-flash.md) | Galactus, 2 V620s, `UD-Q8_K_XL`, DSpark, FP16-output prefill for 32K | 29.0 mean | 589.70 median | 28.60 median |
-| [GLM-5.3-Flash](results/glm-5.3-flash.md) | Galactus, 2 V620s, `UD-Q4_K_XL`, MTP, FP16 KV for short decode and INT8 streaming KV for 32K | 21.5 mean | 292.0 mean | 22.1 mean |
-| [GLM-5.3](results/lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md) | Galactus, 4 V620s, `UD-Q4_K_XL`, MTP, tuned layer split and expert placement | 8.9 median | 100.01 | 6.10 |
-| [Qwen4-35B-A3B](results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) | MacBook, `oQ8e-mtp`, Code (Python), engine set to `Auto` | 73.0 at 1K | 652.5 | 52.6 |
+| Model | Machine | Configuration | Short decode | 32K prefill | Decode after 32K |
+|---|---|---|---:|---:|---:|
+| [DeepSeek-V4.1-Flash-1214](results/lab-notebook/2026-12-16-deepseek-1214.md) | Galactus | 4 V620s, `UD-Q8_K_XL`, DSpark, `tp2` case | 31.3 median | — | — |
+| [DeepSeek-V4.1-Flash-1017](results/deepseek-v4.1-flash.md) | Galactus | 2 V620s, `UD-Q8_K_XL`, DSpark, FP16-output prefill for 32K | 29.0 mean | 589.70 median | 28.60 median |
+| [GLM-5.3-Flash](results/glm-5.3-flash.md) | Galactus | 2 V620s, `UD-Q4_K_XL`, MTP, FP16 KV for short decode and INT8 streaming KV for 32K | 21.5 mean | 292.0 mean | 22.1 mean |
+| [GLM-5.3](results/lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md) | Galactus | 4 V620s, `UD-Q4_K_XL`, MTP, tuned layer split and expert placement | 8.9 median | 100.01 | 6.10 |
+| [Qwen4-35B-A3B](results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) | MacBook M2 Max | `oQ8e-mtp`, Code (Python), engine set to `Auto` | 73.0 at 1K | 652.5 | 52.6 |
 
 The Galactus results come from Project Maya. The short decode tests were separate from the long requests. [DeepSeek 1017](results/lab-notebook/2026-11-09-deepseek-fp16-prefill.md) and [GLM-Flash](results/lab-notebook/2026-11-09-glm-flash-kv-cache.md) used 32K prompt targets. Full GLM processed exactly 32,768 tokens. The machines, prompts and software differ, and I did not score the answers. For a comparison under common conditions, see the [August baseline](results/README.md#august-comparison-on-galactus).
 
-For example, the [64K Qwen4 request](results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) took 114.3 seconds, of which 111.7 elapsed before the first token appeared. Although Qwen4 generated 48.5 tokens/s, improving generation alone could have reduced the total time by at most 2.6 seconds.
+On my MacBook M2 Max, the [64K Qwen4 request](results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) took 114.3 seconds, of which 111.7 elapsed before the first token appeared. Although Qwen4 generated 48.5 tokens/s, improving generation alone could have reduced the total time by at most 2.6 seconds.
 
 ## Sharing Galactus
 

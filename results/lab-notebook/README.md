@@ -115,7 +115,7 @@ I retested full GLM-5.3, updated DeepSeek and evaluated NemoChonk Nano on Silver
 | Date | Entry | Observation or question |
 |---|---|---|
 | Dec 3–4 | [Full GLM-5.3 on four GPUs](2026-12-03-to-04-maya-full-glm53-retest.md) | After tuning, 8K prefill rose from 44 to 96 tokens/s. I tested fresh prompts through 128K. |
-| Dec 8 report | [Qwen4 on the MacBook](2026-12-08-macbook-qwen4-35b-benchmark.md) | I compared single requests from 1K to 64K and batches of up to eight. |
+| Dec 8 report | [Qwen4 on the MacBook M2 Max](2026-12-08-macbook-qwen4-35b-benchmark.md) | I compared single requests from 1K to 64K and batches of up to eight. |
 | Dec 10 | [DeepSeek delegating to Qwen4](2026-12-10-hermes-delegation.md) | One tool inventory took 19.58 seconds. I examined what the citation tools could verify. |
 | Dec 15–16 | [DeepSeek 1214 on Galactus](2026-12-16-deepseek-1214.md) | The `tp2` case read 8K at 353 tokens/s. Both baselines measured 169. |
 | Dec 19–21 | [NemoChonk Nano on SilverSurfer](2026-12-21-gufo-nano.md) | Gufo rejected the Q8 export. Q4 loaded in 14.404 seconds and appeared in Hermes. |

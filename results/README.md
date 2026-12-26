@@ -30,7 +30,7 @@ In the [November full GLM test](lab-notebook/2026-11-09-full-glm53-placement.md)
 
 | Model | Machine and test | Result |
 |---|---|---|
-| [Qwen4-35B-A3B](lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) | MacBook, `oQ8e-mtp`, Code (Python), `Auto` | 652.5 prefill and 52.6 decode at 32K. At 64K peak memory reached 40.0 GB. The 8× batch reported 90.8 aggregate decode. |
+| [Qwen4-35B-A3B](lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) | MacBook M2 Max, `oQ8e-mtp`, Code (Python), `Auto` | 652.5 prefill and 52.6 decode at 32K. At 64K peak memory reached 40.0 GB. The 8× batch reported 90.8 aggregate decode. |
 | [Qwen3.8-27B](qwen-3.8-27b.md) | Magneto, oMLX | Initial 4K prefill and decode were 156.1 and 16.4. A later screenshot showed 171.0 and 16.9 with incomplete settings. |
 | [Qwen3.8-Flash-Next](qwen-3.8-flash-next.md) | SilverSurfer, Gufo | 318 tokens at 29.85 on battery after a 63-token prompt. |
 | [Qwen 3.5 397B](qwen-3.5-397b.md) | Galactus, llama.cpp | [April placement tests](lab-notebook/2026-04-07-to-17-thread-and-batch-tests.md) and August comparison below. |

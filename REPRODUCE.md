@@ -14,7 +14,9 @@ The procedure depends on the engine, the checkpoint and the question I was tryin
 | [July scheduler](patches/README.md) | Use the original build, distribution alone and the combined patch with identical prompt and microbatch lengths. |
 | [March installation](results/lab-notebook/2026-03-23-galactus-build.md) | The compiler, device and server commands describe the original container and storage layout. The [December migration](results/lab-notebook/2026-12-22-galactus-model-storage.md) changed the backing dataset while preserving `/models`. |
 
-For [Gufo on SilverSurfer](results/lab-notebook/2026-11-02-silversurfer-gufo.md), record the image revision, model shards, predictor, firmware reservation, reported memory limits, session count and power source. The [December Nano test](results/lab-notebook/2026-12-21-gufo-nano.md) reached the listener and model picker. A throughput comparison would also require a timed completion. The [MacBook Qwen4 output](results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) leaves the backend set to `Auto` and does not identify the hardware.
+For [Gufo on SilverSurfer](results/lab-notebook/2026-11-02-silversurfer-gufo.md), record the image revision, model shards, predictor, firmware reservation, reported memory limits, session count and power source. The [December Nano test](results/lab-notebook/2026-12-21-gufo-nano.md) reached the listener and model picker. A throughput comparison would also require a timed completion.
+
+I ran the [Qwen4 benchmark on my MacBook M2 Max](results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) with the engine set to `Auto`. For a repeat run, record the engine selected at runtime, the benchmark version and the amount of unified memory.
 
 ## October 23 Maya measurements
 

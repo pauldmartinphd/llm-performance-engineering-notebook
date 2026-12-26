@@ -11,9 +11,10 @@ On Galactus I can measure the cost of moving weights between system RAM and four
 | [Galactus](galactus/README.md) | EPYC 7713, eight-channel DDR4, four Radeon Pro V620s, Proxmox | [Memory and inference](#galactus), [sharing the GPUs](../investigations/06-sharing-galactus.md), [model storage](../results/lab-notebook/2026-12-22-galactus-model-storage.md) |
 | [SilverSurfer](silversurfer/README.md) | HP ZBook Ultra G1a, Ryzen AI Max+ PRO 395, 128 GB unified LPDDR5X | [Gufo with Qwen and Nano](#silversurfer) |
 | [Magneto](magneto/README.md) | 14-inch MacBook Pro, M2 Max, 38 GPU cores, 64 GB unified LPDDR5 | [oMLX, acceleration and thermal behavior](#magneto) |
-| [MacBook, hardware unspecified](../results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) | The December report omits the chip, memory and resolved backend. | Qwen4 single requests and batches of up to eight. I cannot identify the machine as Magneto from this report. |
 | [Borg](borg/README.md) | Threadripper Pro 3995WX, eight-channel DDR4, Radeon AI PRO R9700 and Radeon Pro W6800 | Proposed Qwen and DeepSeek tests. No inference timings recorded. |
 | Vision | Lenovo ThinkStation P620, Threadripper Pro, eight-channel DDR4 | Acquired for repair. No inference timings recorded. |
+
+On my MacBook M2 Max, I [measured Qwen4](../results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) with prompts from 1K to 64K and batches of up to eight requests. The benchmark reports the engine setting as `Auto`.
 
 ## Galactus
 
@@ -36,7 +37,7 @@ In the [Qwen3.8-27B tests](../results/qwen-3.8-27b.md), the initial 4K request m
 
 ## Experiments involving more than one machine
 
-In [November](../results/lab-notebook/2026-11-12-hermes-routing-and-compaction.md) I used Hermes on Magneto to assign work to DeepSeek on Galactus and to Qwen3.6 on the Mac. In a [December test](../results/lab-notebook/2026-12-10-hermes-delegation.md) DeepSeek delegated a tool inventory to Qwen4. I could identify the worker in that task record. The [separate MacBook benchmark](../results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) does not identify the hardware or the backend that ran it.
+In [November](../results/lab-notebook/2026-11-12-hermes-routing-and-compaction.md) I used Hermes on Magneto to assign work to DeepSeek on Galactus and to Qwen3.6 on the Mac. In a [December test](../results/lab-notebook/2026-12-10-hermes-delegation.md) DeepSeek delegated a tool inventory to Qwen4.
 
 I have not yet timed the same research question across all three machines. The [routing experiment](../investigations/09-routing-work.md#comparison-with-a-single-larger-model) describes what I would compare.
 

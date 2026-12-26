@@ -48,7 +48,7 @@ The [full SilverSurfer entry](../results/lab-notebook/2026-11-02-silversurfer-gu
 
 With [NemoChonk Nano](../results/lab-notebook/2026-12-21-gufo-nano.md), SilverSurfer had room to load the Q4 export in 14.404 seconds. Gufo reported a single session. The Q8 attempt had failed at provider selection, before the log gave me any reason to suspect a shortage of memory.
 
-The [December MacBook benchmark](../results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) raised a different question. A batch of eight Qwen4 requests produced more tokens per second in aggregate than one request, but the average wait for the first token rose from 1.36 to 16.10 seconds. The output omits the chip and RAM, so I cannot attribute those measurements to Magneto.
+On my MacBook M2 Max, increasing the [Qwen4 batch size](../results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) from one to eight increased aggregate generation from 73.0 to 90.8 tokens/s. The average wait for the first token rose from 1.36 to 16.10 seconds.
 
 ## Hermes and Local Qwen Delegation
 
