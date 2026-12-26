@@ -1,34 +1,37 @@
 # LLM Performance Engineering Notebook
 
-I’m a security and privacy researcher with roots in the open source movement. The idea that one large company might end up running AI for all of humanity troubled me. The more ChatGPT's capabilities grew, the more I worried about how much of our lives we would have to disclose to that company in the process.
+I am a security and privacy researcher with roots in the open source movement. I built [Galactus](hardware/galactus/README.md) to host a personal AI assistant for my research and software development projects. I wanted to run the models on hardware I own, examine and modify the software that runs them, and control what information I disclose to third parties.
 
-I started planning [Galactus](hardware/galactus/README.md) shortly after DeepSeek came out, when OpenAI’s o3 was all the rage. I wanted to find out what it would take to run the equivalent of ChatGPT privately, at home. Could I get frontier-level inference on a machine I could build and control myself?
+## Project objective
+
+My projects range from modifying firmware to developing and maintaining my own Linux distribution. I wanted frontier-level AI assistance across these projects. I envisioned a personal “Jarvis” that I could consult while examining source code, analyzing experimental results or reviewing the literature.
+
+I began planning Galactus shortly after the release of DeepSeek, when OpenAI’s o3 was attracting considerable attention. This notebook documents the experiments I conducted to determine which models I could run locally, how to improve their performance and how to integrate them with the tools I use in my research and development.
+
+## Project status
+
+**December 26, 2026.** I have met my original objective. By the end of 2026 I plan to [switch from Claude to my own AI infrastructure](results/lab-notebook/2026-12-26-personal-assistant.md) for assistance with **TechniComp Benchtop Linux**.
+
+TechniComp Benchtop Linux is the distribution I develop and maintain. It is currently in alpha, and I use it on my internal computers. The installation CD images are hosted on the Open Build Service (OBS).
+
+I am investigating whether I can match the quality of a single larger model’s responses in less time by [routing requests among several models](investigations/09-routing-work.md) on different servers. This includes evaluating very small, fast models for web browsing and specialized models for tasks such as extracting text from scanned documents.
 
 ## Reading the notebook
 
 [Results by model](results/README.md) · [Results by machine](hardware/README.md) · [Dated lab notebook](results/lab-notebook/README.md) · [Investigations](investigations/README.md) · [Findings](takeaways/general-principles.md)
 
-## How I got interested in inference performance
+## Experimental background
 
-I started with [Kimi K2.5](results/kimi-k2.5.md). The performance was awful. In my [March tests](results/reference-notes/2026-03-23-galactus-build.md#kimi-k25-results) the best I could do was 4 tokens/s. At that rate I would have waited over four minutes for a 1,000-token answer, even if the model had started writing immediately.
+Galactus has an AMD EPYC 7713 processor and four Radeon Pro V620s with approximately 120 GiB of usable GPU memory in total. The [Kimi K2.5 export](results/raw-logs/model-benchmark-logs/kimi-k2.5-raw.md#thread-sweep) alone occupied 579 GiB. Since most of the weights had to reside in system RAM, I needed to determine how the placement of those weights and the bandwidth available to the CPU and GPUs affected inference.
 
-Galactus has an AMD EPYC 7713 and four Radeon Pro V620s with about 120 GiB of usable GPU memory between them. The [April Kimi benchmark](results/raw-logs/model-benchmark-logs/kimi-k2.5-raw.md#thread-sweep) reported 579 GiB for the model alone. I could keep most of the weights in system RAM, but how quickly could I get at them?
+| Period | Experiment | Principal observation |
+|---|---|---|
+| March–April | [Kimi K2.5](results/kimi-k2.5.md), followed by [Qwen 3.5 397B](results/qwen-3.5-397b.md) | At the [highest March Kimi rate](results/reference-notes/2026-03-23-galactus-build.md#kimi-k25-results) of 4 tokens/s, generating 1,000 tokens would take 250 seconds. With Qwen Q4, [replacing the mixed memory modules](results/lab-notebook/2026-03-23-galactus-build.md#memory-population-and-measured-rates) increased generation from 8.5 to 12.4–12.7 tokens/s. I kept the experts from the same 24 layers on the GPUs. |
+| July–August | [GLM-5.2](results/glm-5.2.md) and the [llama.cpp scheduler](patches/README.md) | After correcting the effective microbatch size, I modified the scheduler. The combined changes to work distribution and synchronization increased 8K prompt processing from 104.97 to 119.36 tokens/s. Generation remained at 5.51 tokens/s. |
+| October | [My fork of llama.cpp](investigations/04-from-the-fork-to-maya.md) and [Project Maya](investigations/04-from-the-fork-to-maya.md#maya-results) | The fork and upstream performed almost identically in the GLM-5.3-Flash comparison. With Maya, whose engine originated in Strata, I measured 31.6 tokens/s for GLM-5.3-Flash and 29.3 for DeepSeek 1017 in separate tests. |
+| November–December | [Two resident models](investigations/06-sharing-galactus.md), [full GLM-5.3](results/glm-5.3.md) and [agent frameworks](investigations/08-research-agents.md) | I could keep both Flash models loaded. In separate four-GPU tests I increased 8K prefill for full GLM-5.3 from 44 to 96 tokens/s. I examined [retrieval failures](results/lab-notebook/2026-12-21-hermes-extraction.md) and timed a [task delegated to Qwen4](results/README.md#using-more-than-one-model). |
 
-I tried [Qwen 3.5 397B](results/qwen-3.5-397b.md) next. With the Q4 version of Qwen, I [replaced the mixed set of memory modules](results/lab-notebook/2026-03-23-galactus-build.md#memory-population-and-measured-rates) in the server and left the experts from the same 24 layers on the GPUs. The generation rate went from 8.5 to 12.4–12.7 tokens/s. I had spent a good deal of time deciding what to put on the GPUs, and one of the biggest improvements came from changing the memory on the motherboard.
-
-I went down quite a rabbit hole using AI to help me write [benchmarks](experiments/README.md), interpret the results and change just about every setting I could find. In July I turned to [GLM-5.2](results/glm-5.2.md) and began tracing the way llama.cpp divided the work among the four GPUs. This is one of the things I like about open source software. When I ran out of settings to change, I could [change the scheduler itself](patches/README.md) and repeat the experiment. Eventually I [forked llama.cpp](investigations/04-from-the-fork-to-maya.md).
-
-## When I could use the models every day
-
-By then I was spending a good deal of time waiting for llama.cpp to support models I wanted to try. I began looking at other inference engines. [Project Maya](investigations/04-from-the-fork-to-maya.md#maya-results), whose engine grew out of Strata, let me run GLM-5.3-Flash and DeepSeek-V4.1-Flash at speeds I could live with. I was surprised at how capable the Flash models had become. Even the [full GLM-5.3](results/glm-5.3.md) became considerably more practical once I worked out how to divide the work among the four cards.
-
-I had been wondering for some time whether several smaller models could do as good a job as one much larger model and finish sooner. A good deal would depend on how I divided up the work. In November I [gave two GPUs to GLM-5.3-Flash and two to DeepSeek 1017](investigations/06-sharing-galactus.md). I could finally ask either model a question without first unloading the other one.
-
-## What I am working on now
-
-Once I began [using the models together](results/README.md#using-more-than-one-model), I realized how much of their usefulness depended on the agent framework. I could ask a model to check a statement in an article against the paper cited in a footnote. If the [web extraction tool](results/lab-notebook/2026-12-21-hermes-extraction.md) had discarded the footnote marker, how was the model supposed to know which paper to read?
-
-I’m now [building a system that spans several servers](investigations/09-routing-work.md). I want to use very small, fast models for jobs such as browsing the web, specialized models for tasks such as reading a scanned page and larger models to resolve questions about what the authors meant. I want to find out how long it takes to [get an answer I can verify](investigations/08-research-agents.md), how much I have to disclose to get it and whether a single larger model could have done as well or better.
+I used AI to help design the experiments, write [benchmark scripts](experiments/README.md) and analyze the results. The dated entries distinguish the proposed changes from the configurations I ran and the measurements I obtained.
 
 ## Selected measurements
 
@@ -44,7 +47,7 @@ I measure **prefill**, the rate at which the model processes the prompt, separat
 
 The Galactus results come from Project Maya. The short decode tests were separate from the long requests. [DeepSeek 1017](results/lab-notebook/2026-11-09-deepseek-fp16-prefill.md) and [GLM-Flash](results/lab-notebook/2026-11-09-glm-flash-kv-cache.md) used 32K prompt targets. Full GLM processed exactly 32,768 tokens. The machines, prompts and software differ, and I did not score the answers. For a comparison under common conditions, see the [August baseline](results/README.md#august-comparison-on-galactus).
 
-The distinction between prefill and decode matters when I give a model a long document. At 64K, Qwen4 on the MacBook still generated 48.5 tokens/s, yet 111.7 seconds of the 114.3-second request elapsed before the first token appeared. In this case there was considerably more time to be saved in reading the document than in writing the answer.
+For example, the [64K Qwen4 request](results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) took 114.3 seconds, of which 111.7 elapsed before the first token appeared. Although Qwen4 generated 48.5 tokens/s, improving generation alone could have reduced the total time by at most 2.6 seconds.
 
 ## Sharing Galactus
 

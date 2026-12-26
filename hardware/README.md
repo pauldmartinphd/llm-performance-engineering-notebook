@@ -2,7 +2,7 @@
 
 [Notebook](../README.md) · [Results by model](../results/README.md) · [Dated experiments](../results/lab-notebook/README.md)
 
-I built [Galactus](galactus/README.md) to run large models at home. As I began [dividing work among models](../investigations/09-routing-work.md), I wanted to know what I could do on the other machines while Galactus was busy. Two models on different pairs of V620s still share the EPYC’s memory channels. A model on a second machine has its own memory bandwidth, although I have to get the relevant portions of the request to it.
+I use [Galactus](galactus/README.md) as the principal inference server for my personal assistant. When [distributing requests among models](../investigations/09-routing-work.md), I can place a second model on another pair of V620s or run it on a separate machine. Models on Galactus share the EPYC’s memory channels even when they use separate GPUs. A model on a second machine has independent memory bandwidth, although I must transfer the relevant portions of the request to that machine.
 
 On Galactus I can measure the cost of moving weights between system RAM and four discrete GPUs. On SilverSurfer and Magneto the CPU and GPU share memory. A GPU allocation on either laptop reduces the memory available for other work.
 
@@ -38,6 +38,6 @@ In the [Qwen3.8-27B tests](../results/qwen-3.8-27b.md), the initial 4K request m
 
 In [November](../results/lab-notebook/2026-11-12-hermes-routing-and-compaction.md) I used Hermes on Magneto to assign work to DeepSeek on Galactus and to Qwen3.6 on the Mac. In a [December test](../results/lab-notebook/2026-12-10-hermes-delegation.md) DeepSeek delegated a tool inventory to Qwen4. I could identify the worker in that task record. The [separate MacBook benchmark](../results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) does not identify the hardware or the backend that ran it.
 
-I have not yet timed the same research question across all three machines. The [routing experiment](../investigations/09-routing-work.md#would-i-have-been-better-off-using-the-larger-model) describes what I would compare.
+I have not yet timed the same research question across all three machines. The [routing experiment](../investigations/09-routing-work.md#comparison-with-a-single-larger-model) describes what I would compare.
 
 [Measurement guide](../results/methodology.md) · [Reproduction guide](../REPRODUCE.md)

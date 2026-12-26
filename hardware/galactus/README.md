@@ -2,9 +2,9 @@
 
 [Machines](../README.md) · [Models](../../results/README.md) · [Lab notebook](../../results/lab-notebook/README.md)
 
-I wanted to find out if I could have the capabilities of ChatGPT at home and keep control of both the software and the information I gave it. I started planning Galactus shortly after DeepSeek came out.
+I designed Galactus as an inference server for a personal AI assistant that I could use across my research and open source projects. I began planning the system shortly after the release of DeepSeek.
 
-The [March build notes](../../results/lab-notebook/2026-03-23-galactus-build.md) cover [Kimi K2.5](../../results/kimi-k2.5.md) and [Qwen 3.5 397B](../../results/qwen-3.5-397b.md). Both were too large to fit on the four GPUs. Replacing the mixed set of memory modules made enough of a difference to Qwen that I wanted to know just how much the speed of the system memory limited generation. By [July](../../results/lab-notebook/2026-07-14-0700-baselines-and-memory-bandwidth.md) I was measuring that bandwidth and tracing the way llama.cpp processed [GLM-5.2](../../results/glm-5.2.md) prompts. The specifications below include the August memory upgrade.
+In the [March tests](../../results/lab-notebook/2026-03-23-galactus-build.md), both [Kimi K2.5](../../results/kimi-k2.5.md) and [Qwen 3.5 397B](../../results/qwen-3.5-397b.md) exceeded the combined memory of the four GPUs. The improvement in Qwen generation after I replaced the memory modules led me to measure the effect of host memory bandwidth. In [July](../../results/lab-notebook/2026-07-14-0700-baselines-and-memory-bandwidth.md) I traced the way llama.cpp processed [GLM-5.2](../../results/glm-5.2.md) prompts. The specifications below include the August memory upgrade.
 
 I used Proxmox to host the [llama.cpp and Maya experiments](../README.md#galactus). I ran inference in the Open WebUI container and later added the terminal and document conversion services in [separate containers](../../results/lab-notebook/2026-11-11-openwebui-services-and-access.md).
 

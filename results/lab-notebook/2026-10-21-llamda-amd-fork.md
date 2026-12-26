@@ -6,7 +6,7 @@
 
 **Recorded:** October 21, 2026. **Project:** [pauldmartinphd/llAMDa.cpp](https://github.com/pauldmartinphd/llAMDa.cpp). I have not benchmarked this revision on Galactus. The results below come from the earlier V620 build.
 
-I wanted to run the newer models as they became available. By the time I put together the V620 build I was spending a good deal of time waiting for support in llama.cpp or trying to combine changes from several different branches. I forked the project and called it llAMDa.cpp. I subsequently expanded the work to cover RDNA, Strix Halo and Vega. I kept changes that could run by default in a common branch and used separate branches for the architecture-specific work. The credits below identify the contributors and forks I drew on.
+To evaluate new models before all the required changes were available upstream, I combined work from several branches in a fork of llama.cpp that I called llAMDa.cpp. I initially targeted the V620s and subsequently expanded the work to cover RDNA, Strix Halo and Vega. I kept changes that could run by default in a common branch and used separate branches for architecture-specific work. The credits below identify the contributors and forks I drew on.
 
 I made `amd-main` the default branch and added the Unsloth DeepSeek-V4.1/DSpark port and my MoE prefill changes to it. The `rdna-dev`, `halo-dev`, and `vega-dev` branches build on that common base. I still need to test their architecture-specific changes on the corresponding hardware.
 

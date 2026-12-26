@@ -2,9 +2,9 @@
 
 [Lab notebook](README.md) · [Investigation 1](../../investigations/01-establishing-a-baseline.md)
 
-**March 23, 2026.** I had been planning Galactus since shortly after DeepSeek came out. I wanted to find out whether I could get the capabilities I was using in ChatGPT on a machine I could run privately at home.
+**March 23, 2026.** I built Galactus to provide local inference for a personal assistant I could use in my research and open source development. I began planning the system shortly after the release of DeepSeek.
 
-I started with [Kimi K2.5](../reference-notes/2026-03-23-galactus-build.md#kimi-k25-results). Putting eight complete layers on the cards gave me 2.0 tokens/s. I got twice that rate when I left the experts on the CPU and placed the rest of the model on the GPUs. Even at 4.0 tokens/s it took a long time to get an answer.
+I first tested [Kimi K2.5](../reference-notes/2026-03-23-galactus-build.md#kimi-k25-results). With eight complete layers on the GPUs I measured 2.0 tokens/s. Leaving the experts on the CPU and placing the rest of the model on the GPUs increased the rate to 4.0 tokens/s.
 
 I then tried [Qwen 3.5 397B](../qwen-3.5-397b.md). With Qwen I could investigate both the placement of the experts and the effect of the memory modules in the server. With Q6, placing 16 expert layers on the cards increased generation from 4.4 to 5.5 tokens/s. With Q4, replacing the mixed DIMMs with a matched set increased generation from 8.5 to 12.4–12.7 tokens/s.
 

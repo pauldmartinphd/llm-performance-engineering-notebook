@@ -1,6 +1,6 @@
 # GLM-5.2 — Galactus results
 
-In the [July baseline](lab-notebook/2026-07-14-0700-baselines-and-memory-bandwidth.md), GLM-5.2 generated 5.15 tokens/s. The rate at which it read a prompt led me to [change the llama.cpp scheduler](../patches/README.md). That change helped it read the prompt faster. To speed up generation I had to try something else.
+GLM-5.2 generated 5.15 tokens/s in the [July baseline](lab-notebook/2026-07-14-0700-baselines-and-memory-bandwidth.md). My [llama.cpp scheduler changes](../patches/README.md) improved prompt processing. Generation was unchanged in the matched comparison, so I evaluated speculative decoding separately.
 
 I used the stock scheduler for the August comparison on the expanded machine. The July patch result, the August speculative decoding test and my later work on [GLM-5.3-Flash](glm-5.3-flash.md) and [full GLM-5.3](glm-5.3.md) answer different questions.
 

@@ -2,11 +2,11 @@
 
 [Notebook](../README.md) · [Results by model](../results/README.md) · [Results by machine](../hardware/README.md) · [Lab notebook](../results/lab-notebook/README.md) · [Investigations](../investigations/README.md)
 
-I can run models at home that I find useful for much of the work I used to give to ChatGPT. It took me a good deal of experimentation to get there. Whether a group of smaller models can equal a larger one on the same work is a separate question. So is whether the software I use to give them access to the web keeps my private information on my machines.
+I met my objective of hosting a personal AI assistant for my research and open source projects. The [December 26 entry](../results/lab-notebook/2026-12-26-personal-assistant.md) records my decision to use the system for assistance in developing TechniComp Benchtop Linux. The measurements below establish the effects of specific hardware and software changes. They do not establish how the system compares with Claude on development tasks.
 
-## What Kimi and Qwen told me about Galactus
+## Expert placement and host memory
 
-When I put eight complete layers of [Kimi K2.5](../results/kimi-k2.5.md) on the GPUs I got 2.0 tokens/s. When I left all the experts on the CPU and moved the rest of the model to the GPUs I got 4.0. With [Qwen 3.5 397B](../results/qwen-3.5-397b.md), changing the memory modules on the motherboard increased generation from 8.5 to 12.4–12.7 tokens/s without changing which experts were on the GPUs. I had to measure what both parts of the machine were doing.
+With [Kimi K2.5](../results/kimi-k2.5.md), I measured 2.0 tokens/s with eight complete layers on the GPUs and 4.0 with the experts on the CPU and the rest of the model on the GPUs. With [Qwen 3.5 397B](../results/qwen-3.5-397b.md), replacing the memory modules on the motherboard increased generation from 8.5 to 12.4–12.7 tokens/s without changing which experts were on the GPUs. These results motivated separate measurements of host memory bandwidth and GPU utilization.
 
 ## Large models can be useful without fitting in GPU memory
 
@@ -32,7 +32,7 @@ Token generation held at 5.51 tokens/s in the matched comparison.
 
 I did not get the same result when I compared [my fork with upstream llama.cpp](../results/lab-notebook/2026-10-22-glm53-build-comparison.md) on GLM-5.3-Flash. The fork processed the 8K prompt at 284.20 tokens/s and upstream at 284.36. That test used a different model and combined several changes. The July result still stands for the patch I tested on GLM-5.2.
 
-## How much did speculative decoding help?
+## Effect of speculative decoding
 
 Maya's GLM-Flash comparison measured **19.9 tokens/s without speculation and 31.6 with it**, a **58.8% gain**. DeepSeek's separate DSpark calibration measured **21.2 and 29.3**, a **38% gain**.
 
@@ -40,9 +40,9 @@ The draft model costs time per step. In the draft-length tests, a higher accepta
 
 [Speculation chapter](../investigations/03-making-speculation-useful.md) · [October A/B and calibration](../results/lab-notebook/2026-10-23-maya-glm53-speculation.md)
 
-## I saved about 14 seconds on a 64K prompt
+## DeepSeek prefill time at 64K
 
-On October 28 I changed the size of the chunks DeepSeek processed at a time and the amount of memory available for transfers. With **32K chunks and an 800 MiB transfer ring**, prefill rose from about **434 to 480 tokens/s**. At those rates, processing 65,536 tokens would take 151 and 137 seconds, respectively.
+On October 28 I changed the size of the chunks DeepSeek processed at a time and the amount of memory available for transfers. With **32K chunks and an 800 MiB transfer ring**, prefill rose from about **434 to 480 tokens/s**. At those rates, processing 65,536 tokens would take 151 and 137 seconds, respectively, a reduction of approximately 14 seconds.
 
 Repeating the original settings at the end reproduced the opening baseline. Later production runs with fresh requests stayed near the selected rate.
 
@@ -59,7 +59,7 @@ Repeating the original settings at the end reproduced the opening baseline. Late
 
 The [two-model chapter](../investigations/06-sharing-galactus.md) connects these choices to the experiments. The [other-machines chapter](../investigations/07-other-local-machines.md) records the separate M2 Max and Ryzen AI Max+ results.
 
-## What changed for full GLM
+## Full GLM-5.3 on four GPUs
 
 In December I was able to run the [full GLM-5.3 model](../results/glm-5.3.md) on all four GPUs with Maya. Changing how I scheduled prompt processing and placed the experts raised 8K prefill from 44 to 96 tokens/s and median generation from 7.2 to 8.9. At 128K, however, I still spent about 25 minutes waiting for the model to read the document and about 37 seconds waiting for it to write a 256-token answer. If I could identify the relevant pages in advance, I stood to save far more time than I could by speeding up generation.
 
@@ -81,8 +81,8 @@ The [Qwen4 batch test](../results/lab-notebook/2026-12-08-macbook-qwen4-35b-benc
 
 In [November](../results/lab-notebook/2026-11-13-hermes-search-and-delegation.md) I found that telling an agent to delegate a search did not establish that a second model had done the work. In [December](../results/lab-notebook/2026-12-10-hermes-delegation.md) the record for a delegated tool inventory identified Qwen4 and reported 19.58 seconds for the task. I could verify that particular handoff. I still have to time the task with DeepSeek doing the work itself.
 
-## What I still need to establish about privacy
+## Privacy of tool requests
 
-I can choose where I run inference and examine the software that calls the model. When I [followed a request through the web extraction tool](../results/lab-notebook/2026-12-21-hermes-extraction.md), I found two places where a failed request might be handed to another service. I have no record showing that either fallback occurred. To answer the question that led me to build Galactus, I need to know what information leaves my machines when a tool fails as well as when it works.
+In the [web extraction investigation](../results/lab-notebook/2026-12-21-hermes-extraction.md), I identified two points at which a failed local request might be retried through an external service. I have no record showing that either fallback occurred. Assessing the privacy of a locally hosted assistant requires examining the requests its tools generate on both success and failure.
 
-That is one of the tests I’m including in the [comparison of several smaller models with one larger model](../investigations/09-routing-work.md).
+The [proposed comparison of several smaller models with one larger model](../investigations/09-routing-work.md) includes a test of both paths.

@@ -1,6 +1,6 @@
 # Kimi K2.5/K2.6 — Galactus results
 
-I started my Galactus experiments with Kimi K2.5. In [March](reference-notes/2026-03-23-galactus-build.md#kimi-k25-results) I got 2.0 tokens/s with eight complete layers on the GPUs and 4.0 with the experts on the CPU and the rest of the model on the GPUs. At the latter rate, generating 1,000 tokens would take 250 seconds. I wanted to know how much of that wait I could eliminate by changing the placement of the weights and the number of threads I used.
+In [March](reference-notes/2026-03-23-galactus-build.md#kimi-k25-results) I measured 2.0 tokens/s for Kimi K2.5 with eight complete layers on the GPUs and 4.0 with the experts on the CPU and the remainder of the model on the GPUs. At the latter rate a 1,000-token response would require 250 seconds of generation. I varied expert placement and the number of CPU threads to determine how much I could reduce that time.
 
 I ran the [April 7 thread sweep](lab-notebook/2026-04-07-to-17-thread-and-batch-tests.md) on Kimi that morning and on Qwen 3.5 397B that evening. The August baseline used K2.6 and a different memory configuration. The [K3 investigation](reference-notes/2026-12-model-selection.md#kimi-as-a-reviewer) concerns a possible use for a larger model. I have no corresponding K3 benchmark.
 

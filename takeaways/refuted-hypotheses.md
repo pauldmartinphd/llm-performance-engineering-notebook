@@ -43,7 +43,7 @@ A failed run, an inactive option, and a measured slowdown are different outcomes
 
 In November, [DeepSeek discussed delegating a search](../results/lab-notebook/2026-11-13-hermes-search-and-delegation.md) without a corresponding request to Qwen in the inspected logs. Had I timed that exchange as a Qwen search I would have been measuring the wrong model.
 
-In December I got a [successful web extraction](../results/lab-notebook/2026-12-21-hermes-extraction.md) that omitted the citation markers. A tool could complete successfully and still discard the information I needed to verify an answer. Both cases influenced [how I plan to compare the agents](../investigations/08-research-agents.md).
+In December a [web extraction](../results/lab-notebook/2026-12-21-hermes-extraction.md) completed successfully but omitted the citation markers I needed to verify the source. I included both tool selection and the completeness of the extracted evidence in the [agent evaluation plan](../investigations/08-research-agents.md).
 
 ## When a workaround stopped being necessary
 

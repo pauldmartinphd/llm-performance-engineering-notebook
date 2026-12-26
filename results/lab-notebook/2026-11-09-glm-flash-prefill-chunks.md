@@ -1,4 +1,4 @@
-# How much workspace did GLM-Flash need for a larger chunk?
+# GLM-Flash prefill chunk size and workspace requirements
 
 [Lab notebook](README.md) · [Investigation 5](../../investigations/05-tuning-long-prompts.md)
 

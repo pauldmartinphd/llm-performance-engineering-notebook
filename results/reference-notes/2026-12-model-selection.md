@@ -23,7 +23,7 @@ These were candidates from the November discussion. The last column describes ho
 
 The December 15 selection was MedGemma 2 `UD-Q8_K_XL` with a separate projector, along with Qwen4-35B-A3B `UD-Q8_K_XL`. The [storage inventory](../raw-logs/2026-12-local-inference/README.md#galactus-model-storage) later showed 28G and 59G in the respective directories. A directory listing cannot identify the precision of every file or establish that either model ran. The [MacBook Qwen4 benchmark](../lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) used a different export.
 
-The selection problem looks rather different when I [divide up a research task](../../investigations/09-routing-work.md#following-a-footnote). The fastest useful browser might be a very small model that reliably locates a source and returns the correct link. I could then give a scanned page to a model that handles tables and footnotes well. I would want to measure how often the right evidence survived those steps before deciding which model should interpret it.
+The selection problem looks rather different when I [divide up a research task](../../investigations/09-routing-work.md#citation-retrieval). The fastest useful browser might be a very small model that reliably locates a source and returns the correct link. I could then give a scanned page to a model that handles tables and footnotes well. I would want to measure how often the right evidence survived those steps before deciding which model should interpret it.
 
 ## Selecting the checkpoint
 

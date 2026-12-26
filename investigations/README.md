@@ -2,26 +2,32 @@
 
 [Notebook](../README.md) · [Results by model](../results/README.md) · [Results by machine](../hardware/README.md) · [Lab notebook](../results/lab-notebook/README.md) · [Findings](../takeaways/general-principles.md)
 
-I wanted to run a model at home that I could use for the same work I was doing with ChatGPT. At first I spent most of my time waiting for an answer. Once I could run two models at interactive speeds I had a different problem. I could get an answer quickly enough, but I still had to determine whether the agent had found the right document, read the relevant portion of it and understood what it said.
+I built [Galactus](../hardware/galactus/README.md) to host a personal assistant for my open source projects and research. The first investigations concern the performance of individual models. The later ones examine the additional processing, tool execution and communication involved when I use those models through an agent framework.
 
-The chapters follow those questions. Several of the experiments overlapped. The [lab notebook](../results/lab-notebook/README.md) gives their order by date.
+The investigations are organized by subject. The [lab notebook](../results/lab-notebook/README.md) gives the chronological record, including the [December 26 decision to use local assistance in developing TechniComp Benchtop Linux](../results/lab-notebook/2026-12-26-personal-assistant.md).
 
-## Getting the models to run fast enough
+## Inference performance
 
-1. [How fast should Galactus have been?](01-establishing-a-baseline.md) I used the size of the active weights and the measured memory bandwidth to estimate how long it should take to generate a token. When I doubled the memory on [Galactus](../hardware/galactus/README.md), the bandwidth stayed close to 150 GB/s.
-2. [Why did GLM-5.2 read a prompt faster on the CPU?](02-following-the-prefill-bottleneck.md) I had inadvertently limited the amount of work the GPUs could do at a time. Fixing the test led me to a second delay inside the llama.cpp scheduler. My patch improved prompt processing by 13.7%.
-3. [Could I generate several tokens at a time?](03-making-speculation-useful.md) My scheduler patch helped with the prompt. A draft model gave me a way to work on the answer.
+| Investigation | Method and result |
+|---|---|
+| [1. Baseline measurements](01-establishing-a-baseline.md) | I estimated generation time from the active weights and measured memory bandwidth. Increasing RAM from 1 TB to 2 TB left sustained bandwidth near 150 GB/s. |
+| [2. GLM-5.2 prompt processing](02-following-the-prefill-bottleneck.md) | I measured the effect of microbatch size before modifying the llama.cpp scheduler. The combined scheduler changes improved prefill by 13.7%. |
+| [3. Speculative decoding](03-making-speculation-useful.md) | I varied draft length and measured the time required to generate accepted tokens. The highest acceptance rate and the highest generation rate occurred at different settings. |
 
-## From a fork of llama.cpp to two services
+## Inference engines and model placement
 
-4. [Was my fork any faster?](04-from-the-fork-to-maya.md) I needed support for new models and a way to run them at useful speeds. I withdrew my performance announcement for llamda and switched to Maya.
-5. [How long would I have to wait for the first token?](05-tuning-long-prompts.md) The settings that helped DeepSeek read a long document made GLM-Flash slower.
-6. [Could I keep two models loaded?](06-sharing-galactus.md) I measured what I would give up by dividing the four GPUs between DeepSeek and GLM-Flash. I also tried full GLM on all four GPUs. My next pair is DeepSeek 1214 and NemoChonk Flash.
+| Investigation | Method and result |
+|---|---|
+| [4. llama.cpp, llAMDa.cpp and Maya](04-from-the-fork-to-maya.md) | I incorporated support for newer models into my fork. Its GLM-5.3-Flash performance was nearly identical to upstream in the comparison I could verify. I subsequently used Maya for the Flash models. |
+| [5. Long prompts](05-tuning-long-prompts.md) | Increasing the chunk size improved DeepSeek prefill and reduced GLM-Flash prefill. I selected separate configurations for the two models. |
+| [6. Two models on Galactus](06-sharing-galactus.md) | I assigned two GPUs each to DeepSeek 1017 and GLM-5.3-Flash. I also measured full GLM-5.3 on four GPUs. DeepSeek 1214 and NemoChonk Flash are the next planned pair. |
 
-## Dividing a task among models and machines
+## Multiple machines and agent frameworks
 
-7. [What could I run on the other machines?](07-other-local-machines.md) I tested Qwen on Magneto and SilverSurfer and tried to determine what happened when Hermes delegated a task.
-8. [How much of the work does the agent framework do?](08-research-agents.md) I examined the instructions and tools Hermes gave the model and looked at what survived web extraction. A perfectly accurate quotation can still be the wrong evidence.
-9. [Which model should do which job?](09-routing-work.md) I am building a system with several levels of capability. I describe how I would test whether the additional models save time, what a browser needs to know and what I would keep on my own machines.
+| Investigation | Method and result |
+|---|---|
+| [7. Unified memory](07-other-local-machines.md) | I measured Qwen on Magneto and SilverSurfer and examined how Hermes delegated tasks from Galactus to a model on the Mac. |
+| [8. Research tasks](08-research-agents.md) | I examined the instructions, tool definitions and source material supplied to a model. In one extraction test the text survived but the citation markers did not. |
+| [9. Routing and privacy](09-routing-work.md) | I propose a comparison of a single large model with several specialized models, accounting for accuracy, total elapsed time and information disclosed by tools. |
 
 For the procedures and controls, see [How I measure inference](../results/methodology.md). The [unsuccessful approaches](../takeaways/refuted-hypotheses.md) include settings that prevented a model from loading and settings that ran successfully but made it slower.

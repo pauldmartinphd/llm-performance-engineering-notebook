@@ -1,10 +1,10 @@
-# How much of a web page reached Hermes?
+# Web extraction and citation retention in Hermes
 
 [Lab notebook](README.md) · [November search tests](2026-11-13-hermes-search-and-delegation.md) · [Research agents](../../investigations/08-research-agents.md)
 
 **December 20–21, 2026.** In one test, the local extractor returned 92,033 characters from a Wikipedia article. I still could not tell how much of the article the model had received, or whether it could locate the citation for a particular statement.
 
-## Which installation ran the test?
+## Test environment
 
 On the Mac I had seen Hermes Desktop stop displaying updates to a conversation while oMLX continued processing requests. Resubmitting the request could have started the same work twice. I would need to compare the saved session, the inference log and the displayed conversation to determine where the update was lost.
 
@@ -34,6 +34,6 @@ The plugin could also send a URL to Jina Reader if local extraction failed. The 
 
 I would use a synthetic page with numbered passages, a footnote and a marker near the end. Comparing the downloaded page, the saved extraction, the tool response and the request sent to the model would locate any loss. Repeating the test with a forced failure and mocked network calls would show whether another provider was contacted. The notes contain no such test, no verified 400,000-token compression trigger and no post-restart trace.
 
-There is a privacy question here as well. I chose to host the model myself in part so I could decide what information to give another service. If a tool could send the URL elsewhere after a failure, I would need to examine that request before I could say where the information had gone. I describe the [test I would run](../../investigations/09-routing-work.md#what-leaves-the-house) separately.
+The fallback behavior also has implications for privacy. To determine which information left the machine, I would need to examine the requests generated after a local extraction failed. I describe the [proposed test](../../investigations/09-routing-work.md#data-disclosed-to-external-services) separately.
 
 The installation details come from the assessment quoted in *Local Agentic Framework Configuration*. The test results and conflicting explanations come from *Review Web Extraction Patch!*. I have the reports, without the plugin source or the underlying network captures.

@@ -2,7 +2,7 @@
 
 [Notebook](../README.md) · [Results by machine](../hardware/README.md) · [Lab notebook](lab-notebook/README.md) · [Measurement guide](methodology.md)
 
-My early [Kimi K2.5](kimi-k2.5.md) and [Qwen 3.5 397B](qwen-3.5-397b.md) experiments led me to investigate how much work to give the CPU and how much to give the GPUs. With [GLM-5.2](glm-5.2.md) I went as far as changing the scheduler. By November I could leave two Flash models loaded at once. For a comparison on the same build, see the [five models I tested in August](#august-comparison-on-galactus).
+I first examined expert placement using [Kimi K2.5](kimi-k2.5.md) and [Qwen 3.5 397B](qwen-3.5-397b.md). I subsequently modified the llama.cpp scheduler and tested the changes with [GLM-5.2](glm-5.2.md). For a comparison using a common build and prompt length, see the [five-model August baseline](#august-comparison-on-galactus).
 
 I give the checkpoint and the test because an improvement in a later release may also reflect a change in the software, hardware or workload. Prefill and decode rates are in tokens/s. The [agent experiments](#using-more-than-one-model) measure other kinds of work.
 
@@ -42,7 +42,7 @@ The planned [Mistral 5 Flash and DeepSeek 1214 deployment](../investigations/06-
 
 | Model | Machine and test | Result |
 |---|---|---|
-| [Kimi K2.5](kimi-k2.5.md) | Galactus, March build and April thread sweep | In March I got as high as 4.0 decode. In the April sweep the 32-thread run reached 6.76. The machine and test conditions had changed. |
+| [Kimi K2.5](kimi-k2.5.md) | Galactus, March build and April thread sweep | The maximum March decode rate was 4.0. The April 7 run reached 6.76 with 32 threads. The machine and test conditions had changed. |
 | [Kimi K2.6](kimi-k2.5.md) | Galactus, 2 TB, stock llama.cpp | 94.23 prefill at 8K and 5.79 decode. I have no comparable result for K3. |
 | [MiniMax M2.7](minimax-m2.7.md) | Galactus, April and August | In August it read the 8K prompt at 418.83 and generated at 15.18, the highest rates in that comparison. |
 
@@ -66,8 +66,8 @@ The first two columns of rates reproduce the spreads printed by `llama-bench`. I
 |---|---|---|
 | DeepSeek 1017 and GLM-5.3-Flash | [Two services on Galactus](lab-notebook/2026-11-10-maya-dual-model-production.md) | I could leave both loaded. The rates above come from separate runs. |
 | DeepSeek and Qwen3.6-35B-A3B | [Web research through Hermes](lab-notebook/2026-11-13-hermes-search-and-delegation.md) | A handoff worked, but DeepSeek sometimes repeated the search or did it itself. |
-| DeepSeek and Qwen4-35B-A3B | [Tool inventory](lab-notebook/2026-12-10-hermes-delegation.md) | The delegated task took 19.58 seconds, including two API calls and a terminal operation. I have no time for the same task with DeepSeek alone. |
+| DeepSeek and Qwen4-35B-A3B | [Tool inventory](lab-notebook/2026-12-10-hermes-delegation.md) | The delegated task took 19.58 seconds, including two API calls and a terminal operation. I did not time DeepSeek performing the task alone. |
 
-I’m now working out how to [divide work among specialized models](../investigations/09-routing-work.md). I have yet to establish whether the combination can match a larger model’s answers and get them to me sooner.
+The [planned comparison of specialized models](../investigations/09-routing-work.md) will account for elapsed time and accuracy across an entire task. My [decision to use the system for Benchtop Linux development](lab-notebook/2026-12-26-personal-assistant.md) is based on its suitability for my own projects.
 
 [Investigations](../investigations/README.md) · [Findings](../takeaways/general-principles.md) · [Data tables](data/) · [Raw captures](raw-logs/) · [Reference notes](reference-notes/README.md)

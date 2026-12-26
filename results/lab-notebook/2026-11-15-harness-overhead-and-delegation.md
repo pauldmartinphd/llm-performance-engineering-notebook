@@ -28,7 +28,7 @@ The two nonzero tiers sum to 25,629 bytes, two fewer than the displayed system t
 
 This establishes the CLI's reported prompt composition. It does not show the exact Desktop request or prove that every configured schema reaches the model. The conversation noted possible deferred tool loading, and the [earlier setup](2026-11-13-hermes-search-and-delegation.md) had already found different Desktop and shell environments. No actual list of the 30 tools or toolset-by-toolset size output followed this report. The generic tool inventory in the answer must not be treated as the installed inventory.
 
-## Why the same backend can feel different
+## Sources of delay outside the inference engine
 
 The leading hypothesis was additional input and agent-loop work, not a change in model weights. More instructions, different reasoning settings, extra model calls, repeated tool results, and poorer reuse of an unchanged prompt prefix can all increase time to an answer. Longer context, cache occupancy, and concurrent load can also change decode throughput on the same server. Streaming display adds another distinction between server timing and perceived responsiveness.
 

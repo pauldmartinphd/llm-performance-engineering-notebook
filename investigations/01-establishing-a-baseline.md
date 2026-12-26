@@ -2,9 +2,9 @@
 
 [Investigations](README.md) · [Next: the prefill bottleneck](02-following-the-prefill-bottleneck.md)
 
-I had [built Galactus](../results/lab-notebook/2026-03-23-galactus-build.md) to run a private alternative to ChatGPT at home. With [Kimi K2.5 in March](../results/reference-notes/2026-03-23-galactus-build.md#kimi-k25-results), I got 2.0 tokens/s when I put eight complete layers on the GPUs. I got 4.0 when I left the experts on the CPU and put the rest of the model on the GPUs. Why would I get better performance leaving so much of the model on the CPU?
+I [built Galactus](../results/lab-notebook/2026-03-23-galactus-build.md) to host an AI assistant for my development and research projects. The initial [Kimi K2.5 tests](../results/reference-notes/2026-03-23-galactus-build.md#kimi-k25-results) illustrated how sensitive generation was to the placement of the weights. With eight complete layers on the GPUs I measured 2.0 tokens/s. With the experts on the CPU and the rest of the model on the GPUs I measured 4.0 tokens/s.
 
-The next clue came from [Qwen 3.5 397B](../results/lab-notebook/2026-03-23-galactus-build.md#memory-population-and-measured-rates). I replaced the mixed set of memory modules with a matched set while keeping the experts from the same 24 layers on the GPUs. Generation increased from 8.5 to 12.4–12.7 tokens/s. I needed to know how quickly the machine could read the weights in system RAM.
+With [Qwen 3.5 397B](../results/lab-notebook/2026-03-23-galactus-build.md#memory-population-and-measured-rates) I held the placement of the experts constant and replaced the mixed set of memory modules with a matched set. Generation increased from 8.5 to 12.4–12.7 tokens/s with the experts from the same 24 layers on the GPUs. I therefore measured the bandwidth of the host memory independently of the inference engine.
 
 The EPYC 7713 in [Galactus](../hardware/galactus/README.md) has eight memory channels. The four V620s have about 120 GiB of usable memory between them. I had 1 TB of system RAM during the July investigation and expanded it to 2 TB in August. Both configurations held the models I was testing. What I needed to know was how much of each model the CPU and GPUs had to read to generate a token.
 
@@ -57,7 +57,7 @@ The spreads are reproduced as llama-bench printed them. They are not confidence 
 
 The STREAM measurements gave me an estimate of how quickly I could read the weights under favorable conditions. They could not tell me how much time the engine spent deciding which weights to move or waiting for them to arrive.
 
-To account for that time I went back to a puzzling result from the [July GLM-5.2 tests](02-following-the-prefill-bottleneck.md). With four GPUs available, why had the model read a short prompt faster when I left the expert computations on the CPU?
+To investigate the remaining delay, I examined the [July GLM-5.2 tests](02-following-the-prefill-bottleneck.md). In the short-prompt test the CPU had processed the expert operations faster than the four GPUs.
 
 ## Related records
 

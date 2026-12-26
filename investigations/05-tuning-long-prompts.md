@@ -2,9 +2,9 @@
 
 [Previous: the fork and Maya](04-from-the-fork-to-maya.md) · [Investigations](README.md) · [Next: sharing Galactus](06-sharing-galactus.md)
 
-At 30 tokens/s, I can generate a 256-token answer in less than nine seconds. At 434 tokens/s, reading the 65,536 tokens preceding it takes about two and a half minutes. For a question about a long document, improving prompt processing could save me more time than eliminating generation altogether.
+At 30 tokens/s, generating a 256-token answer takes about 8.5 seconds. At 434 tokens/s, reading a 65,536-token prompt takes approximately 151 seconds. For a request of this length a 10% reduction in prompt processing time would save more time than the entire generation phase.
 
-I was beginning to use the Flash models to work with documents. If I asked a follow-up question about a document the engine had just read, it might reuse much of the previous request. If an agent retrieved a different document each time, I would pay the cost of reading each new one. I needed to know which of those costs I was measuring.
+A follow-up question about a document may reuse much of the state computed for the preceding request. When an agent retrieves a different document, the engine must process the new text. I measured fresh prompts and requests with cache reuse separately.
 
 I varied how many prompt tokens Maya processed together (the **chunk**), how much memory it set aside for transfers (the **ring**), its temporary workspace and the precision of selected computations. A larger buffer might allow a transfer to overlap computation, but it also takes up space I could otherwise use for experts.
 

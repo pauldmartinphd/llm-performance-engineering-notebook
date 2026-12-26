@@ -2,9 +2,9 @@
 
 [Previous: long prompts](05-tuning-long-prompts.md) · [Investigations](README.md) · [Next: other machines](07-other-local-machines.md)
 
-For some time I had been interested in whether I could get several small models to do the work of one much larger model. Even a fairly simple experiment was going to be tedious if I had to unload hundreds of gigabytes of weights and load another model each time I wanted a second opinion.
+I wanted to determine whether I could obtain comparable assistance in less time by routing requests among several smaller models. Switching between models on Galactus required loading hundreds of gigabytes of weights. Keeping two models resident eliminated the need to reload either model between requests.
 
-By late October I could run either GLM-5.3-Flash or DeepSeek 1017 on the four V620s. I wanted to find out what I would give up by assigning two cards to each. The amount of work I could do with both models loaded depended in part on how often they needed to use the same CPU cores and memory channels. I could begin by measuring each model on its own pair of cards.
+By late October I could run GLM-5.3-Flash and DeepSeek 1017 individually on all four V620s. I measured each model with fewer cards before configuring the two services. Both services still shared the CPU cores and memory channels, so the individual benchmarks could not establish how the models would perform under concurrent load.
 
 ## Single-GPU Performance
 
@@ -100,4 +100,4 @@ I now plan to divide the cards between **DeepSeek-V4.1-Flash-1214 and Mistral 5 
 
 I would first time each model by itself on its assigned cards. I would then repeat the same requests together, staggering the starts so that one model is generating while the other reads a long prompt. That is the delay I am likely to notice when one agent asks the other to check a result. I have yet to measure this pairing or settle on the card assignments.
 
-I could also run the second model on [another machine](07-other-local-machines.md). That would give it its own memory bandwidth, at the expense of having to send it the information it needed to do the work.
+Running the second model on [another machine](07-other-local-machines.md) would give it independent memory bandwidth. The resulting comparison would also have to account for the cost of transferring the request and its context between machines.

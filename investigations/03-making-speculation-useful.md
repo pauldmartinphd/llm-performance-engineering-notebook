@@ -10,7 +10,7 @@ With **speculative decoding**, a less expensive predictor proposes several token
 
 Some exports and builds could not initialize the required path. Qwen's MTP failed to initialize in the August common-baseline record. An earlier DeepSeek-V4.1 attempt completed target-only generation at 11.2 tokens/s, then failed to allocate about 2464 MiB while loading the drafter.
 
-The [DeepSeek log](../results/lab-notebook/undated-deepseek41-dspark.md) gave me a useful clue about placement. I could fill the cards with enough of the main model to run it and leave too little space for the model I wanted to use to speed it up.
+The [DeepSeek log](../results/lab-notebook/undated-deepseek41-dspark.md) illustrates the need to account for the memory required by both models when assigning weights to the GPUs.
 
 ## Acceptance and Throughput
 
@@ -56,6 +56,6 @@ GLM's default run also measured 29.4 tokens/s on an earlier pass. Changing its s
 
 The later [two-GPU GLM-Flash tests](../results/lab-notebook/2026-11-09-glm-flash-reserve-and-speculation.md) confirmed that native MTP was active. Measuring its speedup would require a run with MTP disabled.
 
-I kept the [cost calculation and individual cases](../takeaways/speculative-decoding.md) because I ran into a related question later with agents. How much work does the larger model have to repeat before the small model has saved me any time? In speculative decoding the larger model checks the proposed tokens. When I [delegate a search](08-research-agents.md), I have to decide what constitutes an adequate check on the answer.
+The [cost calculation](../takeaways/speculative-decoding.md) includes the time the target model spends verifying the proposed tokens. I encountered a related problem in the [delegation tests](08-research-agents.md). If a larger model repeats a search to verify a smaller model’s answer, the repeated work can offset the time saved by delegating the search.
 
-At this point I was still having trouble getting support for new models and their drafters into the same build. I [assembled a fork of llama.cpp](04-from-the-fork-to-maya.md) to try to solve that problem.
+Testing newer models required a build that supported both the model and its drafter. I [assembled a fork of llama.cpp](04-from-the-fork-to-maya.md) to integrate the changes I needed.

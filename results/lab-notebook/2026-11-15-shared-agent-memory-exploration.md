@@ -1,4 +1,4 @@
-# Could Hermes and Oh My Pi share what they learn?
+# Evaluating shared memory between Hermes and Oh My Pi
 
 [Lab notebook](README.md) · [Investigation 7](../../investigations/07-other-local-machines.md)
 

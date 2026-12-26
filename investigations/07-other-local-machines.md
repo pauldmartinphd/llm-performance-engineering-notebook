@@ -2,7 +2,7 @@
 
 [Previous: sharing Galactus](06-sharing-galactus.md) · [Investigations](README.md) · [Next: research agents](08-research-agents.md)
 
-If I could run a model on a laptop while Galactus was busy with another request, I could give it a piece of the work without taking any of the memory channels or GPUs away from the first model. Before I could decide which jobs to give it, I wanted to find out how quickly it could do them on its own.
+I evaluated two laptops as hosts for a second model. Either could process requests independently of the CPU, memory channels and GPUs on Galactus. I first measured the inference performance of each laptop in isolation.
 
 When I ran out of memory on a V620, I could often move some of the weights to system RAM. On a machine where the CPU and GPU share memory, moving an allocation does not give me another pool of physical RAM. I wanted to understand which limits I would encounter on two such machines, Magneto and SilverSurfer.
 
@@ -54,7 +54,7 @@ The [December MacBook benchmark](../results/lab-notebook/2026-12-08-macbook-qwen
 
 On [November 12–13](../results/lab-notebook/2026-11-12-hermes-routing-and-compaction.md) I paired DeepSeek on Galactus with Qwen3.6-35B-A3B through oMLX on Magneto. I gave Qwen the job of summarizing long pages and compressing the conversation. To have Qwen perform a search for DeepSeek, I also had to change the model assigned to delegated tasks.
 
-An obvious problem with asking a smaller model to summarize a larger model’s conversation is that the conversation may already be too large to give it. Half of DeepSeek’s 1,048,576-token window was twice Qwen’s declared capacity of 262,144 tokens. I lowered the compression threshold from 50% to 20%. I still needed to measure the complete request, including the instructions and tools, and see how much Qwen retained.
+A model assigned to summarize a conversation must be able to process the input supplied for summarization. Half of DeepSeek’s 1,048,576-token window was twice Qwen’s declared capacity of 262,144 tokens. I lowered the compression threshold from 50% to 20%. I did not measure the complete request size, including instructions and tools, or the accuracy of the summary at that threshold.
 
 In the [search tests](../results/lab-notebook/2026-11-13-hermes-search-and-delegation.md) the shell and Desktop used different environments. Installing DDGS in the one Desktop used made the tool available. DuckDuckGo still returned results intermittently. I saw a Qwen lookup complete in a reported 31 seconds and an automatic handoff produce an answer with sources. On other attempts DeepSeek either did the work itself or repeated the search. I considered SearXNG but did not deploy it.
 
@@ -78,4 +78,4 @@ The [November 16 teaching plan](../results/lab-notebook/2026-11-16-rea-classroom
 
 I had set out to determine how much work I could move from Galactus to a laptop. I could now identify three ways of getting a misleading answer. The model might fail to allocate memory that appeared to be available, the accelerator I had selected might do no work, or the agent might never send the request to the laptop.
 
-The [research agent investigation](08-research-agents.md) takes up the question left open by the single-session tests. How much useful work can a second agent do before I notice a delay in the first one?
+The [research agent investigation](08-research-agents.md) describes how I would measure the effect of background requests on interactive response time.

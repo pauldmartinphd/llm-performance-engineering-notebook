@@ -1,4 +1,4 @@
-# Can an agent resume an investigation from a Qwen summary?
+# Testing whether a Qwen summary preserves the state of an investigation
 
 [Lab notebook](README.md) · [Investigation 7](../../investigations/07-other-local-machines.md)
 

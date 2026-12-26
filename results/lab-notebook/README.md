@@ -4,9 +4,9 @@
 
 [December](#december-2026) · [November](#november-2026) · [October](#october-2026) · [September](#september-2026) · [August](#august-2026) · [July](#july-2026) · [March–May](#marchmay-2026) · [Undated runs](#undated-runs)
 
-I used AI to help me benchmark the models and work through the results. I kept the unsuccessful tests along with the ones that improved performance. More than once, the explanation for a result turned up in the log of a run I would otherwise have discarded.
+I record the configuration, the observations and the conclusions I drew at the time of each experiment. I include unsuccessful runs where the failure affected the interpretation of a measurement or the design of the next test.
 
-The dates refer to the work where I know when it occurred. I identify reports and file dates separately. The [reading guide](overview.md) explains how I use the original records. The [investigations](../../investigations/README.md) follow a question across several dates.
+I use the date of the experiment when it is available and identify report dates separately. The [reading guide](overview.md) describes the sources and the role of AI in these experiments. The [investigations](../../investigations/README.md) follow individual questions across dates.
 
 ## March–May 2026
 
@@ -20,11 +20,11 @@ I started with Kimi K2.5 and then tried Qwen 3.5 397B. The March build notes cov
 
 ## July 2026
 
-I used AI to help me work through the settings for GLM-5.2. The results eventually led me into the llama.cpp source. I’ve kept the original discussions with the tests so I can follow how I arrived at an explanation and, in a number of cases, how I discovered it was wrong.
+I used AI to help analyze the GLM-5.2 measurements and trace the scheduling of expert operations in llama.cpp. The original discussions accompany the results, including explanations I subsequently revised.
 
 | Date | Entry | Observation or question |
 |---|---|---|
-| Jul 13 | [Which weights should stay in RAM?](2026-07-13-background-and-plan.md) | The initial plan was to move expert tensors selectively and keep the remaining computation on the GPUs. |
+| Jul 13 | [Expert placement in system RAM](2026-07-13-background-and-plan.md) | I estimated how much of GLM-5.2 I could keep on the GPUs by moving the expert tensors to system RAM. |
 | Jul 14 | [GLM-5.2 and memory bandwidth](2026-07-14-0700-baselines-and-memory-bandwidth.md) | The short test generated 5.15 tokens/s. Corrected STREAM bandwidth was about 152 GB/s. |
 | Jul 14 | [Why the diagnostics crashed](2026-07-14-1022-crash-forensics-and-relaunch.md) | Four phases failed after allocation warnings. I changed the loading options for the next run. |
 | Jul 14 | [Tracing prompt processing](2026-07-14-1108-v3-diagnostic-run.md) | The third run produced 94 rows and the fourth another 50 before it stopped. |
@@ -36,7 +36,7 @@ I used AI to help me work through the settings for GLM-5.2. The results eventual
 
 ## August 2026
 
-By the time I had doubled the memory and changed several of the models, it had become difficult to compare anything with the April runs. I picked a stock build and repeated the measurements under common conditions.
+I had doubled the installed memory and replaced several of the model files since April. I repeated the benchmarks on a common build to establish a new baseline.
 
 | Date | Entry | Observation or question |
 |---|---|---|
@@ -46,7 +46,7 @@ By the time I had doubled the memory and changed several of the models, it had b
 
 ## September 2026
 
-I was already considering whether I could divide a task among smaller models. The September archive includes both the proposal and a separate investigation of what I could run on the Mac.
+I considered distributing requests among several smaller models. The September archive includes the initial proposal and a separate evaluation of inference on the Mac.
 
 | Date | Entry | Observation or question |
 |---|---|---|
@@ -55,7 +55,7 @@ I was already considering whether I could divide a task among smaller models. Th
 
 ## October 2026
 
-I wanted to use the newer Flash models and was getting tired of waiting for support for them. I put together my own build of llama.cpp and compared it with upstream. In the course of that work I tried Maya. For the first time I could see myself using these models every day.
+Delays in support for new models led me to maintain a fork of llama.cpp and evaluate alternative inference engines. I compared the fork with upstream and measured speculative decoding in Project Maya.
 
 | Date | Entry | Observation or question |
 |---|---|---|
@@ -74,7 +74,7 @@ I wanted to use the newer Flash models and was getting tired of waiting for supp
 
 ## November 2026
 
-Once I could leave two models running, I could experiment with how to use them together. I began with [the GPU allocation](2026-11-10-maya-dual-model-production.md), then followed individual requests through Open WebUI, Hermes and the tools they called.
+After testing [the GPU allocation](2026-11-10-maya-dual-model-production.md) for two resident models, I examined how Open WebUI and Hermes selected models, supplied context and executed tools.
 
 | Date | Entry | Observation or question |
 |---|---|---|
@@ -98,7 +98,7 @@ Once I could leave two models running, I could experiment with how to use them t
 | Nov 11–15 | [Docling and document retrieval](2026-11-11-to-15-docling-and-retrieval.md) | One CPU conversion took 31.04 seconds. Extending the timeout allowed a later conversion to finish. |
 | Nov 12–13 | [Hermes routing and compaction](2026-11-12-hermes-routing-and-compaction.md) | I moved auxiliary work to Qwen and lowered the reported compaction trigger to 20%. |
 | Nov 12–13 | [Research instructions](2026-11-12-hermes-and-openwebui-prompts.md) | I tested a narrower set of instructions in the existing profile. |
-| Nov 13 | [Can an agent resume after compression?](2026-11-13-context-compression-test-plan.md) | I designed a test of fact retention and recovery of unfinished work. |
+| Nov 13 | [Resuming an investigation after context compression](2026-11-13-context-compression-test-plan.md) | I designed a test of fact retention and recovery of unfinished work. |
 | Nov 13 | [Search and delegation](2026-11-13-hermes-search-and-delegation.md) | One automatic handoff completed. Search and routing remained intermittent. |
 | Nov 14–15 | [Reasoning effort in Open WebUI](2026-11-15-openwebui-reasoning-effort.md) | The models differed in how much research they did. I added controls for individual requests. |
 | Nov 15 | [Hermes prompt overhead](2026-11-15-harness-overhead-and-delegation.md) | The CLI reported 72,638 bytes for instructions and 30 tool schemas combined. |
@@ -110,7 +110,7 @@ Once I could leave two models running, I could experiment with how to use them t
 
 ## December 2026
 
-I went back to the full GLM model, changed DeepSeek checkpoints and tried another model on SilverSurfer. In parallel I began following a research request closely enough to determine which model had done the work and which portions of a document it had actually seen.
+I retested full GLM-5.3, updated DeepSeek and evaluated NemoChonk Nano on SilverSurfer. In the agent experiments I examined which model received a request and how much of the source document reached it.
 
 | Date | Entry | Observation or question |
 |---|---|---|
@@ -119,11 +119,12 @@ I went back to the full GLM model, changed DeepSeek checkpoints and tried anothe
 | Dec 10 | [DeepSeek delegating to Qwen4](2026-12-10-hermes-delegation.md) | One tool inventory took 19.58 seconds. I examined what the citation tools could verify. |
 | Dec 15–16 | [DeepSeek 1214 on Galactus](2026-12-16-deepseek-1214.md) | The `tp2` case read 8K at 353 tokens/s. Both baselines measured 169. |
 | Dec 19–21 | [NemoChonk Nano on SilverSurfer](2026-12-21-gufo-nano.md) | Gufo rejected the Q8 export. Q4 loaded in 14.404 seconds and appeared in Hermes. |
-| Dec 20–21 | [What reached the research agent?](2026-12-21-hermes-extraction.md) | The extractor returned 92,033 characters. The amount sent to the model remains unknown. |
+| Dec 20–21 | [Web extraction and citation retention](2026-12-21-hermes-extraction.md) | The extractor returned 92,033 characters. The amount sent to the model remains unknown. |
 | Dec 21–22 | [Moving 3.7T of model files](2026-12-22-galactus-model-storage.md) | I kept the `/models` path and reduced the container root quota from 8T to 64G. |
 | Dec 22–25 | [Kimi and Mistral as reviewers](../reference-notes/2026-12-model-selection.md#kimi-as-a-reviewer) | I considered expert traffic, prompt length and the cost of a second review. |
+| Dec 26 | [Local AI assistance for TechniComp Benchtop Linux](2026-12-26-personal-assistant.md) | I met the original project objective. I plan to switch from Claude to my local assistant for Benchtop Linux development by year-end. |
 
-I am continuing the [work on routing](../../investigations/09-routing-work.md) across several servers. The dated entries end with the individual tests I have recorded so far.
+The [multi-server investigation](../../investigations/09-routing-work.md) describes the routing and privacy tests I plan to conduct.
 
 ## Undated runs
 

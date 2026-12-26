@@ -1,14 +1,14 @@
-# 9. Which model should do which job?
+# 9. Routing requests among specialized models
 
 [Previous investigation](08-research-agents.md) · [Investigations](README.md) · [Machines](../hardware/README.md) · [Findings](../takeaways/general-principles.md)
 
-Suppose I ask a model to find the paper cited in a footnote and check whether the authors actually said what someone has attributed to them. I’ve given it two jobs. Locating the paper may be as simple as following a link. Determining what the authors meant may require reading the paper, examining the data and comparing the methods with those of another study. Why should I tie up my largest model doing the first job?
+I have met my original objective of hosting a personal assistant for my open source and research projects. The [December 26 entry](../results/lab-notebook/2026-12-26-personal-assistant.md) describes my decision to use the system for assistance in developing TechniComp Benchtop Linux.
 
-I have wondered for some time whether I could get the capabilities I wanted from a large model by using several smaller ones and being judicious about which questions I asked each one. I’m building out the system across several servers so I can investigate this. I want to know whether I can get an answer of comparable quality in less time and keep control over who has access to the information I use to obtain it.
+I am extending the system across several servers to evaluate a separate hypothesis. A combination of smaller models may be able to provide assistance of comparable quality to a single larger model in less time if I can identify which requests require the larger model. In this investigation I also consider the information each model and each external service needs to receive.
 
-## What I have tried on each machine
+## Configurations tested
 
-The [original two-server proposal](../results/reference-notes/undated-local-ai-infrastructure-proposal.md) put a large reasoning model on one machine and several other models on a second machine. Much of what I wanted to learn about that arrangement I could begin to investigate with the equipment I already had.
+In my [original two-server proposal](../results/reference-notes/undated-local-ai-infrastructure-proposal.md), I assigned a large reasoning model to one machine and several other models to a second. The following experiments address individual components of that proposal.
 
 | Machine | What I tried | What I learned |
 |---|---|---|
@@ -18,33 +18,39 @@ The [original two-server proposal](../results/reference-notes/undated-local-ai-i
 
 These are observations from different configurations and dates. My [next pairing on Galactus](06-sharing-galactus.md#the-next-pair) is DeepSeek 1214 and Mistral 5 Flash (NemoChonk Flash). The smaller Nano model is the one I tried on SilverSurfer. I have no benchmark here for a very small browser model or for the system as a whole.
 
-## Following a footnote
+## Proposed software development test
 
-In the [December extraction test](../results/lab-notebook/2026-12-21-hermes-extraction.md) the extractor returned 92,033 characters from a Wikipedia article. It retained the links but dropped the superscript citation markers. Suppose I want to know whether a particular statement in that article is supported by the paper cited at the end of the sentence. Here is how I would divide up that job.
+A build failure in a Linux distribution provides a useful example. A small model could locate the first relevant diagnostic in a lengthy build log. I could then ask a second model to compare that diagnostic with the build configuration and source code for the affected package. I would check the proposed explanation against the source and test any change myself.
+
+If the first model omitted a warning that explained a subsequent error, the second model might reach an incorrect conclusion even if it interpreted the excerpt correctly. I would therefore retain the original log, compare the selected lines with the evidence I used to diagnose the problem and record the time I spent reviewing and testing the proposed change. This is a proposed evaluation for Benchtop Linux.
+
+## Citation retrieval
+
+In the [December extraction test](../results/lab-notebook/2026-12-21-hermes-extraction.md) the extractor returned 92,033 characters from a Wikipedia article. It retained the links but dropped the superscript citation markers. To determine whether a cited paper supports a particular statement, I would separate the task into three operations.
 
 1. **Locate the reference.** I would have the browser retrieve the page and preserve the relationship between the sentence, the footnote and the link. A very small, fast model could help choose which link to follow when several sources are cited. If the link is unambiguous, the browser can follow it without asking a model.
 2. **Find the evidence.** A local search of the paper might be sufficient. If the paper is a scan I might first need a [specialized model for reading the page](../results/reference-notes/2026-12-model-selection.md#specialized-models). I want the exact passage, the page number and enough of the surrounding text to tell what the authors measured.
 3. **Evaluate the assertion.** I would give a model the assertion and the passages. If one paper discusses a different population, or two papers appear to disagree, I would have a more capable model examine the discrepancy. I want to know what changed its conclusion and where it found the evidence.
 
-I would also run all three steps with one model using the same tools. If improving the extractor saves most of the time, I would like to find that out before dedicating another server to the problem.
+I would repeat all three steps with one model using the same tools to distinguish the effect of model selection from that of improving the extractor.
 
-## What leaves the house?
+## Data disclosed to external services
 
-The question I’m researching may itself be private even if every source I consult is public. Suppose I’m checking a statement in an unpublished report. A search for the title of a published paper would disclose my interest in that paper. A search containing a paragraph from my report could disclose the report itself. I want to decide which information I’m willing to send before the agent constructs a query.
+A research question may itself be private even if all the sources I consult are public. For example, a search for the title of a published paper would disclose my interest in that paper. A search containing a paragraph from an unpublished report could disclose the contents of the report. I would specify what information could be transmitted before the agent constructed a query.
 
-A local model can call a remote tool. In the December tests, a failed local extraction could have caused a URL to be sent to a second service. I don’t know whether that happened. I would repeat the test with a fictitious report and a web page I control, record the destination and contents of each request, and deliberately make the first attempt fail. I would also run the task using only local documents and check whether any request left my machines. The [extraction record](../results/lab-notebook/2026-12-21-hermes-extraction.md#two-unresolved-questions-about-dispatch) identifies the two places where a fallback might have occurred.
+In the December tests a failed local extraction could have caused a URL to be sent to a second service. The [extraction record](../results/lab-notebook/2026-12-21-hermes-extraction.md#two-unresolved-questions-about-dispatch) identifies two possible fallback paths. I would use a fictitious report and a web page I control, record the destination and contents of each request and repeat the test after deliberately causing the first retrieval to fail. I would also run the task using only local documents and check for outbound requests.
 
-## Would I have been better off using the larger model?
+## Comparison with a single larger model
 
-I would start with the [same set of assertions](08-research-agents.md#what-i-would-count-as-a-correct-answer) and run each of the following comparisons with the same sources and the same restrictions on what may leave the machines.
+I would start with the [same set of assertions](08-research-agents.md#criteria-for-verifying-an-assertion) and run each of the following comparisons with the same sources and the same restrictions on what may leave the machines.
 
-| Comparison | Question |
+| Comparison | Measurements |
 |---|---|
-| Larger model alone, then smaller model alone | Which questions did each answer correctly, and how long did I spend correcting the others? |
-| Same model at every step, then different models by task | How much did I gain by changing the model after accounting for the tools, additional prompts and transfers? |
-| Specialist with and without review | Which errors did the reviewer catch? Which cases should have been referred but never reached it? |
-| Same tasks isolated, then concurrent | How long did I wait for an interactive answer while another model was reading a document? |
+| Larger model alone, then smaller model alone | Correct answers, types of error and time spent checking and correcting the answers |
+| Same model at every step, then different models by task | Change in total time, including tool execution, additional prompts and transfers |
+| Specialist with and without review | Errors caught on review and cases that should have been referred but were missed |
+| Same tasks isolated, then concurrent | Time to first token for an interactive request while another model processes a document |
 
 I would count the time from the original question through verification, including failed retrievals, retries and my own corrections. I would report incorrect or unsupported answers alongside elapsed time. Otherwise a system could appear to improve simply by giving up earlier on the difficult questions.
 
-The [November and December handoffs](08-research-agents.md#where-the-time-goes) establish that I can delegate work. Whether I can do as well as a much larger model, do it faster and keep the information private is the question I’m working on now.
+The [November and December handoffs](08-research-agents.md#request-size-and-elapsed-time) demonstrated delegation in individual cases. A comparison of complete tasks is still necessary to quantify the effects of routing on elapsed time, accuracy and the information disclosed to third parties.

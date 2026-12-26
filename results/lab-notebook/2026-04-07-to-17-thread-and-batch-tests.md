@@ -23,7 +23,7 @@ The captures identify four V620s with 30,704 MiB each. The early build reports `
 | April 17 | MiniMax M2.7 Q5_K Medium; experts in RAM | 14.76 ± 0.01 at 32 threads | 8.96 ± 2.84 | 101.71 ± 0.13 at 96 threads |
 | April 17 | Qwen3.5 397B Q4_K Medium; experts in RAM | 11.43 ± 0.02 at 32 threads | 5.69 ± 0.43 | 100.58 ± 0.04 at 96 threads |
 
-I got the best decode rate at 32 threads in each of these sweeps, while prefill generally peaked at 96. Moving to 128 threads roughly halved decode throughput in the Qwen captures and reduced it substantially in the other models. That shows why one thread count does not optimize both phases. The measurements establish the regression; they do not, by themselves, distinguish SMT contention, scheduling overhead, and memory-access effects.
+I measured the highest decode rate at 32 threads in each of these sweeps, while prefill generally peaked at 96. Moving to 128 threads roughly halved decode throughput in the Qwen captures and reduced it substantially in the other models. That shows why one thread count does not optimize both phases. The measurements establish the regression; they do not, by themselves, distinguish SMT contention, scheduling overhead, and memory-access effects.
 
 The April 8 file contains two full sweeps, not one. At 32 threads they both reached 6.76 t/s; at 128 threads they fell to 3.11 and 3.69 t/s with larger spreads. I kept both sequences rather than averaging them into a single experiment. The April 9 run reached 7.64 t/s at 32 threads despite the same printed build and model summary. The captures do not identify the changed condition, so I cannot attribute that improvement to a code change.
 

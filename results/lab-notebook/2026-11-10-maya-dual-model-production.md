@@ -2,7 +2,7 @@
 
 [Lab notebook](README.md) · [Investigation 6](../../investigations/06-sharing-galactus.md)
 
-**November 10, 2026.** I wanted to find out whether I could use two smaller models to do work I might otherwise have given to a single larger one. Having to stop one model and load the other to answer each question would have made the experiment impractical. I left DeepSeek 1017 and GLM-Flash loaded on separate pairs of V620s.
+**November 10, 2026.** To evaluate how I could use several smaller models in combination, I configured Galactus to keep DeepSeek 1017 and GLM-Flash loaded on separate pairs of V620s. This eliminated the need to reload the model weights when switching between services.
 
 I had measured each model using its own pair of cards. I did not time requests to both services at once or capture the state of both processes at the same instant. The [Hermes experiments](2026-11-12-hermes-routing-and-compaction.md) describe what happened when I began directing requests to different models.
 

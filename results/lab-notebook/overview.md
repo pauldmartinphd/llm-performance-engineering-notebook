@@ -2,13 +2,15 @@
 
 [Chronological index](README.md) · [Models](../README.md) · [Machines](../../hardware/README.md) · [Investigations](../../investigations/README.md) · [Findings](../../takeaways/general-principles.md)
 
-I use AI both as the subject of these experiments and as an aid in conducting them. For example, in [May](2026-05-06-moe-throughput-predictions.md) I had a model use the April measurements to estimate what would happen if I changed expert placement or tried speculative decoding. In [July](2026-07-14-1108-v3-diagnostic-run.md) I used it to help work through the diagnostic runs. A prediction, a proposed command and the output I got when I ran a command on Galactus are three different pieces of information.
+I used AI to help design the experiments, generate benchmark scripts and analyze the output. In [May](2026-05-06-moe-throughput-predictions.md), for example, I used an AI-generated report to estimate the effects of speculative decoding and expert placement from the April results. The [July diagnostic runs](2026-07-14-1108-v3-diagnostic-run.md) provided measurements against which I could check proposed explanations.
 
 I have kept the detailed July sessions with their original language. I revisited the introductions and the [investigations](../../investigations/README.md) with the benefit of the subsequent experiments. That is why an explanation I considered in a session may differ from what I concluded later.
 
 I keep the measurements with the experiment that produced them. For example, the November [DeepSeek placement test](2026-11-09-deepseek-tp2-and-tp4.md) includes a request for four-way tensor parallelism. The engine used two. That run tells me something about the behavior of the engine, but it gives me no basis for reporting a four-way rate.
 
 The [model index](../README.md) is the quickest way to locate a particular result. The [machine index](../../hardware/README.md) helps when the hardware changed between runs. The [investigations](../../investigations/README.md) connect experiments that addressed the same question, sometimes several months apart.
+
+The [December 26 status entry](2026-12-26-personal-assistant.md) records my decision to use the system for assistance with TechniComp Benchtop Linux. I distinguish this assessment of its suitability for my projects from a benchmark comparing models or development tools.
 
 ## Dates and evidence
 

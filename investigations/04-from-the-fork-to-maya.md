@@ -2,7 +2,7 @@
 
 [Previous: speculation](03-making-speculation-useful.md) · [Investigations](README.md) · [Next: long prompts](05-tuning-long-prompts.md)
 
-I was spending more and more time waiting for llama.cpp to support the models I wanted to try. Getting a model to load was only part of the problem. I might have a build that could run it, another that supported its drafter and a third with the changes I wanted for the V620s.
+Support for a new model, its speculative decoder and the V620s was often available in separate branches well before I could test the combination in an upstream build of llama.cpp.
 
 I [forked llama.cpp](../results/lab-notebook/2026-10-21-llamda-amd-fork.md) and called the project **llAMDa.cpp**. I combined the AMD changes, support for newer models, GLM multi-token prediction and my July scheduler patch. I wanted to know whether I had also made the engine any faster.
 
@@ -27,7 +27,7 @@ The [earlier GLM-Flash captures](../results/lab-notebook/undated-glm53-flash-pla
 
 Larger requested expert caches were not consistently faster. Some configurations failed to allocate memory. The [80 GiB cache record](../results/lab-notebook/2026-10-29-glm53-expert-cache.md) also lacked a matching cache-disabled control. Those tests preserved useful questions about residency and execution, but did not establish a general cache-size rule.
 
-The more I looked at the sequence of operations, the more interested I became in how other engines handled the same problem. If the CPU prepares a batch of weights, the GPU waits for the whole batch to arrive and the CPU then waits for the GPU to finish, I can spend a fair amount of time with one processor or the other idle.
+An implementation that waits for an entire batch of weights to arrive before starting computation can leave the GPU idle during the transfer. If the CPU then waits for the GPU to finish before preparing the next batch, the two delays accumulate. I examined how other inference engines scheduled these operations.
 
 ## Maya Results
 
@@ -50,10 +50,10 @@ The October 24 dashboard showed 90 requests and 86,075 output tokens, with a rep
 
 A dashboard combines requests with different prompts and cache histories. It is therefore useful operational evidence, but not a replacement for a controlled benchmark. The [snapshot record](../results/deepseek-v4.1-flash.md#october-24-dashboard-from-ongoing-use) keeps the two kinds of evidence separate.
 
-What mattered to me was that the Flash models were now good enough for much of the work I wanted to do, and I could get an answer in a reasonable amount of time. On October 28 I [decided to use Maya](../results/lab-notebook/2026-10-28-maya-priority-and-upstream-status.md) for those services and kept llama.cpp available to test upstream changes.
+The Flash models provided the combination of response time and capability I needed for interactive development and research. On October 28 I [selected Maya](../results/lab-notebook/2026-10-28-maya-priority-and-upstream-status.md) for these services and retained llama.cpp to evaluate upstream changes.
 
 I also returned to the [full GLM-5.3 model](../results/glm-5.3.md). In December I more than doubled its 8K prompt processing rate on the same version of Maya. That comparison helped me decide when I could afford to devote the whole machine to a single model.
 
 ## Conclusions
 
-I had been treating the speed at which I could generate an answer as the principal obstacle to using a model at home. Once I could generate close to 30 tokens/s, I began to notice how much of the delay occurred [before I saw the first token](05-tuning-long-prompts.md).
+At generation rates approaching 30 tokens/s, the time required to process a long prompt could account for most of the elapsed time. I therefore measured [time to first token and prompt processing](05-tuning-long-prompts.md) separately from generation.
