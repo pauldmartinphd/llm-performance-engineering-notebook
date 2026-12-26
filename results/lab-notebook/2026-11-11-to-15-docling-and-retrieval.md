@@ -4,7 +4,7 @@
 
 **Work:** November 11–15, 2026. **System:** Open WebUI in Galactus CT 100; CPU Docling Serve in CT 105. [Evidence and source-turn ledger](../raw-logs/2026-11-11-openwebui-tools/README.md).
 
-I added Docling in a separate container and changed Open WebUI's retrieval configuration after an answer exposed the limits of the excerpts it had received. The conversion logs establish that Open WebUI reached Docling and received extracted content. I later reported that the document answers were good, but did not supply a scored question set or a before/after retrieval benchmark. A larger conversion subsequently timed out and succeeded after I applied the proposed timeout-setting change.
+I gave Open WebUI a document and got an answer that made more sense once I realized how little of the document the model had seen. I installed Docling in a separate container and changed the retrieval settings. The conversion log showed that Open WebUI had reached Docling and received the extracted content. I was pleased with the subsequent answers, although I had no scored set of questions with which to compare the two configurations. A larger conversion timed out and succeeded after I changed the timeout setting.
 
 Uploaded documents are private. Their names, contents, identifying excerpts, and presentation title are omitted throughout this record and its retained evidence.
 

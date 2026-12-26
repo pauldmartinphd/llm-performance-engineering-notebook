@@ -8,9 +8,9 @@ At first I could not tell why a search had failed. Installing DDGS made the tool
 
 ## The first test did not invoke delegation
 
-I supplied a research trace and asked whether delegation had failed. The prior assistant reported checking the corresponding session and finding **no `delegate_task` call, no child session, and no matching oMLX request**. DeepSeek had discussed delegation but used the local terminal instead. The inspected logs ended after terminal initialization, so that first test's completion was unknown.
+I asked for a review of the session corresponding to my research trace. The review found **no `delegate_task` call, no child session and no matching oMLX request**. DeepSeek had discussed delegation but used the local terminal instead. The logs examined in that review ended after terminal initialization, so I could not tell whether the first test finished.
 
-The narrower conclusion is that delegation was not invoked in the inspected record. It is not a failed Qwen inference or proof that the configured worker could not run. A minimal delegated `pwd` test was suggested to isolate the handoff from web research, but no result for that particular test was retained.
+I had been looking for a problem with Qwen. As far as I could tell, Qwen had never received the request. A simple test delegating `pwd` would have separated the handoff from the rest of the search. I have no result for that particular test.
 
 ## A selected search backend was not an available tool
 

@@ -2,7 +2,7 @@
 
 [Lab notebook](README.md) · [Investigation 2](../../investigations/02-following-the-prefill-bottleneck.md)
 
-I wanted to find out whether moving just the expert tensors to system RAM would allow me to keep the rest of GLM-5.2 on the GPUs. The initial estimates came from another user's experiment and the sizes of the tensors in the model. I made the [first local measurements](2026-07-14-0700-baselines-and-memory-bandwidth.md) the following morning.
+On July 13 I began looking at how to run GLM-5.2 on Galactus. I had already [tried different ways of placing the Kimi and Qwen weights](2026-03-23-galactus-build.md) and [varied the thread count and batch size](2026-04-07-to-17-thread-and-batch-tests.md). For GLM I wanted to find out whether moving just the expert tensors to system RAM would allow me to keep the rest of the model on the GPUs. I used another person’s experiment and the sizes of the tensors to make the initial estimates. I made the [first measurements in this series](2026-07-14-0700-baselines-and-memory-bandwidth.md) the following morning.
 
 ## Session record
 

@@ -1,6 +1,8 @@
 # Experiment scripts
 
-[galactus-diag.sh](galactus-diag.sh) is the 16-phase diagnostic harness used in the July investigation. Its commands and assumptions belong to that historical configuration; [the July 14 diagnostics](../results/lab-notebook/2026-07-14-1108-v3-diagnostic-run.md) records the run and its failures.
+I used AI to help me automate the Galactus experiments. I wanted to change one setting, repeat the measurement and retain enough of the log to tell whether the engine had used the setting. Some of the most useful results came from the runs that stopped early.
+
+In July I used [galactus-diag.sh](galactus-diag.sh) to run 16 phases of diagnostics. The [July 14 entry](../results/lab-notebook/2026-07-14-1108-v3-diagnostic-run.md) describes the configuration, the measurements and the failures.
 
 [session-10-rerun.sh](session-10-rerun.sh) records the proposed controlled rerun of the first DSpark sweep. The later measurements in [the August common baseline](../results/lab-notebook/2026-08-15-to-16-common-baseline-2tb.md) superseded that protocol. It remains here as part of the experimental record.
 

@@ -2,7 +2,9 @@
 
 [Notebook](../README.md) · [Results by model](../results/README.md) · [Dated experiments](../results/lab-notebook/README.md)
 
-The distinction that matters most in these experiments is where the model weights reside. On Galactus I can measure the cost of moving data between system RAM and four discrete GPUs. On SilverSurfer and Magneto the CPU and GPU share memory. A GPU allocation on either laptop reduces the memory available for other work.
+I built [Galactus](galactus/README.md) to run large models at home. As I began [dividing work among models](../investigations/09-routing-work.md), I wanted to know what I could do on the other machines while Galactus was busy. Two models on different pairs of V620s still share the EPYC’s memory channels. A model on a second machine has its own memory bandwidth, although I have to get the relevant portions of the request to it.
+
+On Galactus I can measure the cost of moving weights between system RAM and four discrete GPUs. On SilverSurfer and Magneto the CPU and GPU share memory. A GPU allocation on either laptop reduces the memory available for other work.
 
 | Machine | Hardware and configuration | Experiments |
 |---|---|---|
@@ -32,5 +34,10 @@ In August I replaced eight 128 GB DIMMs with eight 256 GB DIMMs, increasing memo
 
 In the [Qwen3.8-27B tests](../results/qwen-3.8-27b.md), the initial 4K request measured 156.1 tokens/s prefill and 16.4 tokens/s decode. The [oMLX investigation](../results/lab-notebook/undated-magneto-omlx-qwen38.md) records which operations reached the Neural Engine and the available thermal measurements. The [LM Studio notes](../results/lab-notebook/2026-11-15-magneto-rea-lm-studio.md) cover a separate tool integration.
 
+## Experiments involving more than one machine
+
+In [November](../results/lab-notebook/2026-11-12-hermes-routing-and-compaction.md) I used Hermes on Magneto to assign work to DeepSeek on Galactus and to Qwen3.6 on the Mac. In a [December test](../results/lab-notebook/2026-12-10-hermes-delegation.md) DeepSeek delegated a tool inventory to Qwen4. I could identify the worker in that task record. The [separate MacBook benchmark](../results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) does not identify the hardware or the backend that ran it.
+
+I have not yet timed the same research question across all three machines. The [routing experiment](../investigations/09-routing-work.md#would-i-have-been-better-off-using-the-larger-model) describes what I would compare.
 
 [Measurement guide](../results/methodology.md) · [Reproduction guide](../REPRODUCE.md)

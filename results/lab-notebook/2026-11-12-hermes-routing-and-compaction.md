@@ -4,7 +4,7 @@
 
 **Work:** November 12–13, 2026. **System:** Hermes Desktop on Magneto, DeepSeek and GLM-Flash on Galactus, and Qwen through local oMLX. [Evidence ledger](../raw-logs/2026-11-12-hermes/README.md).
 
-I already had Hermes connected to a backend, but wanted the smaller model on the Mac to take work away from DeepSeek. The inspection reported that Qwen was already assigned to context compression and long-page summarization. Delegation was a separate route: initially the worker still used DeepSeek, and it needed to be assigned to Qwen. Later [research tests](2026-11-13-hermes-search-and-delegation.md) established that this handoff could work, although it was not consistently selected.
+I wanted to see whether DeepSeek could give part of a research question to Qwen on the Mac while it worked on the rest of the problem. I had already assigned Qwen to compress the conversation and summarize long pages. When I checked the settings, I found that the model DeepSeek would call to delegate a task was still DeepSeek. I changed that assignment to Qwen. In the [search tests](2026-11-13-hermes-search-and-delegation.md) that followed, the handoff worked on some requests and was bypassed on others.
 
 I have the JSON returned by model discovery. For most other checks I have only the assistant's account of what it found. I cannot reconstruct the complete configuration or verify every setting from that account.
 

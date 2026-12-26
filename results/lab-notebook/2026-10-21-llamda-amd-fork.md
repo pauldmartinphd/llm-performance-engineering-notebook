@@ -2,11 +2,11 @@
 
 [Lab notebook](README.md) · [Investigation 4](../../investigations/04-from-the-fork-to-maya.md)
 
-**Retrospective, October 29:** I have withdrawn the fork announcement. The later tests did not establish a consistent advantage over upstream, and Maya gave substantially better generation performance. The [full retrospective](2026-10-29-llamda-experimental-fork-retrospective.md) preserves the outcome, pipeline analysis, and experimental code. The entry below describes the October 21 integration, not a current performance recommendation.
+**October 29 update.** I withdrew the performance announcement. The [comparison with upstream](2026-10-22-glm53-build-comparison.md) showed nearly identical rates with the two builds I could identify. I got considerably better generation rates with Maya. The [retrospective](2026-10-29-llamda-experimental-fork-retrospective.md) describes what I tried after the initial integration.
 
 **Recorded:** October 21, 2026. **Project:** [pauldmartinphd/llAMDa.cpp](https://github.com/pauldmartinphd/llAMDa.cpp). I have not benchmarked this revision on Galactus. The results below come from the earlier V620 build.
 
-I started with a fork of llama.cpp for the V620s on Galactus. As I added support for newer models, I expanded it to cover RDNA, Strix Halo and Vega. I called the project llAMDa.cpp. I kept changes that could run by default in a common branch and used separate branches for the architecture-specific work. The source credits below identify the contributors and forks I drew on.
+I wanted to run the newer models as they became available. By the time I put together the V620 build I was spending a good deal of time waiting for support in llama.cpp or trying to combine changes from several different branches. I forked the project and called it llAMDa.cpp. I subsequently expanded the work to cover RDNA, Strix Halo and Vega. I kept changes that could run by default in a common branch and used separate branches for the architecture-specific work. The credits below identify the contributors and forks I drew on.
 
 I made `amd-main` the default branch and added the Unsloth DeepSeek-V4.1/DSpark port and my MoE prefill changes to it. The `rdna-dev`, `halo-dev`, and `vega-dev` branches build on that common base. I still need to test their architecture-specific changes on the corresponding hardware.
 

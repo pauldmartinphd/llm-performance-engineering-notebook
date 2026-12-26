@@ -1,6 +1,8 @@
 # Kimi K2.5/K2.6 — Galactus results
 
-I tested K2.5 in April and K2.6 in August. The two runs used different model files and memory configurations. The [K3 investigation](reference-notes/2026-12-model-selection.md#kimi-as-a-reviewer) concerns a possible use for a larger model. I have no corresponding K3 benchmark.
+I started my Galactus experiments with Kimi K2.5. In [March](reference-notes/2026-03-23-galactus-build.md#kimi-k25-results) I got 2.0 tokens/s with eight complete layers on the GPUs and 4.0 with the experts on the CPU and the rest of the model on the GPUs. At the latter rate, generating 1,000 tokens would take 250 seconds. I wanted to know how much of that wait I could eliminate by changing the placement of the weights and the number of threads I used.
+
+I ran the [April 7 thread sweep](lab-notebook/2026-04-07-to-17-thread-and-batch-tests.md) on Kimi that morning and on Qwen 3.5 397B that evening. The August baseline used K2.6 and a different memory configuration. The [K3 investigation](reference-notes/2026-12-model-selection.md#kimi-as-a-reviewer) concerns a possible use for a larger model. I have no corresponding K3 benchmark.
 
 [Investigation 1](../investigations/01-establishing-a-baseline.md) · [Results by model](README.md)
 
@@ -21,7 +23,7 @@ The sections below record earlier runs under their original conditions.
 
 ### K2.5 summary (April)
 
-This is the largest model tested on Galactus (1.03 T params, 579 GiB, Q4). Decode holds around 6.7 t/s and prefill peaks around 44 t/s. In the paired backend comparison, Vulkan is about 19% slower than ROCm (5.44 versus 6.74 t/s).
+At 1.03 trillion parameters and 579 GiB for the Q4 export, K2.5 was the largest model in my April tests. I measured about 6.7 tokens/s for generation and as much as 44 for prompt processing. In the paired backend comparison, Vulkan was about 19% slower than ROCm (5.44 versus 6.74 tokens/s).
 
 ### Baseline thread sweep — all experts on CPU
 

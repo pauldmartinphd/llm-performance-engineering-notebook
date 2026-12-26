@@ -2,9 +2,9 @@
 
 [Previous: long prompts](05-tuning-long-prompts.md) · [Investigations](README.md) · [Next: other machines](07-other-local-machines.md)
 
-By late October, I could run either GLM-Flash or DeepSeek on the four V620s. Switching from one to the other required loading hundreds of gigabytes of weights. I wanted to see how much I would give up by leaving both models loaded and assigning fewer cards to each.
+For some time I had been interested in whether I could get several small models to do the work of one much larger model. Even a fairly simple experiment was going to be tedious if I had to unload hundreds of gigabytes of weights and load another model each time I wanted a second opinion.
 
-Measuring each model on its own pair would answer part of the question. If I used both at once, they would also compete for CPU time and memory bandwidth. I had no measurement of that contention when I chose the November configuration.
+By late October I could run either GLM-5.3-Flash or DeepSeek 1017 on the four V620s. I wanted to find out what I would give up by assigning two cards to each. The amount of work I could do with both models loaded depended in part on how often they needed to use the same CPU cores and memory channels. I could begin by measuring each model on its own pair of cards.
 
 ## Single-GPU Performance
 
@@ -66,9 +66,11 @@ On November 10 I had both services running on Galactus.
 | DeepSeek-V4.1-Flash-1017 UD-Q8_K_XL | 0, 1 | 8081 | TP2, DSpark, FP16-output prefill, 32K chunks, 800 MiB ring |
 | GLM-5.3-Flash UD-Q4_K_XL | 2, 3 | 8082 | Native MTP, INT8 streaming KV, 8K effective chunks |
 
-Both configs request a 1,048,576-token ceiling and roughly 1 GB of reserve per GPU. That ceiling was not measured end to end. The [deployment record](../results/lab-notebook/2026-11-10-maya-dual-model-production.md) distinguishes the reported operating state, retained experimental configs, and production filenames requested in the conversation.
+I set the context limit to 1,048,576 tokens and reserved about 1 GB per GPU for each service. The [November record](../results/lab-notebook/2026-11-10-maya-dual-model-production.md) gives the settings and identifies which configuration files I retained.
 
-This arrangement allowed me to leave both models loaded. In separate two-GPU tuning runs, DeepSeek averaged 29.0 generated tokens/s and GLM averaged 21.5. Throughput while both generate, performance at the configured context limit, and the effect of these settings on answer quality remain unmeasured.
+In separate two-GPU tuning runs, DeepSeek averaged 29.0 generated tokens/s and GLM averaged 21.5. I could now leave both models loaded. I still had to measure how quickly they could answer simultaneous requests, how well they answered them and how much context I could actually use.
+
+The next problem was particularly interesting to me as a privacy researcher. Once I gave either model access to a terminal, a document collection or a search engine, what it could do with my data depended in large part on [the software that executed its requests](../results/lab-notebook/2026-11-04-to-08-harness-tools-and-isolation.md).
 
 ## Terminal and Document Services
 
@@ -88,7 +90,7 @@ DeepSeek generated tokens faster but also used more of them. On one research tas
 
 ## December Full-Model Retest
 
-I returned to full GLM-5.3 on all four V620s after updating Maya to v1.1.93. A valid layer split allowed the first run to complete, but it took about three minutes to read 8K tokens. I pipelined prefill across the cards and tuned the shared CPU pool and the GPU expert cache. With the retained settings, 8K prefill rose from 44 to 96 tokens/s and median decode rose from 7.2 to 8.9. The fit leaves about 1 GiB of VRAM free on each GPU and uses RAM for the remaining experts. The standalone run validated fresh prompts through 128K with 1M configured context. [December full-model record](../results/lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md)
+I [returned to full GLM-5.3](../results/glm-5.3.md) on all four V620s after updating Maya to v1.1.93. I pipelined prompt processing across the cards and tuned the shared CPU pool and the GPU expert cache. With those changes, 8K prefill rose from 44 to 96 tokens/s and median decode rose from 7.2 to 8.9. I had about 1 GiB of VRAM left on each GPU and kept the remaining experts in system RAM. In the [December tests](../results/lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md) I processed fresh prompts through 128K with the context limit set to 1M.
 
 ## The next pair
 
@@ -97,3 +99,5 @@ In [December](../results/lab-notebook/2026-12-16-deepseek-1214.md) I used all fo
 I now plan to divide the cards between **DeepSeek-V4.1-Flash-1214 and Mistral 5 Flash (NemoChonk Flash)**. Even with DeepSeek's two Engram tables in system RAM, its remaining weights alone exceed the combined memory of the four GPUs. The [memory estimate](../results/reference-notes/2026-12-model-selection.md#deepseek-1214-and-nemochonk-flash) explains why I expect the two services to compete for host bandwidth.
 
 I would first time each model by itself on its assigned cards. I would then repeat the same requests together, staggering the starts so that one model is generating while the other reads a long prompt. That is the delay I am likely to notice when one agent asks the other to check a result. I have yet to measure this pairing or settle on the card assignments.
+
+I could also run the second model on [another machine](07-other-local-machines.md). That would give it its own memory bandwidth, at the expense of having to send it the information it needed to do the work.

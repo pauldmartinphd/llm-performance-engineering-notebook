@@ -2,19 +2,23 @@
 
 [Lab notebook](README.md) · [Investigation 1](../../investigations/01-establishing-a-baseline.md)
 
-When I first set up Galactus, I could change the rate at which Qwen generated text either by moving experts onto the GPUs or by changing the DIMMs. These were separate tests. With Q6, placing 16 expert layers on the cards increased generation from 4.4 to 5.5 tokens/s. With Q4, replacing the mixed DIMMs with a matched set increased generation from 8.5 to 12.4–12.7 tokens/s. I did not record enough information about cache state or repetition counts to combine the two comparisons.
+**March 23, 2026.** I had been planning Galactus since shortly after DeepSeek came out. I wanted to find out whether I could get the capabilities I was using in ChatGPT on a machine I could run privately at home.
 
-**March 23, 2026.** The following tests preceded the [August comparison](2026-08-15-to-16-common-baseline-2tb.md).
+I started with [Kimi K2.5](../reference-notes/2026-03-23-galactus-build.md#kimi-k25-results). Putting eight complete layers on the cards gave me 2.0 tokens/s. I got twice that rate when I left the experts on the CPU and placed the rest of the model on the GPUs. Even at 4.0 tokens/s it took a long time to get an answer.
 
-I reconstructed the setup from my [March build notebook](../reference-notes/2026-03-23-galactus-build.md). The copy I have was edited September 30. It includes the commands and trial tables, but I have no raw timings from which to calculate the variation across runs.
+I then tried [Qwen 3.5 397B](../qwen-3.5-397b.md). With Qwen I could investigate both the placement of the experts and the effect of the memory modules in the server. With Q6, placing 16 expert layers on the cards increased generation from 4.4 to 5.5 tokens/s. With Q4, replacing the mixed DIMMs with a matched set increased generation from 8.5 to 12.4–12.7 tokens/s.
+
+I reconstructed these tests from my [March build notebook](../reference-notes/2026-03-23-galactus-build.md), edited September 30. I have the commands and trial tables but no raw timings, cache histories or repetition counts from which to estimate the variation. The [August comparison](2026-08-15-to-16-common-baseline-2tb.md) used a different installation.
+
+On [April 7](2026-04-07-to-17-thread-and-batch-tests.md) I ran both models again to determine how the number of CPU threads affected the time required to read a prompt and generate an answer.
 
 ## The initial installation
 
 The March system used an EPYC 7713 and four V620 GPUs under Proxmox VE 9.1.1, kernel `6.17.2-1-pve`, with BTRFS on NVMe. Inference ran in an unprivileged Debian 13 LXC container, initially configured for 128 logical CPUs, a 770 GB memory ceiling, and 2 TB of disk. llama.cpp was build `b8477-ec2b787eb`, with ROCm 7.2.0 and the HIP backend targeting `gfx1030`. Open WebUI used port 8080 and the local llama-server endpoint on port 8081.
 
-These conditions differ from the July investigation's ZFS/SATA storage, later binary, and unrestricted container. The shared machine name does not make the two software environments one continuous benchmark recipe.
+By July I had changed the storage to ZFS on SATA, installed another build and removed the container limits. I have to account for those changes when I compare a later result with one of these runs.
 
-The setup script exposed the render devices but omitted `/dev/kfd`. I added the bind mount recorded in the source and used a world-accessible device permission as a workaround. That solved the installation's access problem while granting every host user access to the device; it is a historical setup choice, rather than a general permission recommendation.
+The setup script exposed the render devices but omitted `/dev/kfd`. I added the bind mount recorded in the source. The permissions I used at the time also gave every host user access to the device.
 
 Debian's system clang could not read the installed ROCm device bitcode. Building with ROCm's bundled compiler resolved the mismatch. The source retains the CMake command, install command, and hostname-migration incident.
 

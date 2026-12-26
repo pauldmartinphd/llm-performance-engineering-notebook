@@ -34,4 +34,6 @@ The plugin could also send a URL to Jina Reader if local extraction failed. The 
 
 I would use a synthetic page with numbered passages, a footnote and a marker near the end. Comparing the downloaded page, the saved extraction, the tool response and the request sent to the model would locate any loss. Repeating the test with a forced failure and mocked network calls would show whether another provider was contacted. The notes contain no such test, no verified 400,000-token compression trigger and no post-restart trace.
 
+There is a privacy question here as well. I chose to host the model myself in part so I could decide what information to give another service. If a tool could send the URL elsewhere after a failure, I would need to examine that request before I could say where the information had gone. I describe the [test I would run](../../investigations/09-routing-work.md#what-leaves-the-house) separately.
+
 The installation details come from the assessment quoted in *Local Agentic Framework Configuration*. The test results and conflicting explanations come from *Review Web Extraction Patch!*. I have the reports, without the plugin source or the underlying network captures.

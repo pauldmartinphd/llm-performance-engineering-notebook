@@ -2,6 +2,8 @@
 
 This note covers what the speculative decoding tests have in common, alongside the [methodology](../results/methodology.md). The per-model numbers are in [glm-5.2](../results/glm-5.2.md) and [deepseek-v4-flash](../results/deepseek-v4-flash.md).
 
+In these experiments a smaller predictor helps the larger model generate its own answer. The larger model checks the proposed tokens. When I [delegate a task](../investigations/08-research-agents.md), I ask another model to produce an answer of its own and have to decide how I will check it. A draft acceptance rate tells me nothing about the reliability of that second answer.
+
 ## December 16, 2026 · DSpark with DeepSeek 1214
 
 During [calibration on four V620s](../results/lab-notebook/2026-12-16-deepseek-1214.md), drafting increased the combined generation rate from 15.2 to 24.2 tokens/s. Each mode produced 384 tokens apiece for chat, code and tool calls. The improvement ranged from 15.0 to 18.7 tokens/s for chat and from 15.1 to 30.0 for tool calls. The mix of requests will therefore affect the gain I see in daily use.

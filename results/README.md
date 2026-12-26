@@ -2,7 +2,9 @@
 
 [Notebook](../README.md) · [Results by machine](../hardware/README.md) · [Lab notebook](lab-notebook/README.md) · [Measurement guide](methodology.md)
 
-I group the results by checkpoint because a change in the model files, the inference engine or the placement of the experts can change the result considerably. The links in each row lead to the settings and individual measurements. All rates are in tokens/s.
+My early [Kimi K2.5](kimi-k2.5.md) and [Qwen 3.5 397B](qwen-3.5-397b.md) experiments led me to investigate how much work to give the CPU and how much to give the GPUs. With [GLM-5.2](glm-5.2.md) I went as far as changing the scheduler. By November I could leave two Flash models loaded at once. For a comparison on the same build, see the [five models I tested in August](#august-comparison-on-galactus).
+
+I give the checkpoint and the test because an improvement in a later release may also reflect a change in the software, hardware or workload. Prefill and decode rates are in tokens/s. The [agent experiments](#using-more-than-one-model) measure other kinds of work.
 
 ## DeepSeek
 
@@ -18,11 +20,11 @@ The [November deployment](lab-notebook/2026-11-10-maya-dual-model-production.md)
 
 | Model | Machine and test | Result |
 |---|---|---|
-| [GLM-5.3](lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md) | Galactus, four V620s, Maya v1.1.93, `UD-Q4_K_XL` | Median decode increased from 7.2 to 8.9 and 8K prefill from 44 to 96. A fresh 131,072-token prompt ran at 85.90. |
+| [GLM-5.3](glm-5.3.md) | Galactus, four V620s, Maya v1.1.93, `UD-Q4_K_XL` | Median decode increased from 7.2 to 8.9 and 8K prefill from 44 to 96. A fresh 131,072-token prompt ran at 85.90. |
 | [GLM-5.3-Flash](glm-5.3-flash.md) | Galactus, GPUs 2–3, MTP, `UD-Q4_K_XL` | [FP16 KV](lab-notebook/2026-11-09-glm-flash-reserve-and-speculation.md) averaged 21.5 short decode. The [INT8 KV tests](lab-notebook/2026-11-09-glm-flash-kv-cache.md) averaged about 292 prefill at 32K and 64K. |
 | [GLM-5.2](glm-5.2.md) | Galactus, llama.cpp | [July scheduler change](lab-notebook/2026-07-21-prefill-patch.md) raised 8K prefill from 104.97 to 119.36. |
 
-In the [November full GLM test](lab-notebook/2026-11-09-full-glm53-placement.md), I measured 6.7 mean decode and 47 at 8K prefill. The December comparison above uses a new baseline on the same build as the tuned run.
+In the [November full GLM test](lab-notebook/2026-11-09-full-glm53-placement.md), I measured 6.7 mean decode and 47 at 8K prefill. The [December comparison](lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md) above uses a new baseline on the same build as the tuned run.
 
 ## Qwen and Mistral
 
@@ -35,6 +37,14 @@ In the [November full GLM test](lab-notebook/2026-11-09-full-glm53-placement.md)
 | [Mistral 5 Nano](lab-notebook/2026-12-21-gufo-nano.md) | SilverSurfer, Gufo, NemoChonk Nano | The Q4 export loaded in 14.404 seconds. The Q8 attempt stopped at provider selection. No timed answer. |
 
 The planned [Mistral 5 Flash and DeepSeek 1214 deployment](../investigations/06-sharing-galactus.md#the-next-pair) has no joint measurements. The [Kimi K3 discussion](reference-notes/2026-12-model-selection.md#kimi-as-a-reviewer) also concerns a proposed test. My measured Kimi results cover [K2.5 and K2.6](kimi-k2.5.md).
+
+## Kimi and MiniMax
+
+| Model | Machine and test | Result |
+|---|---|---|
+| [Kimi K2.5](kimi-k2.5.md) | Galactus, March build and April thread sweep | In March I got as high as 4.0 decode. In the April sweep the 32-thread run reached 6.76. The machine and test conditions had changed. |
+| [Kimi K2.6](kimi-k2.5.md) | Galactus, 2 TB, stock llama.cpp | 94.23 prefill at 8K and 5.79 decode. I have no comparable result for K3. |
+| [MiniMax M2.7](minimax-m2.7.md) | Galactus, April and August | In August it read the 8K prompt at 418.83 and generated at 15.18, the highest rates in that comparison. |
 
 ## August comparison on Galactus
 
@@ -50,5 +60,14 @@ On August 15–16 I ran five models on stock llama.cpp `3653e6d6d` with 2 TB of 
 
 The first two columns of rates reproduce the spreads printed by `llama-bench`. I measured speculative decoding with a different prompt in `llama-cli`. The spreads on those two repetitions are descriptive. See the [individual runs](lab-notebook/2026-08-15-to-16-common-baseline-2tb.md) for the conditions and [unsuccessful approaches](../takeaways/refuted-hypotheses.md) for settings that reduced throughput or prevented loading.
 
+## Using more than one model
+
+| Models | What I tried | What the result tells me |
+|---|---|---|
+| DeepSeek 1017 and GLM-5.3-Flash | [Two services on Galactus](lab-notebook/2026-11-10-maya-dual-model-production.md) | I could leave both loaded. The rates above come from separate runs. |
+| DeepSeek and Qwen3.6-35B-A3B | [Web research through Hermes](lab-notebook/2026-11-13-hermes-search-and-delegation.md) | A handoff worked, but DeepSeek sometimes repeated the search or did it itself. |
+| DeepSeek and Qwen4-35B-A3B | [Tool inventory](lab-notebook/2026-12-10-hermes-delegation.md) | The delegated task took 19.58 seconds, including two API calls and a terminal operation. I have no time for the same task with DeepSeek alone. |
+
+I’m now working out how to [divide work among specialized models](../investigations/09-routing-work.md). I have yet to establish whether the combination can match a larger model’s answers and get them to me sooner.
 
 [Investigations](../investigations/README.md) · [Findings](../takeaways/general-principles.md) · [Data tables](data/) · [Raw captures](raw-logs/) · [Reference notes](reference-notes/README.md)

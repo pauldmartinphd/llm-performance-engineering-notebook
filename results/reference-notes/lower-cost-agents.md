@@ -6,6 +6,8 @@ A model may perform most of the steps in a workflow and still account for very l
 
 I drew the following examples from *A practical architecture for lower-cost agents*. The figures and links are from that undated note. They describe other workloads and have not been reproduced on my machines.
 
+At home I have an additional reason to divide up the work. A browser may need only the title of a public paper. The agent checking a statement in a private document needs the statement itself. My [routing experiment](../../investigations/09-routing-work.md#what-leaves-the-house) asks how little information I can give the browser and still find the right paper.
+
 ## When a second model was useful
 
 In the [Hightouch identity resolution study](https://hightouch.com/blog/llm-judges-identity-resolution), the task was to detect records that had been incorrectly grouped as belonging to the same person. On the easier synthetic set, Jev referred 22% of cases to Opus.

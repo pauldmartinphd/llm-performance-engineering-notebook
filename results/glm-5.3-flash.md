@@ -4,7 +4,7 @@
 
 I ran GLM-5.3-Flash `UD-Q4_K_XL` on GPUs 2 and 3 while DeepSeek 1017 occupied the other two cards in [November](../investigations/06-sharing-galactus.md). I could free room for more experts by reducing the memory reserve. Increasing the prefill chunk size, which had helped DeepSeek, made GLM-Flash slower on long prompts.
 
-I also tested the much larger full GLM-5.3 on all four cards in [November](lab-notebook/2026-11-09-full-glm53-placement.md) and [December](lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md). The measurements below apply to Flash.
+I also tested the much larger [full GLM-5.3](glm-5.3.md) on all four cards in [November](lab-notebook/2026-11-09-full-glm53-placement.md) and [December](lab-notebook/2026-12-03-to-04-maya-full-glm53-retest.md). The measurements below apply to Flash.
 
 ## November 9–10: two GPUs and INT8 KV
 

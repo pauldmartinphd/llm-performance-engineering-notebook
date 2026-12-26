@@ -2,6 +2,8 @@
 
 [Previous: sharing Galactus](06-sharing-galactus.md) · [Investigations](README.md) · [Next: research agents](08-research-agents.md)
 
+If I could run a model on a laptop while Galactus was busy with another request, I could give it a piece of the work without taking any of the memory channels or GPUs away from the first model. Before I could decide which jobs to give it, I wanted to find out how quickly it could do them on its own.
+
 When I ran out of memory on a V620, I could often move some of the weights to system RAM. On a machine where the CPU and GPU share memory, moving an allocation does not give me another pool of physical RAM. I wanted to understand which limits I would encounter on two such machines, Magneto and SilverSurfer.
 
 I used oMLX on Magneto and Gufo on SilverSurfer. Since the models and software differed as well as the hardware, I compare the changes I made on each machine separately.
@@ -50,11 +52,13 @@ The [December MacBook benchmark](../results/lab-notebook/2026-12-08-macbook-qwen
 
 ## Hermes and Local Qwen Delegation
 
-The [November 12–13 Hermes setup](../results/lab-notebook/2026-11-12-hermes-routing-and-compaction.md) paired DeepSeek on Galactus with Qwen3.6-35B-A3B through oMLX on Magneto. Qwen was assigned compression, page summarization, and delegated work. The reported compaction trigger fell from 50% to 20% of DeepSeek's 1,048,576-token window to leave space within Qwen's declared 262,144-token context. No near-limit compression test established the final request size or summary quality.
+On [November 12–13](../results/lab-notebook/2026-11-12-hermes-routing-and-compaction.md) I paired DeepSeek on Galactus with Qwen3.6-35B-A3B through oMLX on Magneto. I gave Qwen the job of summarizing long pages and compressing the conversation. To have Qwen perform a search for DeepSeek, I also had to change the model assigned to delegated tasks.
 
-The [research tests](../results/lab-notebook/2026-11-13-hermes-search-and-delegation.md) exposed a mismatch between the shell and Desktop environments. Installing DDGS in the active backend restored search-tool availability, but DuckDuckGo responses remained intermittent. A Qwen lookup completed in a reported 31 seconds, and an automatic handoff produced a sourced answer. DeepSeek still bypassed the worker or repeated checks in other tests. These are functional observations, not a controlled latency comparison. SearXNG was proposed but not deployed.
+An obvious problem with asking a smaller model to summarize a larger model’s conversation is that the conversation may already be too large to give it. Half of DeepSeek’s 1,048,576-token window was twice Qwen’s declared capacity of 262,144 tokens. I lowered the compression threshold from 50% to 20%. I still needed to measure the complete request, including the instructions and tools, and see how much Qwen retained.
 
-The [prompt record](../results/lab-notebook/2026-11-12-hermes-and-openwebui-prompts.md) separates uninstalled replacement candidates from narrower research guidance reportedly applied to the existing profile. It preserves the evaluation plan without private reference material or a claim of measured prompt-quality gains.
+In the [search tests](../results/lab-notebook/2026-11-13-hermes-search-and-delegation.md) the shell and Desktop used different environments. Installing DDGS in the one Desktop used made the tool available. DuckDuckGo still returned results intermittently. I saw a Qwen lookup complete in a reported 31 seconds and an automatic handoff produce an answer with sources. On other attempts DeepSeek either did the work itself or repeated the search. I considered SearXNG but did not deploy it.
+
+I [revised the research instructions](../results/lab-notebook/2026-11-12-hermes-and-openwebui-prompts.md) to address some of the duplication. I kept the proposed replacement prompts separate from the narrower changes I tried. I have no comparison of answer quality before and after those changes.
 
 ## Harness Overhead and Persistent Knowledge
 
@@ -72,6 +76,6 @@ The [November 16 teaching plan](../results/lab-notebook/2026-11-16-rea-classroom
 
 ## Conclusions
 
-Shared memory changes the capacity problem, but it does not remove allocation limits, execution choices, thermal effects, or measurement pitfalls. On Magneto, a saved toggle did not prove that ANE ran. On SilverSurfer, physical memory capacity did not prove that the first allocation path would work.
+I had set out to determine how much work I could move from Galactus to a laptop. I could now identify three ways of getting a misleading answer. The model might fail to allocate memory that appeared to be available, the accelerator I had selected might do no work, or the agent might never send the request to the laptop.
 
 The [research agent investigation](08-research-agents.md) takes up the question left open by the single-session tests. How much useful work can a second agent do before I notice a delay in the first one?

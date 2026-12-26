@@ -2,7 +2,9 @@
 
 [Machines](../README.md) · [Models](../../results/README.md) · [Lab notebook](../../results/lab-notebook/README.md)
 
-I built Galactus to find out how close I could come to the capabilities of ChatGPT on a machine I could run privately at home. In [March 2026](../../results/lab-notebook/2026-03-23-galactus-build.md) I tested Qwen 3.5 397B and Kimi K2.5. Both were large enough that I had to keep much of each model in system RAM.
+I wanted to find out if I could have the capabilities of ChatGPT at home and keep control of both the software and the information I gave it. I started planning Galactus shortly after DeepSeek came out.
+
+The [March build notes](../../results/lab-notebook/2026-03-23-galactus-build.md) cover [Kimi K2.5](../../results/kimi-k2.5.md) and [Qwen 3.5 397B](../../results/qwen-3.5-397b.md). Both were too large to fit on the four GPUs. Replacing the mixed set of memory modules made enough of a difference to Qwen that I wanted to know just how much the speed of the system memory limited generation. By [July](../../results/lab-notebook/2026-07-14-0700-baselines-and-memory-bandwidth.md) I was measuring that bandwidth and tracing the way llama.cpp processed [GLM-5.2](../../results/glm-5.2.md) prompts. The specifications below include the August memory upgrade.
 
 I used Proxmox to host the [llama.cpp and Maya experiments](../README.md#galactus). I ran inference in the Open WebUI container and later added the terminal and document conversion services in [separate containers](../../results/lab-notebook/2026-11-11-openwebui-services-and-access.md).
 
@@ -16,6 +18,10 @@ I used Proxmox to host the [llama.cpp and Maya experiments](../README.md#galactu
 | **Storage** | ZFS on SATA SSD. I measured 1.5 GB/s direct and 2.1 GB/s buffered in the earlier tests. In December I moved the weights to a [separate dataset](../../results/lab-notebook/2026-12-22-galactus-model-storage.md) mounted at `/models`. |
 | **Software** | llama.cpp and later Project Maya on ROCm in an LXC container. STREAM inside the container was within 1% of the host result with unrestricted cgroups. This comparison measures memory bandwidth alone. |
 | **Kernel tuning applied** | The original settings were THP `always` and `defer+madvise`. The [December 1214 test](../../results/lab-notebook/2026-12-16-deepseek-1214.md) records a later change. I considered disabling C-states but did not keep it. See [galactus_kernel_tuning.txt](galactus_kernel_tuning.txt). THP showed no measured effect for this workload, because the mmap-backed weights are file pages, not anonymous pages. |
+
+## What I could keep loaded
+
+In [November](../../results/lab-notebook/2026-11-10-maya-dual-model-production.md) I ran GLM-5.3-Flash and DeepSeek 1017 on separate pairs of cards. I used all four cards for the [full GLM-5.3](../../results/glm-5.3.md) and [DeepSeek 1214](../../results/lab-notebook/2026-12-16-deepseek-1214.md) tests in December. My [next pair](../../investigations/06-sharing-galactus.md#the-next-pair) is DeepSeek 1214 and Mistral 5 Flash. I am also investigating which tasks I can [move to other machines](../../investigations/09-routing-work.md).
 
 ## Thermal testing and fan control
 

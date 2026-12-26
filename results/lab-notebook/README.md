@@ -2,19 +2,25 @@
 
 [Notebook](../../README.md) · [Models](../README.md) · [Machines](../../hardware/README.md) · [Investigations](../../investigations/README.md) · [Findings](../../takeaways/general-principles.md)
 
-[December](#december-2026) · [November](#november-2026) · [October](#october-2026) · [August](#august-2026) · [July](#july-2026) · [March–May](#marchmay-2026) · [Undated runs](#undated-runs)
+[December](#december-2026) · [November](#november-2026) · [October](#october-2026) · [September](#september-2026) · [August](#august-2026) · [July](#july-2026) · [March–May](#marchmay-2026) · [Undated runs](#undated-runs)
 
-I date each entry by the work it describes. Where I know only when I received a report or when a file was saved, I say so in the entry. The [reading guide](overview.md) explains how I use these records. The [September reference notes](../reference-notes/README.md) cover model selection and proposed deployments.
+I used AI to help me benchmark the models and work through the results. I kept the unsuccessful tests along with the ones that improved performance. More than once, the explanation for a result turned up in the log of a run I would otherwise have discarded.
+
+The dates refer to the work where I know when it occurred. I identify reports and file dates separately. The [reading guide](overview.md) explains how I use the original records. The [investigations](../../investigations/README.md) follow a question across several dates.
 
 ## March–May 2026
 
+I started with Kimi K2.5 and then tried Qwen 3.5 397B. The March build notes cover both models. On April 7 I repeated the tests with a series of thread counts, first with Kimi in the morning and then with Qwen that evening. My [GLM-5.2 investigation](#july-2026) began July 13.
+
 | Date | Entry | Observation or question |
 |---|---|---|
-| Mar 23 | [Building Galactus](2026-03-23-galactus-build.md) | Changing expert placement and replacing mixed DIMMs improved Qwen generation in separate tests. |
+| Mar 23 | [Building Galactus](2026-03-23-galactus-build.md) | Kimi K2.5 reached 4.0 tokens/s. I tried changing which Qwen experts I kept on the GPUs and replacing the mixed memory modules. |
 | Apr 7–17 | [CPU threads and batch size](2026-04-07-to-17-thread-and-batch-tests.md) | Generation peaked at 32 threads in the short sweeps. Prefill generally peaked at 96. |
 | May 6 | [Estimating MoE throughput](2026-05-06-moe-throughput-predictions.md) | I used the April measurements to predict the effect of speculation and offload for eight models. |
 
 ## July 2026
+
+I used AI to help me work through the settings for GLM-5.2. The results eventually led me into the llama.cpp source. I’ve kept the original discussions with the tests so I can follow how I arrived at an explanation and, in a number of cases, how I discovered it was wrong.
 
 | Date | Entry | Observation or question |
 |---|---|---|
@@ -30,13 +36,26 @@ I date each entry by the work it describes. Where I know only when I received a 
 
 ## August 2026
 
+By the time I had doubled the memory and changed several of the models, it had become difficult to compare anything with the April runs. I picked a stock build and repeated the measurements under common conditions.
+
 | Date | Entry | Observation or question |
 |---|---|---|
 | Aug 7 | [DSpark draft length](2026-08-07-deepseek-v4-dspark-acceptance.md) | Two proposed tokens gave the fastest generation, although one gave the highest acceptance rate. |
 | Aug 15 | [Measuring bandwidth after the RAM upgrade](2026-08-15-stream-rebaseline-2tb.md) | With 2 TB and a replacement DIMM, sustained bandwidth remained near 150 GB/s. |
 | Aug 15–16 | [Five models on the same build](2026-08-15-to-16-common-baseline-2tb.md) | I measured prefill and generation on stock llama.cpp, then tested MTP and DSpark separately. |
 
+## September 2026
+
+I was already considering whether I could divide a task among smaller models. The September archive includes both the proposal and a separate investigation of what I could run on the Mac.
+
+| Date | Entry | Observation or question |
+|---|---|---|
+| Sep 30 archive | [Two servers](../reference-notes/undated-local-ai-infrastructure-proposal.md) | I considered keeping several models loaded and reserving one machine for difficult questions. The proposal itself is undated. |
+| Sep 30 report | [Qwen on Magneto](undated-magneto-omlx-qwen38.md) | I compared settings with the operations the Neural Engine actually performed. The individual runs are undated. |
+
 ## October 2026
+
+I wanted to use the newer Flash models and was getting tired of waiting for support for them. I put together my own build of llama.cpp and compared it with upstream. In the course of that work I tried Maya. For the first time I could see myself using these models every day.
 
 | Date | Entry | Observation or question |
 |---|---|---|
@@ -54,6 +73,8 @@ I date each entry by the work it describes. Where I know only when I received a 
 | Oct 30 | [Repeating the long requests](2026-10-30-maya-v1141-benchmark.md) | Maya v1.1.41 processed the two fresh 64K prompts at 469.6 and 485.6 tokens/s. |
 
 ## November 2026
+
+Once I could leave two models running, I could experiment with how to use them together. I began with [the GPU allocation](2026-11-10-maya-dual-model-production.md), then followed individual requests through Open WebUI, Hermes and the tools they called.
 
 | Date | Entry | Observation or question |
 |---|---|---|
@@ -89,6 +110,8 @@ I date each entry by the work it describes. Where I know only when I received a 
 
 ## December 2026
 
+I went back to the full GLM model, changed DeepSeek checkpoints and tried another model on SilverSurfer. In parallel I began following a research request closely enough to determine which model had done the work and which portions of a document it had actually seen.
+
 | Date | Entry | Observation or question |
 |---|---|---|
 | Dec 3–4 | [Full GLM-5.3 on four GPUs](2026-12-03-to-04-maya-full-glm53-retest.md) | After tuning, 8K prefill rose from 44 to 96 tokens/s. I tested fresh prompts through 128K. |
@@ -99,6 +122,8 @@ I date each entry by the work it describes. Where I know only when I received a 
 | Dec 20–21 | [What reached the research agent?](2026-12-21-hermes-extraction.md) | The extractor returned 92,033 characters. The amount sent to the model remains unknown. |
 | Dec 21–22 | [Moving 3.7T of model files](2026-12-22-galactus-model-storage.md) | I kept the `/models` path and reduced the container root quota from 8T to 64G. |
 | Dec 22–25 | [Kimi and Mistral as reviewers](../reference-notes/2026-12-model-selection.md#kimi-as-a-reviewer) | I considered expert traffic, prompt length and the cost of a second review. |
+
+I am continuing the [work on routing](../../investigations/09-routing-work.md) across several servers. The dated entries end with the individual tests I have recorded so far.
 
 ## Undated runs
 

@@ -2,6 +2,8 @@
 
 [Lab notebook](README.md) · [Investigation 2](../../investigations/02-following-the-prefill-bottleneck.md)
 
+Changing the command line arguments had taken me about as far as I could go. I wrote a [patch](../../patches/prefill/README.md) to distribute the work among the GPUs and then added a change to the way the scheduler handled routing indices.
+
 Distributing expert operations among the four GPUs increased GLM-5.2 prefill from 104.97 to 105.71 tokens/s. When I also removed the wait for the routing indices, the rate increased to 119.36 ± 0.12 tokens/s. After reverting the subsequent graph and pipeline experiments, I measured 119.29 ± 0.19. With expert placement held constant, generation stayed at 5.51 tokens/s. I did not test removal of the wait in isolation.
 
 ## Session record

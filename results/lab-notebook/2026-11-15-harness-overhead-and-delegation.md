@@ -44,7 +44,7 @@ The possible gains are bounded context, parallel source exploration, overlap bet
 
 The proposed starting comparison was one DeepSeek agent, DeepSeek with up to two DeepSeek workers, and DeepSeek with GLM workers. A local Qwen worker is a useful additional case because it uses separate hardware, but success in fewer turns may matter more than its nominal generation rate. Each case needs the same task, objective correctness checks, wall time, total tokens, aggregate throughput, and per-request latency under load. Deterministic search, extraction, and test scripts should remain an option when another reasoning loop adds little.
 
-I expressed interest in subagents and questioned whether a swarm was worthwhile; I did not report deploying a swarm or accepting a particular concurrency configuration. The conversation recommended starting small and retaining Open WebUI as a baseline. The [November 13 Qwen handoff](2026-11-13-hermes-search-and-delegation.md) supplies a functional result, but not the controlled concurrency or speed comparison proposed here.
+I wanted to find out whether having several agents work on the same question was worth the overhead. I kept Open WebUI as the proposed comparison. I had one [November 13 Qwen handoff](2026-11-13-hermes-search-and-delegation.md) to examine, but had yet to measure the effect of changing the number of workers.
 
 ## Working question
 

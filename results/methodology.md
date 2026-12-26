@@ -4,6 +4,10 @@ I record how long it takes the engine to read a prompt and how long it takes to 
 
 The [lab notebook](lab-notebook/README.md) gives the conditions and individual runs. The [investigations](../investigations/README.md) explain why I changed those conditions.
 
+I used AI to help design many of these tests, write the scripts and interpret the output. I keep the proposed explanation with the measurement when I can. For instance, I could check the suggestion that one GPU was doing most of the work by counting scheduler splits. I needed a second experiment to see whether distributing those splits actually made the model faster.
+
+For [an agent using several models](#measuring-a-delegated-task), I have to follow the request beyond the inference server. A model can spend less time generating its answer while I spend more time waiting for the tools it called.
+
 ## What the measurements mean
 
 | Term | Meaning | What to check |
@@ -127,7 +131,7 @@ I encountered several tool behaviors that complicated the measurements:
 
 ### 6. Record results and the refuted hypotheses
 
-I record every run with its full configuration. Without the flags and build, a throughput figure cannot support a reproducible comparison. A workable schema is:
+For a repeatable comparison I need the configuration that actually ran, including the flags and build. I use the following fields to describe a run.
 
 ```
 date, experiment, configuration (exact flags + build), metric, value, source
@@ -144,3 +148,20 @@ At a microbatch of 8,192, GLM-5.2 processed the prompt at 104.97 tokens/s. The s
 During a large prefill, the engine could treat all the experts as active and begin copying without waiting for the routing indices. With both changes in place I measured 119.36 tokens/s, an improvement of 13.7%. The four split counts were 285, 300, 294 and 292. The [patch note](../patches/prefill/README.md) gives the implementation.
 
 The distribution-only result mattered because it separated a placement change from a throughput change. The combined patch provided the measured improvement; its behavior on the later common build and other models remains to be tested.
+
+## Measuring a delegated task
+
+In the [December inventory](lab-notebook/2026-12-10-hermes-delegation.md) the worker generated 753 tokens in the course of a task that took 19.58 seconds. There were two API calls and a terminal operation. If I divide 753 by 19.58 I am charging the model for the time the tool and the agent spent doing their work. That is part of the time I waited, but I cannot use it to calculate the model’s generation rate.
+
+For the [proposed routing comparison](../investigations/09-routing-work.md) I would keep the following information for each trial.
+
+| What I need to know | What I would record |
+|---|---|
+| Did the same work get done? | The question, source revisions, allowed tools, expected evidence and criteria I set before the run. |
+| Which model did it? | The requested and actual model, machine and task identifier for each call, including the parent request and any retries. |
+| Where did I wait? | Start and finish times for the whole task, time to first token for the interactive request, tool times and individual inference timings. Concurrent calls overlap, so adding their times can overstate the delay. |
+| What did the model see? | Source locations and passage identifiers at extraction, after summarization and in the final request. I would use synthetic documents with known markers to trace the text. |
+| What did I disclose? | Destinations and fields sent by each tool in the synthetic test, including what it sent on failure. A private document and a public search may require different restrictions. |
+| Was the answer usable? | Correct, qualified, contradicted and unsupported assertions, missing sources and the time required to check and correct the answer. |
+
+I would first compare the same model with and without delegation. I would then change only the model assigned to the worker. That would let me distinguish the effect of starting another agent from the effect of giving it a different model.

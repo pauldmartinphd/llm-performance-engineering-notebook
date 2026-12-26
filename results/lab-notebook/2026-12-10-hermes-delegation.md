@@ -17,3 +17,5 @@ There was a more fundamental problem. Given a document identifier and a quotatio
 I would retain the report revision, paragraph and individual assertion with each candidate passage. That would allow me to distinguish evidence that supports, contradicts, qualifies or supplements the assertion and to check the original page before citing it. A separate list of documents that failed extraction would tell me which sources I had yet to search.
 
 The Mac configuration readback also showed a 60-second gateway approval timeout with manual approval retained. The later [SilverSurfer assessment](2026-12-21-hermes-extraction.md) concerned another installation. The task output and inventory come from *Local Agentic Framework Configuration*. They establish one handoff. I have no measured retrieval accuracy or time to complete a report.
+
+The [proposed comparison](../../investigations/09-routing-work.md) follows the work from locating a document through deciding what it supports. I would like to know how much of that work I can give to a faster model without adding to the time I spend checking the answer.

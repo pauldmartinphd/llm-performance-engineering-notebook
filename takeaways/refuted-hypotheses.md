@@ -39,6 +39,12 @@ A failed run, an inactive option, and a measured slowdown are different outcomes
 | DeepSeek 1214 calibration with TP2 requested | The engine reverted to a layer split because the nine expert blocks would not divide evenly. | [Startup warning](../results/raw-logs/2026-12-local-inference/README.md#deepseek-1214-pack-and-calibration) |
 | Gufo with NemoChonk Nano Q8 | The first attempt lacked both weight shards. After the download the provider rejected the export. | [Q4 loaded successfully](../results/lab-notebook/2026-12-21-gufo-nano.md). The Q8 log did not report a memory allocation failure. |
 
+## When I could not tell who had done the work
+
+In November, [DeepSeek discussed delegating a search](../results/lab-notebook/2026-11-13-hermes-search-and-delegation.md) without a corresponding request to Qwen in the inspected logs. Had I timed that exchange as a Qwen search I would have been measuring the wrong model.
+
+In December I got a [successful web extraction](../results/lab-notebook/2026-12-21-hermes-extraction.md) that omitted the citation markers. A tool could complete successfully and still discard the information I needed to verify an answer. Both cases influenced [how I plan to compare the agents](../investigations/08-research-agents.md).
+
 ## When a workaround stopped being necessary
 
 Disabling stream priority allowed a recorded Maya v1.1.36 benchmark to complete after the reported priority-on deadlock. By October 30, that workaround was no longer in use. It remains part of the failure investigation, not a current requirement for every configuration. [Regression record](../results/lab-notebook/2026-10-28-maya-prefill-and-regression.md) · [Later production tests](../results/lab-notebook/2026-10-30-maya-v1141-benchmark.md).

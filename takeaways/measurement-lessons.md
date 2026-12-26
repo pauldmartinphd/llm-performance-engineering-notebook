@@ -2,6 +2,8 @@
 
 The largest measurement error I made in the April–August [Galactus tests](../hardware/galactus/README.md) was to assume that the microbatch I requested was the one llama.cpp used. The [other machines](../hardware/README.md) have different memory systems, but the first question I would ask on any of them is the same. What work did the engine actually do?
 
+I encountered essentially the same problem in [Hermes](../results/lab-notebook/2026-11-13-hermes-search-and-delegation.md). I could select a model to do delegated work and then have the parent do the job itself. In one case I needed the engine log. In the other I needed to match the tool call with a request on the second machine.
+
 The main workload is a large MoE model with the routed experts in system RAM (`-ot exps=CPU` or `--cpu-moe`) and the dense path — attention, shared experts, and the KV cache — on the GPUs. Resident-expert and CPU-only runs provide additional comparisons. Most of the method below applies to any system with this workload. The CPU, RAM, and GPUs do not have to match mine.
 
 ---

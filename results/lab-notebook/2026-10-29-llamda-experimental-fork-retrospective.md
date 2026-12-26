@@ -6,7 +6,7 @@
 
 I withdrew the llamda performance announcement. I had assembled a working fork of llama.cpp, but the comparison in which I could identify both builds showed essentially the same throughput as upstream. Maya subsequently gave me considerably better generation rates on Galactus. I had no matched Galactus measurements for Strata or Gufo.
 
-The useful outcome was an investigation of where llama.cpp lost time when routed expert weights exceeded VRAM. Custom kernels and successful model loading did not by themselves solve that problem. The later GLM comparison showed almost identical throughput from upstream and my fork, while placement, expert residency, and the speculative execution path changed the operating result much more substantially.
+When I started working on the fork, I was concerned both with the time it took to get support for new models and with the time it took to generate an answer once I could load them. I could address the first problem by combining changes that several people had already made. The second required coordinating the CPU, the GPUs and the transfers between them. The comparison with Maya led me to look at how the engines overlapped that work.
 
 ## The machine and the earlier evidence
 
@@ -97,7 +97,7 @@ The [Maya v1.1.24 source](https://github.com/mw00/project-maya/blob/75798d4280dc
 
 **Fusion and architecture-specific kernels mattered only where they executed.** V620 kernels cannot accelerate routed projections that remain on the CPU. RDNA3.5/4 matrix instructions are not V620 instructions. Adding NVFP4 arithmetic support does not give RDNA2 native NVFP4 hardware. Gufo is relevant to Strix Halo's unified-memory execution and grouped/fused GPU operations, not evidence that a four-discrete-GPU V620 system will obtain its published rates. The review of [Gufo at d4eaaad438](https://github.com/gufo-org/gufo/tree/d4eaaad438a498bf9ba541afe3d655f70dd4196d) found overlapping normalization, RoPE/KV-write, and activation-quantization work already in halo-dev; no Gufo runtime was imported.
 
-Maya explicitly credits [Niko1221/Strata](https://github.com/Niko1221/Strata) as the origin of its engine and credits ggml for quantization, CPU dot products, and prompt kernels. That makes Strata part of the implementation lineage and an architectural reference, not an independent benchmark row in this notebook. The specialized engines can choose narrower model and hardware contracts and coordinate the whole execution plan around them. llama.cpp must accommodate more models, backends, graph shapes, and API behavior. That explains some integration difficulty; it does not make the observed performance gap acceptable or imply that useful kernels cannot be upstreamed.
+Maya credits [Niko1221/Strata](https://github.com/Niko1221/Strata) as the origin of its engine and ggml for quantization, CPU dot products and prompt kernels. I found it useful to study how a specialized engine could plan the work around a particular model and hardware combination. In llama.cpp I also had to consider what a change would do on other backends, with other graph shapes and through other interfaces. The measurements I obtained were for Maya. I have no independent Strata result.
 
 ## The experimental implementation and its actual validation
 

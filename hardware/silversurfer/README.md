@@ -4,6 +4,8 @@
 
 SilverSurfer is the AMD laptop I used to run [Qwen3.8-Flash-Next](../../results/qwen-3.8-flash-next.md) and [NemoChonk Nano](../../results/lab-notebook/2026-12-21-gufo-nano.md) under Gufo. As on [Magneto](../magneto/README.md), the CPU and GPU share a single pool of memory. The allocation failures I encountered with Qwen made it necessary to distinguish physical memory from the amount available to a particular process.
 
+I also used this machine to investigate [what a web extraction tool actually returned](../../results/lab-notebook/2026-12-21-hermes-extraction.md). I would like a small model to handle much of the browsing for the [other models on my network](../../investigations/09-routing-work.md). The Qwen and Nano tests below tell me what I could load. I have no timing for the browsing task itself.
+
 ## Compute
 
 The machine is an HP ZBook Ultra G1a, 14-inch, with an AMD Ryzen AI Max+ PRO 395 ("Strix Halo"): 16 Zen 5 cores and 32 threads.

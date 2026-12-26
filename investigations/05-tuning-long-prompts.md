@@ -4,6 +4,8 @@
 
 At 30 tokens/s, I can generate a 256-token answer in less than nine seconds. At 434 tokens/s, reading the 65,536 tokens preceding it takes about two and a half minutes. For a question about a long document, improving prompt processing could save me more time than eliminating generation altogether.
 
+I was beginning to use the Flash models to work with documents. If I asked a follow-up question about a document the engine had just read, it might reuse much of the previous request. If an agent retrieved a different document each time, I would pay the cost of reading each new one. I needed to know which of those costs I was measuring.
+
 I varied how many prompt tokens Maya processed together (the **chunk**), how much memory it set aside for transfers (the **ring**), its temporary workspace and the precision of selected computations. A larger buffer might allow a transfer to overlap computation, but it also takes up space I could otherwise use for experts.
 
 ## DeepSeek Chunk and Ring Sizes
@@ -68,4 +70,4 @@ A repeated prompt can reuse nearly all of its stored state. In the November 2 ma
 
 A configured context ceiling is also different from a measured prompt. Setting one million tokens does not test a one-million-token request. Most controlled long tests in this investigation stopped at 64K; the optimized DeepSeek sweep stopped at 32K.
 
-I kept 32K chunks and an 800 MiB ring for DeepSeek and 8K effective chunks for GLM-Flash. I used those settings when I [divided the GPUs between the two services](06-sharing-galactus.md).
+I kept 32K chunks and an 800 MiB ring for DeepSeek and 8K effective chunks for GLM-Flash. Having found quite different settings for the two models, I wanted to leave each one loaded with its own configuration. To do that I had to [divide four GPUs between them](06-sharing-galactus.md).

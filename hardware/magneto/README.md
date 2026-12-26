@@ -4,6 +4,8 @@
 
 I used Magneto to [measure Qwen3.8-27B under oMLX](../../results/qwen-3.8-27b.md). The CPU and GPU share the same LPDDR5 memory. Consequently, the placement experiments I ran with discrete GPUs on Galactus have no direct equivalent here. I can still measure the time spent processing the prompt and generating the answer and check which accelerator performed the work.
 
+In the [Hermes experiments](../../results/lab-notebook/2026-11-12-hermes-routing-and-compaction.md) I used Magneto both to run the agent and to serve a smaller Qwen model. A request I entered on the Mac could go to DeepSeek on Galactus, and DeepSeek could then assign part of it to Qwen back on the Mac. I had to look at the [delegation record](../../results/lab-notebook/2026-11-13-hermes-search-and-delegation.md) to determine whether that second request occurred.
+
 I edit this notebook on Magneto (`magneto-local`).
 
 ## Compute

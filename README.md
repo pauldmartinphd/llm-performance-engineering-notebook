@@ -1,20 +1,34 @@
 # LLM Performance Engineering Notebook
 
-I built [Galactus](hardware/galactus/README.md) to see if I could run the equivalent of ChatGPT privately at home. I started planning the machine shortly after DeepSeek came out, when OpenAI’s o3 was all the rage. I wanted to find out what it would take to get frontier-level inference without sending my questions or my documents to someone else’s servers.
+I’m a security and privacy researcher with roots in the open source movement. The idea that one large company might end up running AI for all of humanity really bothered me. The more useful I found ChatGPT, the more of my work I wanted to give it. How much of my life would I have to disclose to that company in the process? And how much control would I be giving it over the work I could do?
 
-Galactus has an AMD EPYC 7713 processor and four Radeon Pro V620s with about 120 GiB of GPU memory between them. Several of the models I wanted to run required hundreds of gigabytes just to store the weights. I could fit an entire model in system RAM, but how fast could I run it if most of the weights had to stay there?
-
-Since a mixture-of-experts model uses only a subset of its experts to generate each token, I could put some of the experts on the GPUs and leave the rest in system RAM. In one of my [first experiments](results/lab-notebook/2026-03-23-galactus-build.md#memory-population-and-measured-rates), I left the experts from the same 24 layers of Qwen 3.5 397B on the GPUs and replaced the mixed set of memory modules in the server with a matched set. The generation rate increased from 8.5 to 12.4–12.7 tokens/s.
+I started planning [Galactus](hardware/galactus/README.md) shortly after DeepSeek came out, when OpenAI’s o3 was all the rage. I wanted to find out what it would take to run the equivalent of ChatGPT privately, at home. Could I get frontier-level inference on a machine I could build and control myself?
 
 ## Reading the notebook
 
-| Start here | What you’ll find |
-|---|---|
-| [Results by model](results/README.md) | Measurements for each model and checkpoint, including the five-model comparison on Galactus |
-| [Results by machine](hardware/README.md) | The hardware, software and experiments on Galactus, SilverSurfer, Magneto and the other machines |
-| [Lab notebook](results/lab-notebook/README.md) | Dated entries with settings, measurements, failures and the decisions I made at the time |
-| [Investigations](investigations/README.md) | How I worked through a problem across several experiments |
-| [Findings](takeaways/general-principles.md) | What changed performance, how much it changed and which explanations I could rule out |
+[Results by model](results/README.md) · [Results by machine](hardware/README.md) · [Dated lab notebook](results/lab-notebook/README.md) · [Investigations](investigations/README.md) · [Findings](takeaways/general-principles.md)
+
+## How I got interested in inference performance
+
+I started with [Kimi K2.5](results/kimi-k2.5.md). The performance was awful. In my [March tests](results/reference-notes/2026-03-23-galactus-build.md#kimi-k25-results) the best I could do was 4 tokens/s. At that rate I would have waited over four minutes for a 1,000-token answer, even if the model had started writing immediately.
+
+Galactus has an AMD EPYC 7713 and four Radeon Pro V620s with about 120 GiB of usable GPU memory between them. The [April Kimi benchmark](results/raw-logs/model-benchmark-logs/kimi-k2.5-raw.md#thread-sweep) reported 579 GiB for the model alone. I could keep most of the weights in system RAM, but how quickly could I get at them?
+
+I tried [Qwen 3.5 397B](results/qwen-3.5-397b.md) next. With the Q4 version of Qwen, I [replaced the mixed set of memory modules](results/lab-notebook/2026-03-23-galactus-build.md#memory-population-and-measured-rates) in the server and left the experts from the same 24 layers on the GPUs. The generation rate went from 8.5 to 12.4–12.7 tokens/s. I had spent a good deal of time deciding what to put on the GPUs, and one of the biggest improvements came from changing the memory on the motherboard.
+
+I went down quite a rabbit hole using AI to help me write [benchmarks](experiments/README.md), interpret the results and change just about every setting I could find. In July I turned to [GLM-5.2](results/glm-5.2.md) and began tracing the way llama.cpp divided the work among the four GPUs. This is one of the things I like about open source software. When I ran out of settings to change, I could [change the scheduler itself](patches/README.md) and repeat the experiment. Eventually I [forked llama.cpp](investigations/04-from-the-fork-to-maya.md).
+
+## When I could use the models every day
+
+By then I was spending a good deal of time waiting for llama.cpp to support models I wanted to try. I began looking at other inference engines. [Project Maya](investigations/04-from-the-fork-to-maya.md#maya-results), whose engine grew out of Strata, let me run GLM-5.3-Flash and DeepSeek-V4.1-Flash at speeds I could live with. I was surprised at how capable the Flash models had become. Even the [full GLM-5.3](results/glm-5.3.md) became considerably more practical once I worked out how to divide the work among the four cards.
+
+I had been wondering for some time whether several smaller models could do as good a job as one much larger model and finish sooner. A good deal would depend on how I divided up the work. In November I [gave two GPUs to GLM-5.3-Flash and two to DeepSeek 1017](investigations/06-sharing-galactus.md). I could finally ask either model a question without first unloading the other one.
+
+## What I am working on now
+
+Once I began [using the models together](results/README.md#using-more-than-one-model), I realized how much of their usefulness depended on the agent framework. I could ask a model to check a statement in an article against the paper cited in a footnote. If the [web extraction tool](results/lab-notebook/2026-12-21-hermes-extraction.md) had discarded the footnote marker, how was the model supposed to know which paper to read?
+
+I’m now [building a system that spans several servers](investigations/09-routing-work.md). I want to use very small, fast models for jobs such as browsing the web, specialized models for tasks such as reading a scanned page and larger models to resolve questions about what the authors meant. I want to find out how long it takes to [get an answer I can verify](investigations/08-research-agents.md), how much I have to disclose to get it and whether a single larger model could have done as well or better.
 
 ## Selected measurements
 
@@ -34,7 +48,7 @@ The distinction between prefill and decode matters when I give a model a long do
 
 ## Sharing Galactus
 
-In [November](results/lab-notebook/2026-11-10-maya-dual-model-production.md) I assigned two cards to DeepSeek 1017 and two to GLM-5.3-Flash. In December I used all four cards for separate tests of full GLM-5.3 and DeepSeek 1214. Full GLM completed a fresh 131,072-token prompt at 85.90 tokens/s. With DeepSeek 1214, the `tp2` case processed the 8K prompt at 353 tokens/s, compared with 169 in both baseline runs.
+After the [November deployment](results/lab-notebook/2026-11-10-maya-dual-model-production.md), I used all four cards for separate December tests of full GLM-5.3 and DeepSeek 1214. Full GLM completed a fresh 131,072-token prompt at 85.90 tokens/s. With DeepSeek 1214, the `tp2` case processed the 8K prompt at 353 tokens/s, compared with 169 in both baseline runs.
 
 I plan to split the cards between **DeepSeek-V4.1-Flash-1214 and Mistral 5 Flash (NemoChonk Flash)**. I have yet to measure [how the two models perform together](investigations/06-sharing-galactus.md#the-next-pair). [NemoChonk Nano](results/lab-notebook/2026-12-21-gufo-nano.md) is the smaller model I loaded on SilverSurfer.
 

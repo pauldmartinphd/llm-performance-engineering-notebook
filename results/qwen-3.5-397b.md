@@ -1,5 +1,7 @@
 # Qwen 3.5 397B-A17B — Galactus results
 
+In [March](lab-notebook/2026-03-23-galactus-build.md#memory-population-and-measured-rates), the Q4 export gave me a way to check how much the system memory affected a model I was running partly on the GPUs. I kept the same 24 layers’ experts on the cards and replaced the mixed memory modules with a matched set. Generation rose from 8.5 to 12.4–12.7 tokens/s.
+
 In April I varied the number of Qwen expert layers I kept on the V620s. For the August comparison I used a different Q6 export and placed the routed experts in system RAM. The similar generation rates obscure several changes in how I ran the model.
 
 [Investigation 1](../investigations/01-establishing-a-baseline.md) · [Results by model](README.md)

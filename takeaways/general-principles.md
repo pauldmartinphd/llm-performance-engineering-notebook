@@ -2,13 +2,19 @@
 
 [Notebook](../README.md) · [Results by model](../results/README.md) · [Results by machine](../hardware/README.md) · [Lab notebook](../results/lab-notebook/README.md) · [Investigations](../investigations/README.md)
 
-## 1. Large models can be useful without fitting in GPU memory
+I can run models at home that I find useful for much of the work I used to give to ChatGPT. It took me a good deal of experimentation to get there. Whether a group of smaller models can equal a larger one on the same work is a separate question. So is whether the software I use to give them access to the web keeps my private information on my machines.
+
+## What Kimi and Qwen told me about Galactus
+
+When I put eight complete layers of [Kimi K2.5](../results/kimi-k2.5.md) on the GPUs I got 2.0 tokens/s. When I left all the experts on the CPU and moved the rest of the model to the GPUs I got 4.0. With [Qwen 3.5 397B](../results/qwen-3.5-397b.md), changing the memory modules on the motherboard increased generation from 8.5 to 12.4–12.7 tokens/s without changing which experts were on the GPUs. I had to measure what both parts of the machine were doing.
+
+## Large models can be useful without fitting in GPU memory
 
 The four V620s on Galactus have about 120 GiB of usable memory between them. The DeepSeek 1017 weights alone occupy 473.46 GiB. With most of the experts in system RAM, I measured **29.3 generated tokens/s for DeepSeek-V4.1-Flash** and **31.6 for GLM-5.3-Flash** on October 23. I ran the two models separately with different workloads.
 
 [Experiment and controls](../results/lab-notebook/2026-10-23-maya-glm53-speculation.md) · [Why the work moved to Maya](../investigations/04-from-the-fork-to-maya.md)
 
-## 2. GLM-5.2 read the prompt faster with a larger microbatch
+## GLM-5.2 read the prompt faster with a larger microbatch
 
 In July I increased the microbatch from 512 to 8,192 tokens while keeping the prompt length fixed at 8,192. With GPU operation offload, GLM-5.2 processed the prompt at **25.90 tokens/s with the smaller microbatch** and **104.97 with the larger one**. At the smaller batch, offload was slower than the CPU-expert control. At the larger batch, it was about three times as fast as that control.
 
@@ -16,7 +22,7 @@ Larger batches let the engine reuse transferred weights. The early tests had use
 
 [Complete ladder](../results/lab-notebook/2026-07-14-1108-v3-diagnostic-run.md#follow-up-tests-and-hardware-monitoring) · [Scheduler investigation](../investigations/02-following-the-prefill-bottleneck.md)
 
-## 3. Removing a wait helped where distribution alone did not
+## Removing a wait helped where distribution alone did not
 
 When I distributed the work across the GPUs in July, GLM-5.2 prefill went from 104.97 to 105.71 tokens/s. The scheduler still waited for the routing indices to come back from the GPU. When I also removed that wait, prefill rose to **119.36 tokens/s**, a **13.7% gain** over the original rate.
 
@@ -24,7 +30,9 @@ Token generation held at 5.51 tokens/s in the matched comparison.
 
 [Patch experiment](../results/lab-notebook/2026-07-21-prefill-patch.md) · [Exact edits](../patches/prefill/README.md)
 
-## 4. How much did speculative decoding help?
+I did not get the same result when I compared [my fork with upstream llama.cpp](../results/lab-notebook/2026-10-22-glm53-build-comparison.md) on GLM-5.3-Flash. The fork processed the 8K prompt at 284.20 tokens/s and upstream at 284.36. That test used a different model and combined several changes. The July result still stands for the patch I tested on GLM-5.2.
+
+## How much did speculative decoding help?
 
 Maya's GLM-Flash comparison measured **19.9 tokens/s without speculation and 31.6 with it**, a **58.8% gain**. DeepSeek's separate DSpark calibration measured **21.2 and 29.3**, a **38% gain**.
 
@@ -32,17 +40,13 @@ The draft model costs time per step. In the draft-length tests, a higher accepta
 
 [Speculation chapter](../investigations/03-making-speculation-useful.md) · [October A/B and calibration](../results/lab-notebook/2026-10-23-maya-glm53-speculation.md)
 
-## 5. I saved about 14 seconds on a 64K prompt
+## I saved about 14 seconds on a 64K prompt
 
 On October 28 I changed the size of the chunks DeepSeek processed at a time and the amount of memory available for transfers. With **32K chunks and an 800 MiB transfer ring**, prefill rose from about **434 to 480 tokens/s**. At those rates, processing 65,536 tokens would take 151 and 137 seconds, respectively.
 
 Repeating the original settings at the end reproduced the opening baseline. Later production runs with fresh requests stayed near the selected rate.
 
 [Full sweep](../results/lab-notebook/2026-10-28-maya-prefill-and-regression.md) · [Long-prompt chapter](../investigations/05-tuning-long-prompts.md)
-
-## 6. Prompt processing varied more than generation in the December DeepSeek test
-
-With DeepSeek 1214 the [six-case benchmark](../results/lab-notebook/2026-12-16-deepseek-1214.md) began and ended at **169 tokens/s** for an 8K prompt. In the case labeled `tp2` I measured **353 tokens/s**. The corresponding decode medians were 27.2, 24.8 and 31.3 tokens/s. The three ranges for decode overlapped. I would repeat the test with an engine log for each start to verify the actual division of work.
 
 ## November operating choices
 
@@ -55,6 +59,14 @@ With DeepSeek 1214 the [six-case benchmark](../results/lab-notebook/2026-12-16-d
 
 The [two-model chapter](../investigations/06-sharing-galactus.md) connects these choices to the experiments. The [other-machines chapter](../investigations/07-other-local-machines.md) records the separate M2 Max and Ryzen AI Max+ results.
 
+## What changed for full GLM
+
+In December I was able to run the [full GLM-5.3 model](../results/glm-5.3.md) on all four GPUs with Maya. Changing how I scheduled prompt processing and placed the experts raised 8K prefill from 44 to 96 tokens/s and median generation from 7.2 to 8.9. At 128K, however, I still spent about 25 minutes waiting for the model to read the document and about 37 seconds waiting for it to write a 256-token answer. If I could identify the relevant pages in advance, I stood to save far more time than I could by speeding up generation.
+
+## Prompt processing varied more than generation in the December DeepSeek test
+
+With DeepSeek 1214 the [six-case benchmark](../results/lab-notebook/2026-12-16-deepseek-1214.md) began and ended at **169 tokens/s** for an 8K prompt. In the case labeled `tp2` I measured **353 tokens/s**. The corresponding decode medians were 27.2, 24.8 and 31.3 tokens/s. The three ranges for decode overlapped. I would repeat the test with an engine log for each start to verify the actual division of work.
+
 ## Findings about the platform and the method
 
 The August upgrade doubled Galactus's RAM capacity while measured bandwidth remained near 150 GB/s. That expanded the set of models that could stay in memory without doubling the rate at which the CPU could read their weights. [Memory remeasurement](../results/lab-notebook/2026-08-15-stream-rebaseline-2tb.md).
@@ -66,3 +78,11 @@ The [measurement guide](../results/methodology.md) explains the checks. The [ear
 ## From token rates to completed tasks
 
 The [Qwen4 batch test](../results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md) illustrates the cost of optimizing a single rate. Increasing the batch from one to eight raised reported generation throughput from 73.0 to 90.8 tokens/s, while the average wait for the first token increased from 1.36 to 16.10 seconds. In the [research agent investigation](../investigations/08-research-agents.md) I describe how I would measure that tradeoff when a background task shares a model with an interactive user.
+
+In [November](../results/lab-notebook/2026-11-13-hermes-search-and-delegation.md) I found that telling an agent to delegate a search did not establish that a second model had done the work. In [December](../results/lab-notebook/2026-12-10-hermes-delegation.md) the record for a delegated tool inventory identified Qwen4 and reported 19.58 seconds for the task. I could verify that particular handoff. I still have to time the task with DeepSeek doing the work itself.
+
+## What I still need to establish about privacy
+
+I can choose where I run inference and examine the software that calls the model. When I [followed a request through the web extraction tool](../results/lab-notebook/2026-12-21-hermes-extraction.md), I found two places where a failed request might be handed to another service. I have no record showing that either fallback occurred. To answer the question that led me to build Galactus, I need to know what information leaves my machines when a tool fails as well as when it works.
+
+That is one of the tests I’m including in the [comparison of several smaller models with one larger model](../investigations/09-routing-work.md).

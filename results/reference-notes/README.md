@@ -9,7 +9,7 @@ I use these notes to keep track of why I considered a model or an experiment. Th
 - [Which models are worth running locally?](2026-12-model-selection.md) combines the November 26 shortlist with the December survey, the proposed DeepSeek 1214 and NemoChonk Flash pairing, and the Kimi engine discussion.
 - [Cost per accepted task](lower-cost-agents.md) examines the referral, batching and adapter studies that suggested the [research comparison](../../investigations/08-research-agents.md).
 
-These two notes summarize the supplied material. The December 25 export dates identify the copies of the conversations, which began on different dates.
+I am using these proposals to design a [comparison of models working together](../../investigations/09-routing-work.md). The December 25 export dates identify the copies of the conversations, which began on different dates.
 
 ## September 30 archive
 

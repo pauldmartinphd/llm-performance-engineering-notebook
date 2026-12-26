@@ -4,6 +4,8 @@
 
 The first result suggested that I would be better off leaving GLM-5.2's expert computations on the CPU. This seemed odd. During **prefill**, the engine has the entire prompt available and can process many tokens together. If several of those tokens use the same expert, one transfer of its weights to a GPU may serve all of them. I needed to determine how many tokens the engine was actually processing together.
 
+With the help of AI I put together a [16-phase diagnostic script](../experiments/galactus-diag.sh). I had to revise it several times just to get through the tests. The [third run](../results/lab-notebook/2026-07-14-1108-v3-diagnostic-run.md) produced 94 rows of results, and I got another 50 out of the fourth. The comparison that explained the discrepancy required only five of the batch sizes.
+
 ## Effective Batch Size
 
 In the build of llama-bench I was using, the length of the prompt limited the effective microbatch size. Asking for a microbatch of 8192 while testing a 512-token prompt still exercised the smaller case.
@@ -28,17 +30,17 @@ The scheduler decides which device runs each part of the computation. Its trace 
 
 A split count is a count of scheduled work segments, not a direct measure of time. Equal counts would show a change in placement, but would not prove that the cards were equally busy or that the model ran faster. I therefore measured both placement and throughput.
 
-The [placement tests](../results/lab-notebook/2026-07-14-1813-multi-card-placement.md) and [scheduler traces](../results/lab-notebook/2026-07-14-1813-multi-card-placement.md#scheduler-split-counts) led to a round-robin change. It distributed the eligible work across the GPUs. The measured prefill rate moved from **104.97 to 105.71 tokens/s**—too little to establish a useful gain.
+I used the [placement tests](../results/lab-notebook/2026-07-14-1813-multi-card-placement.md) and [scheduler traces](../results/lab-notebook/2026-07-14-1813-multi-card-placement.md#scheduler-split-counts) to decide where to change the code. I modified the llama.cpp scheduler to distribute eligible expert operations among the four GPUs in round-robin order by layer. The prefill rate went from **104.97 to 105.71 tokens/s**.
 
-That null result mattered. The uneven distribution was visible, but fixing it alone did not remove the main delay.
+I had succeeded in distributing the work almost evenly. I had accomplished very little in the way of speeding it up.
 
 ## Scheduler Wait
 
-The engine also read the expert-routing indices back before continuing. That read introduced a synchronization point: work had to wait for the information even though the weight transfers themselves could be asynchronous.
+Before the scheduler could decide which experts to copy, it had to read the routing indices back from the GPU. Even if it could start a copy and do other work while it waited for that copy to finish, it still had to wait for the indices before it could start.
 
-For large prefill batches, the combined patch treated all experts as used and copied their weights without waiting for that index read. This does more transfer work than copying only the selected experts, but it removes a dependency from the path. On this workload, avoiding the wait was worth more than avoiding those copies.
+For sufficiently large batches, I changed the scheduler to assume it would need all the experts. This allowed it to start copying the weights immediately at the expense of transferring some weights it might never use.
 
-The [July 21 test](../results/lab-notebook/2026-07-21-prefill-patch.md) compared the combined change with the baseline:
+I tested the two changes together on [July 21](../results/lab-notebook/2026-07-21-prefill-patch.md).
 
 | Configuration | Prefill, tokens/s | What it established |
 |---|---:|---|
@@ -56,4 +58,4 @@ Those observations narrowed the search. They did not mean that every transfer pa
 
 ## Conclusions
 
-The July comparison applies to GLM-5.2. I moved to Maya before testing the same patch in isolation on later Flash models.
+I had reduced the time GLM-5.2 took to read the question. At 5.51 tokens/s, it took just as long to write the answer. That led me to [speculative decoding](03-making-speculation-useful.md). I later included the scheduler changes in [my fork](04-from-the-fork-to-maya.md), but moved to Maya before I could isolate their effect on the newer Flash models.

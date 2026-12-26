@@ -2,6 +2,8 @@
 
 [Results by model](README.md) · [Galactus](../hardware/README.md#galactus) · [Lab notebook](lab-notebook/README.md)
 
+I used 1017 first as a model I could run by itself on Galactus, then alongside [GLM-5.3-Flash](glm-5.3-flash.md) and as the model directing a [search on another machine](lab-notebook/2026-11-13-hermes-search-and-delegation.md). In December I gave 1214 all four GPUs for its benchmarks. When comparing the two checkpoints I have to account for which of these jobs each was doing.
+
 ## December 16, 2026 · Flash-1214
 
 On four V620s, I measured **15.2 tokens/s without drafting and 24.2 with DSpark** in Maya v1.2.19's calibration. The improvement depended on the workload. Chat increased from 15.0 to 18.7 tokens/s, whereas tool calls increased from 15.1 to 30.0.

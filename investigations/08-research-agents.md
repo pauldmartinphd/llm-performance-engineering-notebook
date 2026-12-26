@@ -1,10 +1,20 @@
 # 8. Measuring the cost of a research task
 
-[Previous investigation](07-other-local-machines.md) · [Investigations](README.md) · [Findings](../takeaways/general-principles.md)
+[Previous investigation](07-other-local-machines.md) · [Investigations](README.md) · [Next: routing work](09-routing-work.md) · [Findings](../takeaways/general-principles.md)
 
-I can measure how long it takes a model to generate a paragraph fairly easily. I have considerably more difficulty determining how long it takes an agent to find the evidence necessary to write that paragraph. The agent may read a number of irrelevant documents, make several attempts to retrieve the same page and ask another model to check its work. None of that is apparent from the length of the final answer.
+When I used the same inference server with Open WebUI and Hermes, I had the impression that Hermes was considerably slower. Timing the model by itself was unlikely to tell me why. I had to find out what each program asked the model to do, what it did on the model’s behalf and how many times the two exchanged information before I got an answer.
+
+I had come to think that much of the utility I attributed to a model came from the agent framework. I could [give a model a new tool](../results/lab-notebook/2026-11-04-to-08-harness-tools-and-isolation.md) without changing a single weight in the model. I could just as easily prevent it from answering a question correctly by giving it the wrong passage from a document.
 
 In the [November Open WebUI comparison](../results/lab-notebook/2026-11-15-openwebui-reasoning-effort.md), DeepSeek generated individual tokens faster, but its investigation covered roughly 40–50 websites. The two models had done different amounts of work. The first problem, then, is deciding what would constitute a completed task.
+
+## What the model had to work with
+
+When I [uploaded a document to Open WebUI](../results/lab-notebook/2026-11-11-to-15-docling-and-retrieval.md), I knew what I had given Open WebUI. An answer I got back made me question how much of the document Open WebUI had given the model. I changed the way I converted, indexed and retrieved the text. I found the subsequent answers useful, but had changed too many things at once to know which had helped.
+
+In November I encountered a similar problem with [web searches](../results/lab-notebook/2026-11-13-hermes-search-and-delegation.md). An empty list of results could mean that the search engine had returned a page intended to determine whether a person was using the service. On another occasion the parent model discussed delegating a task, but there was no corresponding request to the worker. The text of the answer alone would have told me very little about either failure.
+
+By December I wanted the agent to check the individual assertions in a draft report against a collection of tens of thousands of documents. My [existing verification tools](../results/lab-notebook/2026-12-10-hermes-delegation.md#what-an-inventory-could-establish) could establish that a quotation occurred on a page. They did not even have a field for the assertion I was trying to verify.
 
 ## What I would count as a correct answer
 
@@ -35,4 +45,4 @@ I want to be able to refer a difficult question to DeepSeek on Galactus. The pla
 
 A higher aggregate generation rate can coexist with a longer wait. In the [MacBook Qwen4 test](../results/lab-notebook/2026-12-08-macbook-qwen4-35b-benchmark.md), the benchmark reported 90.8 tokens/s for a batch of eight, compared with 73.0 for one request. Average time to first token rose from 1.36 to 16.10 seconds. I would need to measure both on SilverSurfer before deciding whether to add sessions or load a second model.
 
-The [lower-cost agent notes](../results/reference-notes/lower-cost-agents.md) describe the external studies that motivated this comparison. The experiments above remain to be run.
+The [lower-cost agent notes](../results/reference-notes/lower-cost-agents.md) describe studies of this problem on other workloads. I have yet to complete the comparison on my own machines. The [next investigation](09-routing-work.md) describes how I am dividing the work and which information I want each model and each tool to have.

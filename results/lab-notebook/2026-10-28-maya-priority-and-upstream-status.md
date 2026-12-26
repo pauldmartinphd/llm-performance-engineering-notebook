@@ -4,7 +4,7 @@
 
 **Recorded:** October 28, 2026 (America/New_York). **Status checked:** approximately 23:09 EDT, October 28 / 03:09 UTC, October 29. **Machine:** Galactus, EPYC 7713, 2 TiB RAM, four Radeon Pro V620 GPUs, Proxmox LXC. This is a synthesis and engineering decision, not a new benchmark run.
 
-I decided to use Project Maya for the next Galactus tests. Its October results and the existing Qwen3.8 and MiniMax M3.1 implementations reduced the amount of work I would have to do to run these models. I kept llama.cpp available for compatibility and for evaluating upstream changes. I had no measurements showing that the pending changes would reproduce Maya's performance.
+I had been trying to get the models I wanted to use to run well enough in llama.cpp. With Maya I could already use the Flash models at interactive speeds, and the Qwen3.8 and MiniMax M3.1 implementations gave me a place to start with two other models. I decided to use Project Maya for the next Galactus tests and keep llama.cpp available for compatibility and for evaluating upstream changes. I had no measurements showing how fast the proposed upstream changes would run on my machine.
 
 For Qwen I wanted to use the base Qwen3.8-Flash-Next checkpoint. Maya had a configuration for CYBER-FROST in the same family. I still needed to verify conversion, loading, template handling and output with the base checkpoint.
 

@@ -2,31 +2,33 @@
 
 [Investigations](README.md) · [Next: the prefill bottleneck](02-following-the-prefill-bottleneck.md)
 
-Before I could decide whether changing the inference engine would help, I needed to know how quickly Galactus could supply it with data. The EPYC 7713 has eight memory channels and the four V620s have about 120 GiB of usable GPU memory between them. Several of the models I wanted to run were considerably larger.
+I had [built Galactus](../results/lab-notebook/2026-03-23-galactus-build.md) to run a private alternative to ChatGPT at home. With [Kimi K2.5 in March](../results/reference-notes/2026-03-23-galactus-build.md#kimi-k25-results), I got 2.0 tokens/s when I put eight complete layers on the GPUs. I got 4.0 when I left the experts on the CPU and put the rest of the model on the GPUs. Why would I get better performance leaving so much of the model on the CPU?
 
-I had 1 TB of system RAM during the July investigation and expanded it to 2 TB in August. Both configurations held the models I was testing. The question was how much of each model the CPU and GPUs had to read every time they generated a token.
+The next clue came from [Qwen 3.5 397B](../results/lab-notebook/2026-03-23-galactus-build.md#memory-population-and-measured-rates). I replaced the mixed set of memory modules with a matched set while keeping the experts from the same 24 layers on the GPUs. Generation increased from 8.5 to 12.4–12.7 tokens/s. I needed to know how quickly the machine could read the weights in system RAM.
+
+The EPYC 7713 in [Galactus](../hardware/galactus/README.md) has eight memory channels. The four V620s have about 120 GiB of usable memory between them. I had 1 TB of system RAM during the July investigation and expanded it to 2 TB in August. Both configurations held the models I was testing. What I needed to know was how much of each model the CPU and GPUs had to read to generate a token.
 
 ## Mixture-of-Experts Models
 
 A mixture-of-experts model, or MoE, contains many expert networks. For each token, a router selects a small set of them. The model may contain hundreds of billions of parameters while using a much smaller subset for one step.
 
-This creates a useful split. System RAM can hold the full expert pool. The GPUs can hold attention, shared computation, and some frequently used experts. However, the active experts still have to be read and computed for each token. A large RAM capacity solves the storage problem; memory bandwidth and execution time determine much of the speed.
+For example, each of Kimi’s mixture-of-experts layers had 384 routed experts, eight of which were selected for each token. I had to store all 384 because I did not know which eight I would need. To estimate the bandwidth I needed for generation, however, I was interested in the eight I actually used, as well as the work common to every token.
 
-The [March build record](../results/lab-notebook/2026-03-23-galactus-build.md) documents the first installation, memory repairs, and placement trials. Those results belong to an earlier setup. They are part of the notebook, but they are not interchangeable with the later baseline.
+In the [July GLM-5.2 baseline](../results/lab-notebook/2026-07-14-0700-baselines-and-memory-bandwidth.md), the model generated 5.15 tokens/s, or roughly one token every 194 milliseconds. I wanted to estimate how many of those milliseconds I could account for simply by reading the weights.
 
 ## Thread Scaling
 
-The [April tests](../results/lab-notebook/2026-04-07-to-17-thread-and-batch-tests.md) varied thread counts, expert placement, batches, and context. They showed why I could not pick one thread count from the CPU specification and use it for every model.
+I used AI to help me plan and analyze a series of [April tests](../results/lab-notebook/2026-04-07-to-17-thread-and-batch-tests.md) varying the number of CPU threads, placement of the experts, batch size and context. For [Kimi K2.5](../results/kimi-k2.5.md), the 32-thread run generated 6.76 tokens/s. When I gave it all 128 logical CPUs it generated only 3.25. Prompt processing, on the other hand, peaked at 96 threads.
 
 Processing a prompt can expose a large amount of parallel work. Generating the next token is more dependent on the previous step and can be limited by memory traffic. Extra threads may help the first task while doing little for the second. At high counts, they can make it slower.
 
-The April comparisons also changed memory speed: the early runs used 2666 MT/s, while later runs used 2933 MT/s. That difference matters. Taking the fastest row from each date would mix several changes and hide what each experiment tested.
+I also increased the memory speed from 2666 to 2933 MT/s during April. When I compared settings I had to check which memory speed I had used for each run.
 
 ## Memory Bandwidth
 
 In July I used STREAM, a memory benchmark, to measure sustained bandwidth. After accounting for memory traffic that its printed rates omit, the kernels converged near **152 GB/s**. Bandwidth reached its useful limit at about 16 threads. Adding more threads did not make the memory channels proportionally faster.
 
-The [August remeasurement](../results/lab-notebook/2026-08-15-stream-rebaseline-2tb.md) followed the expansion to 2 TB and replacement of a faulty DIMM. The repaired system measured roughly **148–151 GB/s**. Capacity doubled, but bandwidth stayed close to the earlier result. This was useful: I could hold more model data without having to explain a large change in the platform's sustained memory speed.
+In August I [repeated the measurements](../results/lab-notebook/2026-08-15-stream-rebaseline-2tb.md) after expanding the machine to 2 TB and replacing a faulty DIMM. I measured **148–151 GB/s**. I could now keep twice as much data in memory and read it at about the same rate.
 
 I used the following expression to estimate the time required to generate a token.
 
@@ -53,9 +55,9 @@ The spreads are reproduced as llama-bench printed them. They are not confidence 
 
 ## Conclusions
 
-STREAM measured sustained bandwidth under regular memory access. The five-model benchmark included the overhead of routing and moving expert weights during inference.
+The STREAM measurements gave me an estimate of how quickly I could read the weights under favorable conditions. They could not tell me how much time the engine spent deciding which weights to move or waiting for them to arrive.
 
-The next question was why prompt processing made such poor use of four GPUs. That required following the software's execution path, rather than assuming the hardware was already at its limit.
+To account for that time I went back to a puzzling result from the [July GLM-5.2 tests](02-following-the-prefill-bottleneck.md). With four GPUs available, why had the model read a short prompt faster when I left the expert computations on the CPU?
 
 ## Related records
 
